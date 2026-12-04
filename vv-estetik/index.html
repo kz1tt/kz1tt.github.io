@@ -362,7 +362,31 @@
     }
     .quick-card:hover { background: var(--accent-1); color: var(--white); border-color: var(--accent-1); transform: translateY(-2px); box-shadow: 0 14px 30px rgba(15, 92, 71, 0.18); }
     .quick-card:hover .quick-meta, .quick-card:hover .quick-price { color: #E2F1EC; }
-    .quick-card h3 { margin: 0 0 6px; font-size: 17px; font-weight: 600; }
+    .quick-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .quick-card h3 { margin: 0; font-size: 16.5px; font-weight: 600; line-height: 1.25; }
+    .quick-ico {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      background: var(--accent-1-soft);
+      border: 1px solid var(--accent-1-line);
+      color: var(--accent-1);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: all .18s ease;
+    }
+    .quick-card:hover .quick-ico {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.28);
+      color: var(--white);
+    }
     .quick-meta { font-size: 13px; color: var(--slate); margin: 0; line-height: 1.45; }
     .quick-bottom {
       display: flex; align-items: center; justify-content: space-between;
@@ -786,7 +810,16 @@
       <div class="quick-grid">
         <div class="quick-card" data-jump-cat="therapy">
           <div>
-            <h3>Терапия и гигиена</h3>
+            <div class="quick-head">
+              <h3>Лечение и гигиена</h3>
+              <div class="quick-ico" aria-hidden="true">
+                <!-- Зуб с блеском (лечение и гигиена) -->
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M8.5 3.5c-2.6 0-4.5 2-4.5 4.8 0 2.5.8 4.4 1.5 7 .5 1.8 1.2 4.7 2.4 4.7 1 0 1.3-1.8 1.8-3.5.3-1 .8-1.5 1.8-1.5s1.5.5 1.8 1.5c.5 1.7.8 3.5 1.8 3.5 1.2 0 1.9-2.9 2.4-4.7.7-2.6 1.5-4.5 1.5-7 0-2.8-1.9-4.8-4.5-4.8-1.3 0-2.2.6-3 .6s-1.7-.6-3-.6Z"/>
+                  <path d="M18.5 2.5v3M17 4h3"/>
+                </svg>
+              </div>
+            </div>
             <p class="quick-meta">Лечение кариеса, корневых каналов, профгигиена и отбеливание Fläsh.</p>
           </div>
           <div class="quick-bottom">
@@ -797,7 +830,18 @@
 
         <div class="quick-card" data-jump-cat="implant">
           <div>
-            <h3>Имплантация и хирургия</h3>
+            <div class="quick-head">
+              <h3>Имплантация и хирургия</h3>
+              <div class="quick-ico" aria-hidden="true">
+                <!-- Имплантат с зубом (коронка + абатмент + винтовая резьба) -->
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M8.5 3c-2.2 0-3.5 1.6-3.5 3.8 0 2.1.9 4.2 2.4 4.7h9.2c1.5-.5 2.4-2.6 2.4-4.7C19 4.6 17.7 3 15.5 3c-1.3 0-2.2.6-3.5.6S9.8 3 8.5 3Z"/>
+                  <path d="M9.5 11.5v2h5v-2"/>
+                  <path d="M9 13.5l1 7c.1.6.6 1 1.2 1h1.6c.6 0 1.1-.4 1.2-1l1-7"/>
+                  <path d="M9.2 15.8h5.6M9.5 18.2h5"/>
+                </svg>
+              </div>
+            </div>
             <p class="quick-meta">Системы MIS, Osstem, SuperLine, костная пластика и бережное удаление.</p>
           </div>
           <div class="quick-bottom">
@@ -808,7 +852,17 @@
 
         <div class="quick-card" data-jump-cat="ortho_p">
           <div>
-            <h3>Протезирование и виниры</h3>
+            <div class="quick-head">
+              <h3>Протезирование и виниры</h3>
+              <div class="quick-ico" aria-hidden="true">
+                <!-- Винир / эстетическая коронка -->
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7.5 4c-2.3 0-4 1.9-4 4.5 0 2.4.7 4.2 1.4 6.6.5 1.7 1.1 4.4 2.2 4.4.9 0 1.2-1.7 1.6-3.2.3-.9.8-1.3 1.8-1.3s1.5.4 1.8 1.3c.4 1.5.7 3.2 1.6 3.2 1.1 0 1.7-2.7 2.2-4.4.7-2.4 1.4-4.2 1.4-6.6 0-2.6-1.7-4.5-4-4.5-1.2 0-2 .6-3 .6s-1.8-.6-3-.6Z"/>
+                  <path d="M16.5 5.2c1.8.4 3 1.9 3 4 0 1.9-.5 3.4-1.1 5.3"/>
+                  <path d="M8 7.8c.9-.5 1.8-.5 2.7 0"/>
+                </svg>
+              </div>
+            </div>
             <p class="quick-meta">Керамика E.max, диоксид циркония, коронки на имплантатах.</p>
           </div>
           <div class="quick-bottom">
@@ -819,7 +873,17 @@
 
         <div class="quick-card" data-jump-cat="braces">
           <div>
-            <h3>Ортодонтия и КТ</h3>
+            <div class="quick-head">
+              <h3>Ортодонтия и КТ</h3>
+              <div class="quick-ico" aria-hidden="true">
+                <!-- Зуб с брекетом и дугой -->
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M8.5 3.5c-2.6 0-4.5 2-4.5 4.8 0 2.5.8 4.4 1.5 7 .5 1.8 1.2 4.7 2.4 4.7 1 0 1.3-1.8 1.8-3.5.3-1 .8-1.5 1.8-1.5s1.5.5 1.8 1.5c.5 1.7.8 3.5 1.8 3.5 1.2 0 1.9-2.9 2.4-4.7.7-2.6 1.5-4.5 1.5-7 0-2.8-1.9-4.8-4.5-4.8-1.3 0-2.2.6-3 .6s-1.7-.6-3-.6Z"/>
+                  <rect x="9.5" y="7.5" width="4" height="3.5" rx="0.8"/>
+                  <path d="M3.5 9.25h6M13.5 9.25h6"/>
+                </svg>
+              </div>
+            </div>
             <p class="quick-meta">Брекет-системы, элайнеры, компьютерная томография и 3D-диагностика.</p>
           </div>
           <div class="quick-bottom">
