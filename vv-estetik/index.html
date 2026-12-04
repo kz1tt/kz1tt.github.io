@@ -345,62 +345,112 @@
     }
     .section-desc { margin: 0; max-width: 420px; font-size: 14.5px; color: var(--slate); }
 
-    /* Направления (Ступень 1 - свежий изумруд) */
-    .quick-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    /* Направления (Ступень 1 - 6 карточек 3x2 с 3D-рендерами в стиле fivestarsdent + yar-dent + romanova) */
+    #services { background: #F7F9F8; border-bottom: 1px solid var(--line-light); }
+    .quick-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
     .quick-card {
-      background: var(--gray-bg);
+      background: var(--white);
       border: 1px solid var(--line-light);
-      border-top: 3px solid var(--accent-1);
-      border-radius: var(--radius);
-      padding: 24px 22px;
+      border-radius: 16px;
+      padding: 24px 24px 22px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 18px;
       cursor: pointer;
-      transition: all .18s ease;
+      transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
     }
-    .quick-card:hover { background: var(--accent-1); color: var(--white); border-color: var(--accent-1); transform: translateY(-2px); box-shadow: 0 14px 30px rgba(15, 92, 71, 0.18); }
-    .quick-card:hover .quick-meta, .quick-card:hover .quick-price { color: #E2F1EC; }
-    .quick-head {
+    .quick-card:hover {
+      border-color: var(--accent-1);
+      transform: translateY(-3px);
+      box-shadow: 0 18px 36px rgba(15, 92, 71, 0.1);
+    }
+    .quick-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .quick-info { flex: 1; min-width: 0; }
+    .quick-card h3 {
+      margin: 0 0 12px;
+      font-size: 19px;
+      font-weight: 600;
+      line-height: 1.22;
+      color: var(--black);
+      letter-spacing: -0.01em;
+    }
+    .quick-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 6px;
+    }
+    .quick-list li {
+      position: relative;
+      padding-left: 14px;
+      font-size: 13.5px;
+      color: var(--slate);
+      line-height: 1.38;
+    }
+    .quick-list li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 7px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent-1);
+    }
+    .quick-art {
+      width: 118px;
+      height: 118px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .quick-art img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      transition: transform .25s ease;
+    }
+    .quick-card:hover .quick-art img { transform: scale(1.06); }
+    .quick-bottom {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 10px;
+      padding-top: 14px;
+      border-top: 1px solid #ECEFED;
     }
-    .quick-card h3 { margin: 0; font-size: 16.5px; font-weight: 600; line-height: 1.25; }
-    .quick-ico {
-      width: 44px;
-      height: 44px;
-      border-radius: 11px;
-      background: var(--accent-1-soft);
+    .quick-price { font-size: 14.5px; font-weight: 700; color: var(--black); }
+    .quick-more {
+      padding: 7px 14px;
+      border-radius: 8px;
       border: 1px solid var(--accent-1-line);
+      background: var(--accent-1-soft);
       color: var(--accent-1);
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
+      font-size: 12.5px;
+      font-weight: 600;
       transition: all .18s ease;
     }
-    .quick-card:hover .quick-ico {
-      background: rgba(255, 255, 255, 0.14);
-      border-color: rgba(255, 255, 255, 0.28);
+    .quick-card:hover .quick-more {
+      background: var(--accent-1);
+      border-color: var(--accent-1);
       color: var(--white);
     }
-    .quick-meta { font-size: 13px; color: var(--slate); margin: 0; line-height: 1.45; }
-    .quick-bottom {
-      display: flex; align-items: center; justify-content: space-between;
-      padding-top: 14px; border-top: 1px solid rgba(15, 92, 71, 0.16);
-    }
-    .quick-card:hover .quick-bottom { border-top-color: rgba(255,255,255,0.22); }
-    .quick-price { font-size: 14px; font-weight: 700; color: var(--accent-1); }
 
     .photo-trigger-bar {
       margin-top: 26px;
       padding: 18px 22px;
       border-radius: var(--radius);
       border: 1px solid var(--accent-1-line);
-      background: var(--accent-1-soft);
+      background: var(--white);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -684,12 +734,19 @@
     .thumb-btn.active, .thumb-btn:hover { opacity: 1; border-color: var(--white); }
     .thumb-btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
+    @media (max-width: 1080px) {
+      .quick-grid { grid-template-columns: repeat(2, 1fr); }
+    }
     @media (max-width: 960px) {
       .nav { display: none; }
-      .hero-pillars, .quick-grid, .doctors-grid, .legal-grid, .contacts-grid { grid-template-columns: 1fr; }
+      .hero-pillars, .doctors-grid, .legal-grid, .contacts-grid { grid-template-columns: 1fr; }
       .price-row { grid-template-columns: 1fr auto; }
       .price-code { grid-column: 1 / -1; }
       .compliance-chips { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .quick-grid { grid-template-columns: 1fr; }
+      .quick-art { width: 100px; height: 100px; }
     }
     @media (max-width: 560px) {
       .header-inner { padding: 0 14px; height: 62px; }
@@ -809,86 +866,128 @@
 
       <div class="quick-grid">
         <div class="quick-card" data-jump-cat="therapy">
-          <div>
-            <div class="quick-head">
-              <h3>Лечение и гигиена</h3>
-              <div class="quick-ico" aria-hidden="true">
-                <!-- Зуб с блеском (лечение и гигиена) -->
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M8.5 3.5c-2.6 0-4.5 2-4.5 4.8 0 2.5.8 4.4 1.5 7 .5 1.8 1.2 4.7 2.4 4.7 1 0 1.3-1.8 1.8-3.5.3-1 .8-1.5 1.8-1.5s1.5.5 1.8 1.5c.5 1.7.8 3.5 1.8 3.5 1.2 0 1.9-2.9 2.4-4.7.7-2.6 1.5-4.5 1.5-7 0-2.8-1.9-4.8-4.5-4.8-1.3 0-2.2.6-3 .6s-1.7-.6-3-.6Z"/>
-                  <path d="M18.5 2.5v3M17 4h3"/>
-                </svg>
-              </div>
+          <div class="quick-top">
+            <div class="quick-info">
+              <h3>Лечение зубов</h3>
+              <ul class="quick-list">
+                <li>Лечение кариеса</li>
+                <li>Эндодонтия каналов</li>
+                <li>Лечение под микроскопом</li>
+                <li>Эстетическая реставрация</li>
+              </ul>
             </div>
-            <p class="quick-meta">Лечение кариеса, корневых каналов, профгигиена и отбеливание Fläsh.</p>
+            <div class="quick-art">
+              <img src="./img/3d-therapy.jpg" alt="Лечение зубов" loading="lazy" />
+            </div>
           </div>
           <div class="quick-bottom">
             <span class="quick-price">от 600 ₽</span>
-            <span>→</span>
+            <span class="quick-more">Цены →</span>
           </div>
         </div>
 
         <div class="quick-card" data-jump-cat="implant">
-          <div>
-            <div class="quick-head">
-              <h3>Имплантация и хирургия</h3>
-              <div class="quick-ico" aria-hidden="true">
-                <!-- Имплантат с зубом (коронка + абатмент + винтовая резьба) -->
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M8.5 3c-2.2 0-3.5 1.6-3.5 3.8 0 2.1.9 4.2 2.4 4.7h9.2c1.5-.5 2.4-2.6 2.4-4.7C19 4.6 17.7 3 15.5 3c-1.3 0-2.2.6-3.5.6S9.8 3 8.5 3Z"/>
-                  <path d="M9.5 11.5v2h5v-2"/>
-                  <path d="M9 13.5l1 7c.1.6.6 1 1.2 1h1.6c.6 0 1.1-.4 1.2-1l1-7"/>
-                  <path d="M9.2 15.8h5.6M9.5 18.2h5"/>
-                </svg>
-              </div>
+          <div class="quick-top">
+            <div class="quick-info">
+              <h3>Имплантация</h3>
+              <ul class="quick-list">
+                <li>MIS / Alpha-Bio</li>
+                <li>Osstem и SuperLine</li>
+                <li>Синус-лифтинг</li>
+                <li>Костная пластика</li>
+              </ul>
             </div>
-            <p class="quick-meta">Системы MIS, Osstem, SuperLine, костная пластика и бережное удаление.</p>
+            <div class="quick-art">
+              <img src="./img/3d-implant.jpg" alt="Имплантация зубов" loading="lazy" />
+            </div>
           </div>
           <div class="quick-bottom">
-            <span class="quick-price">от 25 000 ₽</span>
-            <span>→</span>
+            <span class="quick-price">от 27 000 ₽</span>
+            <span class="quick-more">Цены →</span>
           </div>
         </div>
 
         <div class="quick-card" data-jump-cat="ortho_p">
-          <div>
-            <div class="quick-head">
+          <div class="quick-top">
+            <div class="quick-info">
               <h3>Протезирование и виниры</h3>
-              <div class="quick-ico" aria-hidden="true">
-                <!-- Винир / эстетическая коронка -->
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M7.5 4c-2.3 0-4 1.9-4 4.5 0 2.4.7 4.2 1.4 6.6.5 1.7 1.1 4.4 2.2 4.4.9 0 1.2-1.7 1.6-3.2.3-.9.8-1.3 1.8-1.3s1.5.4 1.8 1.3c.4 1.5.7 3.2 1.6 3.2 1.1 0 1.7-2.7 2.2-4.4.7-2.4 1.4-4.2 1.4-6.6 0-2.6-1.7-4.5-4-4.5-1.2 0-2 .6-3 .6s-1.8-.6-3-.6Z"/>
-                  <path d="M16.5 5.2c1.8.4 3 1.9 3 4 0 1.9-.5 3.4-1.1 5.3"/>
-                  <path d="M8 7.8c.9-.5 1.8-.5 2.7 0"/>
-                </svg>
-              </div>
+              <ul class="quick-list">
+                <li>Виниры E.max</li>
+                <li>Диоксид циркония</li>
+                <li>Коронки на имплантатах</li>
+                <li>Съемные протезы</li>
+              </ul>
             </div>
-            <p class="quick-meta">Керамика E.max, диоксид циркония, коронки на имплантатах.</p>
+            <div class="quick-art">
+              <img src="./img/3d-veneers.jpg" alt="Протезирование и виниры" loading="lazy" />
+            </div>
           </div>
           <div class="quick-bottom">
             <span class="quick-price">от 14 000 ₽</span>
-            <span>→</span>
+            <span class="quick-more">Цены →</span>
+          </div>
+        </div>
+
+        <div class="quick-card" data-jump-cat="surgery">
+          <div class="quick-top">
+            <div class="quick-info">
+              <h3>Хирургия</h3>
+              <ul class="quick-list">
+                <li>Бережное удаление зуба</li>
+                <li>Удаление зуба мудрости</li>
+                <li>Резекция верхушки корня</li>
+                <li>Пластика мягких тканей</li>
+              </ul>
+            </div>
+            <div class="quick-art">
+              <img src="./img/3d-surgery.jpg" alt="Хирургическая стоматология" loading="lazy" />
+            </div>
+          </div>
+          <div class="quick-bottom">
+            <span class="quick-price">от 3 500 ₽</span>
+            <span class="quick-more">Цены →</span>
+          </div>
+        </div>
+
+        <div class="quick-card" data-jump-cat="hygiene">
+          <div class="quick-top">
+            <div class="quick-info">
+              <h3>Гигиена и отбеливание</h3>
+              <ul class="quick-list">
+                <li>Профгигиена AirFlow</li>
+                <li>Ультразвуковая чистка</li>
+                <li>Отбеливание Fläsh</li>
+                <li>Фторирование эмали</li>
+              </ul>
+            </div>
+            <div class="quick-art">
+              <img src="./img/3d-hygiene.jpg" alt="Гигиена и отбеливание зубов" loading="lazy" />
+            </div>
+          </div>
+          <div class="quick-bottom">
+            <span class="quick-price">от 6 000 ₽</span>
+            <span class="quick-more">Цены →</span>
           </div>
         </div>
 
         <div class="quick-card" data-jump-cat="braces">
-          <div>
-            <div class="quick-head">
+          <div class="quick-top">
+            <div class="quick-info">
               <h3>Ортодонтия и КТ</h3>
-              <div class="quick-ico" aria-hidden="true">
-                <!-- Зуб с брекетом и дугой -->
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M8.5 3.5c-2.6 0-4.5 2-4.5 4.8 0 2.5.8 4.4 1.5 7 .5 1.8 1.2 4.7 2.4 4.7 1 0 1.3-1.8 1.8-3.5.3-1 .8-1.5 1.8-1.5s1.5.5 1.8 1.5c.5 1.7.8 3.5 1.8 3.5 1.2 0 1.9-2.9 2.4-4.7.7-2.6 1.5-4.5 1.5-7 0-2.8-1.9-4.8-4.5-4.8-1.3 0-2.2.6-3 .6s-1.7-.6-3-.6Z"/>
-                  <rect x="9.5" y="7.5" width="4" height="3.5" rx="0.8"/>
-                  <path d="M3.5 9.25h6M13.5 9.25h6"/>
-                </svg>
-              </div>
+              <ul class="quick-list">
+                <li>Брекет-системы</li>
+                <li>Элайнеры и 3D-план</li>
+                <li>Компьютерная томография</li>
+                <li>Ортопантомография</li>
+              </ul>
             </div>
-            <p class="quick-meta">Брекет-системы, элайнеры, компьютерная томография и 3D-диагностика.</p>
+            <div class="quick-art">
+              <img src="./img/3d-ortho.jpg" alt="Ортодонтия и КТ-диагностика" loading="lazy" />
+            </div>
           </div>
           <div class="quick-bottom">
-            <span class="quick-price">от 3 000 ₽</span>
-            <span>→</span>
+            <span class="quick-price">от 1 400 ₽</span>
+            <span class="quick-more">Цены →</span>
           </div>
         </div>
       </div>
@@ -915,9 +1014,11 @@
 
       <div class="price-controls">
         <div class="tabs" id="priceTabs">
-          <button class="tab-btn active" data-cat="therapy">Консультация и терапия</button>
+          <button class="tab-btn active" data-cat="therapy">Лечение зубов</button>
           <button class="tab-btn" data-cat="implant">Имплантация</button>
-          <button class="tab-btn" data-cat="ortho_p">Виниры и коронки</button>
+          <button class="tab-btn" data-cat="ortho_p">Протезирование и виниры</button>
+          <button class="tab-btn" data-cat="surgery">Хирургия</button>
+          <button class="tab-btn" data-cat="hygiene">Гигиена и отбеливание</button>
           <button class="tab-btn" data-cat="braces">Ортодонтия и КТ</button>
         </div>
         <input class="price-search" id="priceSearch" type="search" placeholder="Поиск по услуге или коду..." />
@@ -1157,9 +1258,8 @@
     const PRICES = {
       therapy: [
         { code: 'B01.065.007', name: 'Прием (осмотр, консультация) врача-стоматолога первичный', price: '600 ₽' },
-        { code: 'А16.07.051', name: 'Профессиональная гигиена полости рта и зубов', price: '6 000 ₽' },
+        { code: 'А16.07.002', name: 'Восстановление зуба пломбой', price: '4 000 ₽' },
         { code: 'А16.07.002.011', name: 'Восстановление зуба пломбой с нарушением контактного пункта (фотополимер)', price: '4 000 ₽' },
-        { code: 'A16.07.050.001', name: 'Клиническое часовое отбеливание аппаратом Flash (2 челюсти)', price: '25 000 ₽' },
         { code: 'B01.003.004.002', name: 'Проводниковая анестезия', price: '700 ₽' },
       ],
       implant: [
@@ -1167,7 +1267,6 @@
         { code: 'A16.07.054.002', name: 'Внутрикостная дентальная имплантация «Осстем» (Ю. Корея)', price: '29 000 ₽' },
         { code: 'A16.07.054.003', name: 'Внутрикостная дентальная имплантация «SuperLine» (США)', price: '35 000 ₽' },
         { code: 'А16.07.055', name: 'Синус-лифтинг (костная пластика, остеопластика)', price: '20 000 ₽' },
-        { code: 'А16.07.001.002', name: 'Удаление постоянного зуба', price: '4 000 ₽' },
       ],
       ortho_p: [
         { code: 'A16.07.003.001', name: 'Винир / вкладка E.max или диоксид циркония с индивидуальной эстетикой', price: '25 000 ₽' },
@@ -1175,6 +1274,18 @@
         { code: 'A16.07.004.006', name: 'Коронка цельнокерамическая E.max / цирконий (индивидуальная эстетика)', price: '26 000 ₽' },
         { code: 'A16.07.006.002', name: 'Коронка на имплантате из диоксида циркония с винтовой фиксацией', price: '30 000 ₽' },
         { code: 'A16.07.004.003', name: 'Коронка постоянная металлокерамическая стандартная', price: '14 000 ₽' },
+      ],
+      surgery: [
+        { code: 'А16.07.001', name: 'Удаление зуба', price: '3 500 ₽' },
+        { code: 'А16.07.001.002', name: 'Удаление постоянного зуба', price: '4 000 ₽' },
+        { code: 'А16.07.001.003', name: 'Удаление зуба сложное с разъединением корней', price: '6 000 ₽' },
+        { code: 'А16.07.007', name: 'Резекция верхушки корня', price: '10 000 ₽' },
+      ],
+      hygiene: [
+        { code: 'А16.07.051', name: 'Профессиональная гигиена полости рта и зубов', price: '6 000 ₽' },
+        { code: 'A16.07.050', name: 'Профессиональное отбеливание зубов (Fläsh)', price: '25 000 ₽' },
+        { code: 'А22.07.002', name: 'Ультразвуковое удаление наддесневых и поддесневых зубных отложений', price: '700 ₽' },
+        { code: 'А11.07.012', name: 'Глубокое фторирование эмали зуба', price: '400 ₽' },
       ],
       braces: [
         { code: 'А06.07.013', name: 'Компьютерная томография челюстно-лицевой области (КТ)', price: '3 000 ₽' },
