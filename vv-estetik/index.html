@@ -210,9 +210,10 @@
       position: sticky;
       top: 0;
       height: 100svh;
-      min-height: 580px;
+      min-height: 560px;
       overflow: hidden;
       isolation: isolate;
+      contain: layout style paint;
       background: linear-gradient(180deg,
         #07080B 0%,
         #0F1116 14%,
@@ -941,12 +942,17 @@
       .compliance-chips { grid-template-columns: 1fr; }
     }
     @media (max-width: 760px) {
-      .hero-inst-img { filter: saturate(0.25) contrast(1.06); }
-      .inst-spatula { left: 8%; top: 38%; width: 46vw; }
-      .inst-tweezers { left: 93%; top: 35%; width: 46vw; }
-      .inst-braces { left: 26%; top: 75%; width: 40vw; }
-      .inst-clamp { left: 32%; top: 24%; width: 22vw; }
-      .inst-tray { left: 80%; top: 68%; width: 42vw; }
+      /* Мобильная оптимизация 60 FPS: без тяжелых blur/filter и без конфликта CSS-парения со скроллом */
+      .header { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(11, 13, 17, 0.96); }
+      .btn-hero-outline, .hero-cue-pill, .hero-mini-btn { backdrop-filter: none; -webkit-backdrop-filter: none; }
+      .hero-inst-img { filter: none; }
+      .float-a, .float-b { animation: none; }
+      .hero-emal { height: 155svh; }
+      .inst-spatula { left: 8%; top: 38%; width: 44vw; }
+      .inst-tweezers { left: 93%; top: 35%; width: 44vw; }
+      .inst-braces { left: 26%; top: 75%; width: 38vw; }
+      .inst-clamp { left: 32%; top: 24%; width: 21vw; }
+      .inst-tray { left: 80%; top: 68%; width: 40vw; }
       .hero-quick-btns { display: none; }
     }
     @media (max-width: 560px) {
@@ -1735,7 +1741,7 @@
       e.target.textContent = on ? 'Изображения: выкл' : 'Изображения: вкл';
     });
 
-    // Плавная скролл-анимация стартового экрана в стиле Эмаль (GPU translate3d, без лагов на мобильных)
+    // Плавная скролл-анимация стартового экрана в стиле Эмаль (GPU translate3d + мягкий lerp для 60 FPS на телефонах)
     (function initEmalChromeHero() {
       const section = document.getElementById('top');
       const titleWrap = document.getElementById('heroTitleWrap');
@@ -1753,54 +1759,82 @@
         { rot: 22, op: 1.00, vx: 0.9, vy: 0.85 },
       ];
 
-      let rafId = 0;
       const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+      let cachedTotal = 1;
+      let cachedDistX = 320;
+      let cachedDistY = 220;
+      let cachedTop = 0;
+      let lastWidth = 0;
 
-      function renderHero() {
-        rafId = 0;
-        const rect = section.getBoundingClientRect();
-        const total = Math.max(1, section.offsetHeight - window.innerHeight);
-        const p = clamp(-rect.top / total, 0, 1);
+      function measure(force) {
+        const w = window.innerWidth;
+        if (!force && Math.abs(w - lastWidth) < 2) return;
+        lastWidth = w;
+        cachedTop = section.offsetTop;
+        cachedTotal = Math.max(1, section.offsetHeight - window.innerHeight);
+        cachedDistX = Math.min(w * 0.42, 480);
+        cachedDistY = Math.min(window.innerHeight * 0.34, 290);
+      }
 
-        // Разлет 5 хромированных инструментов
-        const distX = Math.min(window.innerWidth * 0.42, 480);
-        const distY = Math.min(window.innerHeight * 0.36, 300);
+      let targetP = 0;
+      let smoothP = 0;
+      let rafId = 0;
+
+      function applyProgress(p) {
         const instP = clamp(p / 0.72, 0, 1);
         const ease = 1 - Math.pow(1 - instP, 3);
-        movers.forEach((el, idx) => {
-          const s = specs[idx];
-          const tx = s.vx * distX * ease;
-          const ty = s.vy * distY * ease;
-          const rot = s.rot + s.vx * 18 * ease;
-          const sc = 1 + 0.08 * ease;
-          const op = s.op * (1 - clamp((p - 0.15) / 0.65, 0, 1));
-          el.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) rotate(${rot.toFixed(1)}deg) scale(${sc.toFixed(3)})`;
-          el.style.opacity = op.toFixed(3);
-        });
+        const instOpFade = 1 - clamp((p - 0.15) / 0.65, 0, 1);
 
-        // Фаза 1: логотип и заголовок плавно уходят
+        for (let idx = 0; idx < movers.length; idx++) {
+          const s = specs[idx];
+          const tx = s.vx * cachedDistX * ease;
+          const ty = s.vy * cachedDistY * ease;
+          const rot = s.rot + s.vx * 16 * ease;
+          const sc = 1 + 0.06 * ease;
+          const el = movers[idx];
+          el.style.transform = `translate3d(${tx.toFixed(1)}px,${ty.toFixed(1)}px,0) rotate(${rot.toFixed(1)}deg) scale(${sc.toFixed(3)})`;
+          el.style.opacity = (s.op * instOpFade).toFixed(3);
+        }
+
         const titleFade = clamp(p / 0.42, 0, 1);
         titleWrap.style.opacity = (1 - titleFade).toFixed(3);
-        titleWrap.style.transform = `translate3d(0, ${(-32 * titleFade).toFixed(1)}px, 0) scale(${(1 - 0.08 * titleFade).toFixed(3)})`;
+        titleWrap.style.transform = `translate3d(0,${(-28 * titleFade).toFixed(1)}px,0) scale(${(1 - 0.07 * titleFade).toFixed(3)})`;
 
-        // Фаза 2: слоган и кнопки плавно появляются
         const sloganIn = clamp((p - 0.34) / 0.38, 0, 1);
         sloganWrap.style.opacity = sloganIn.toFixed(3);
         sloganWrap.style.visibility = sloganIn > 0.02 ? 'visible' : 'hidden';
         sloganWrap.style.pointerEvents = sloganIn > 0.4 ? 'auto' : 'none';
-        sloganWrap.style.transform = `translate3d(0, ${(28 * (1 - sloganIn)).toFixed(1)}px, 0)`;
+        sloganWrap.style.transform = `translate3d(0,${(24 * (1 - sloganIn)).toFixed(1)}px,0)`;
 
         if (progressBar) progressBar.style.transform = `scaleX(${p.toFixed(4)})`;
         if (cueText) cueText.textContent = p > 0.55 ? 'К направлениям и ценам' : 'Листайте. Улыбайтесь.';
       }
 
-      function onScroll() {
-        if (!rafId) rafId = requestAnimationFrame(renderHero);
+      function tick() {
+        const diff = targetP - smoothP;
+        if (Math.abs(diff) < 0.0008) {
+          smoothP = targetP;
+          applyProgress(smoothP);
+          rafId = 0;
+          return;
+        }
+        smoothP += diff * 0.22;
+        applyProgress(smoothP);
+        rafId = requestAnimationFrame(tick);
       }
 
+      function onScroll() {
+        targetP = clamp((window.scrollY - cachedTop) / cachedTotal, 0, 1);
+        if (!rafId) rafId = requestAnimationFrame(tick);
+      }
+
+      measure(true);
+      targetP = clamp((window.scrollY - cachedTop) / cachedTotal, 0, 1);
+      smoothP = targetP;
+      applyProgress(smoothP);
+
       window.addEventListener('scroll', onScroll, { passive: true });
-      window.addEventListener('resize', onScroll, { passive: true });
-      renderHero();
+      window.addEventListener('resize', () => { measure(false); onScroll(); }, { passive: true });
     })();
   </script>
 </body>
