@@ -10,20 +10,23 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      /* Палитра 1-го стиля «Эмаль» */
-      --black: #010101;
-      --charcoal: #0D131B;
-      --graphite: #252A30;
-      --slate: #626262;
-      --silver: #9AA7B4;
-      --brand: #2D9FFD;
-      --brand-hover: #0872C8;
-      --brand-soft: #D7E8F5;
-      --brand-line: #BFD6E8;
-      --steel: #244B6B;
-      --steel-hover: #193C59;
+      /* Палитра: металлический серебряный хром + белый + светло-серый + черный */
+      --black: #0B0D10;
+      --charcoal: #13161B;
+      --graphite: #252A33;
+      --slate: #5A626E;
+      --silver: #9FA8B6;
+      --chrome-bright: #E8ECF2;
+      --chrome-mid: #AEB7C4;
+      --chrome-dark: #3B4350;
+      --chrome-btn: linear-gradient(135deg, #FFFFFF 0%, #D9E0E9 36%, #A3AEBD 68%, #EEF2F7 100%);
+      --chrome-btn-hover: linear-gradient(135deg, #FFFFFF 0%, #E7ECF3 40%, #BDC6D4 72%, #FFFFFF 100%);
+      --chrome-dark-btn: linear-gradient(135deg, #2D333E 0%, #525C6B 48%, #1C2028 100%);
+      --chrome-dark-btn-hover: linear-gradient(135deg, #3A4250 0%, #647082 48%, #252A34 100%);
+      --chrome-surface: linear-gradient(135deg, #F0F3F7 0%, #E1E6EE 52%, #EDF1F6 100%);
+      --chrome-border: #C5CDD9;
       --line-dark: rgba(255, 255, 255, 0.14);
-      --line-light: #DCDFE3;
+      --line-light: #D9DEE6;
       --gray-bg: #F1F1F1;
       --white: #FFFFFF;
       --radius: 14px;
@@ -34,9 +37,13 @@
       0%, 100% { transform: translateY(3px) rotate(-0.8deg); }
       50% { transform: translateY(-7px) rotate(0.8deg); }
     }
-    @keyframes logo-float {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-5px); }
+    @keyframes float-a {
+      0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+      50% { transform: translateY(-10px) rotate(1.5deg); }
+    }
+    @keyframes float-b {
+      0%, 100% { transform: translateY(-7px) rotate(1.5deg); }
+      50% { transform: translateY(7px) rotate(-1.5deg); }
     }
 
     * { box-sizing: border-box; }
@@ -104,15 +111,17 @@
     }
     .a11y-btn.active { background: #FFFFFF; color: #111214; }
 
-    /* Шапка (стиль Эмаль) */
+    /* Шапка (полированный темный хром) */
     .header {
-      position: sticky;
+      position: fixed;
       top: 0;
-      z-index: 100;
-      background: rgba(11, 16, 23, 0.95);
+      left: 0;
+      right: 0;
+      z-index: 120;
+      background: rgba(11, 13, 17, 0.86);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--line-dark);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     }
     .header-inner {
       max-width: var(--maxw);
@@ -148,7 +157,7 @@
 
     .nav { display: flex; align-items: center; gap: 24px; }
     .nav a, .nav-btn {
-      color: #D4DEE8;
+      color: #D2D8E2;
       text-decoration: none;
       font-size: 13.5px;
       background: none;
@@ -158,87 +167,178 @@
       cursor: pointer;
       transition: color .15s ease;
     }
-    .nav a:hover, .nav-btn:hover { color: var(--brand); }
+    .nav a:hover, .nav-btn:hover { color: var(--white); }
 
     .header-actions { display: flex; align-items: center; gap: 8px; }
     .icon-btn {
       width: 36px;
       height: 36px;
       border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.2);
       background: transparent;
-      color: #E5EDF5;
+      color: #E5E9F0;
       display: grid;
       place-items: center;
       cursor: pointer;
       transition: background .15s ease, border-color .15s ease;
     }
-    .icon-btn:hover { background: rgba(45, 159, 253, 0.15); border-color: var(--brand); }
+    .icon-btn:hover { background: rgba(255, 255, 255, 0.1); border-color: #D9E0E9; }
     .btn-header {
-      padding: 9px 17px;
+      padding: 9px 18px;
       border-radius: 8px;
-      border: 1px solid var(--brand);
-      background: var(--brand);
-      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      background: var(--chrome-btn);
+      color: var(--black);
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
-      transition: background .15s ease, border-color .15s ease;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.85), 0 4px 14px rgba(0,0,0,0.28);
+      transition: all .15s ease;
     }
-    .btn-header:hover { background: var(--brand-hover); border-color: var(--brand-hover); }
+    .btn-header:hover { background: var(--chrome-btn-hover); transform: translateY(-1px); }
 
-    /* Первый экран (глубокий темный + чистый логотип без рамки + голубой акцент Эмаль) */
-    .hero {
+    /* =========================================================
+       Стартовый экран в стиле Эмаль (Хром / Серебряный металлик)
+       ========================================================= */
+    .hero-emal {
       position: relative;
-      background: linear-gradient(180deg, #0B121B 0%, #101A27 52%, #0D1219 100%);
-      color: var(--white);
-      padding: 76px 24px 62px;
-      border-bottom: 1px solid var(--line-dark);
+      height: 175svh;
+      background: #F1F1F1;
     }
-    .hero-inner {
-      max-width: var(--maxw);
-      margin: 0 auto;
+    .hero-stage {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      min-height: 580px;
+      overflow: hidden;
+      isolation: isolate;
+      background: linear-gradient(180deg,
+        #07080B 0%,
+        #0F1116 14%,
+        #1D222B 32%,
+        #444D5B 54%,
+        #8D97A6 75%,
+        #CFD6E0 89%,
+        #F1F1F1 100%);
+      color: var(--white);
+    }
+    /* Легкий металлический световой блик-полоса (без ауры вокруг лого) */
+    .hero-stage::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(115deg, transparent 22%, rgba(255,255,255,0.06) 46%, rgba(255,255,255,0.12) 50%, rgba(255,255,255,0.04) 54%, transparent 76%);
+      z-index: 1;
+    }
+
+    .hero-inst-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .hero-inst-pos {
+      position: absolute;
+      transform: translate(-50%, -50%);
+    }
+    .hero-inst-mover {
+      will-change: transform, opacity;
+      backface-visibility: hidden;
+    }
+    .hero-inst-img {
+      display: block;
+      width: 100%;
+      height: auto;
+      user-select: none;
+      pointer-events: none;
+      filter: drop-shadow(8px 18px 14px rgba(0, 0, 0, 0.24)) saturate(0.25) contrast(1.06);
+    }
+    .inst-spatula { left: 10%; top: 44%; width: min(30vw, 420px); }
+    .inst-tweezers { left: 90%; top: 38%; width: min(29vw, 410px); }
+    .inst-braces { left: 26%; top: 76%; width: min(23vw, 330px); z-index: 4; }
+    .inst-clamp { left: 33%; top: 27%; width: min(13vw, 185px); }
+    .inst-tray { left: 77%; top: 70%; width: min(24vw, 330px); }
+    .float-a { animation: float-a 7s ease-in-out infinite; }
+    .float-b { animation: float-b 8s ease-in-out infinite; }
+
+    /* Фаза 1: Центр - логотип без рамки + крупное название в хроме */
+    .hero-title-wrap {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
       text-align: center;
+      padding: 68px 24px 70px;
+      pointer-events: none;
+      will-change: transform, opacity;
     }
     .hero-logo-img {
-      width: 112px;
-      height: 112px;
+      width: clamp(82px, 10vw, 114px);
+      height: clamp(82px, 10vw, 114px);
       object-fit: contain;
       display: block;
-      margin-bottom: 22px;
-      animation: logo-float 6s ease-in-out infinite;
+      margin-bottom: 18px;
     }
     .hero-eyebrow {
       font-size: 11.5px;
       letter-spacing: 0.28em;
       text-transform: uppercase;
-      color: #6BBBF9;
+      color: #DCE2EB;
       margin-bottom: 12px;
-      font-weight: 600;
+      font-weight: 500;
     }
-    .hero h1 {
+    .hero-emal h1 {
       margin: 0;
-      font-size: clamp(34px, 6vw, 56px);
-      font-weight: 300;
-      letter-spacing: 0.24em;
+      font-size: clamp(42px, 9.5vw, 128px);
+      font-weight: 700;
+      letter-spacing: -0.04em;
       text-transform: uppercase;
-      line-height: 1.15;
-      padding-left: 0.24em;
+      line-height: 0.96;
+      background: linear-gradient(180deg, #FFFFFF 0%, #E7ECF3 52%, #AAB4C3 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
-    .hero-sub {
-      margin: 16px auto 0;
-      max-width: 520px;
+
+    /* Фаза 2: Слоган и кнопки при прокрутке */
+    .hero-slogan-wrap {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 68px 24px 64px;
+      opacity: 0;
+      visibility: hidden;
+      will-change: transform, opacity;
+    }
+    .hero-slogan-title {
+      margin: 0;
+      font-size: clamp(32px, 5.2vw, 72px);
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: -0.04em;
+      color: var(--white);
+      text-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+    }
+    .hero-slogan-sub {
+      margin: 18px auto 0;
+      max-width: 540px;
       font-size: 15.5px;
-      color: #C4D0DC;
-      font-weight: 300;
-      line-height: 1.6;
+      color: #E7ECF3;
+      font-weight: 400;
+      line-height: 1.55;
     }
     .hero-actions {
-      margin-top: 32px;
+      margin-top: 30px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -248,22 +348,25 @@
     .btn-hero-primary {
       padding: 14px 28px;
       border-radius: 10px;
-      border: 1px solid var(--brand);
-      background: var(--brand);
-      color: var(--white);
+      border: 1px solid rgba(255,255,255,0.75);
+      background: var(--chrome-btn);
+      color: var(--black);
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       cursor: pointer;
+      text-decoration: none;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), 0 10px 26px rgba(0,0,0,0.28);
       transition: all .15s ease;
     }
-    .btn-hero-primary:hover { background: var(--brand-hover); border-color: var(--brand-hover); transform: translateY(-1px); }
+    .btn-hero-primary:hover { background: var(--chrome-btn-hover); transform: translateY(-1px); }
     .btn-hero-outline {
       padding: 14px 22px;
       border-radius: 10px;
-      border: 1px solid rgba(255,255,255,0.26);
-      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.38);
+      background: rgba(15, 18, 24, 0.42);
+      backdrop-filter: blur(8px);
       color: var(--white);
       font-size: 13px;
       font-weight: 500;
@@ -277,39 +380,119 @@
       gap: 8px;
       transition: all .15s ease;
     }
-    .btn-hero-outline:hover { border-color: var(--brand); background: rgba(45, 159, 253, 0.12); }
+    .btn-hero-outline:hover { border-color: var(--white); background: rgba(15, 18, 24, 0.72); }
 
+    /* Нижняя панель первого экрана (как в Эмали) */
+    .hero-bottom-bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 24px;
+      z-index: 5;
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .hero-cue {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: #1A1E25;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .hero-cue-pill {
+      width: 36px;
+      height: 46px;
+      border-radius: 999px;
+      border: 1px solid rgba(17, 20, 26, 0.35);
+      display: grid;
+      place-items: center;
+      background: rgba(255, 255, 255, 0.45);
+      backdrop-filter: blur(6px);
+    }
+    .hero-quick-btns {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .hero-mini-btn {
+      padding: 9px 15px;
+      border-radius: 8px;
+      border: 1px solid rgba(17, 20, 26, 0.25);
+      background: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(8px);
+      color: var(--black);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all .15s ease;
+    }
+    .hero-mini-btn:hover { background: var(--black); color: var(--white); border-color: var(--black); }
+    .hero-progress {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      z-index: 6;
+      background: linear-gradient(90deg, #525C6B, #FFFFFF, #525C6B);
+      transform-origin: left;
+      transform: scaleX(0);
+    }
+
+    /* Полоса преимуществ под первым экраном */
+    .pillars-strip {
+      background: var(--gray-bg);
+      padding: 30px 24px 54px;
+    }
     .hero-pillars {
-      margin-top: 52px;
-      width: 100%;
+      max-width: var(--maxw);
+      margin: 0 auto;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 16px;
     }
     .pillar {
       padding: 22px 24px;
-      border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 12px;
-      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--line-light);
+      border-radius: 14px;
+      background: var(--white);
       text-align: left;
     }
-    .pillar-num { font-size: 11.5px; font-weight: 700; letter-spacing: 0.16em; color: var(--brand); margin-bottom: 8px; }
+    .pillar-num {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: #6E7785;
+      margin-bottom: 8px;
+    }
     .pillar h3 {
       margin: 0 0 6px;
       font-size: 15px;
       font-weight: 600;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
-      color: var(--white);
+      color: var(--black);
     }
-    .pillar p { margin: 0; font-size: 13.5px; color: #B4C0CC; line-height: 1.5; }
+    .pillar p { margin: 0; font-size: 13.5px; color: var(--slate); line-height: 1.5; }
 
-    /* Секции (стиль Эмаль: белый / светло-серый #F1F1F1 / голубой #D7E8F5 / черный) */
+    /* Секции (хром + белый + светло-серый + черный) */
     .section { padding: 80px 24px; }
     .section-white { background: var(--white); color: var(--black); }
     .section-gray { background: var(--gray-bg); color: var(--black); border-top: 1px solid var(--line-light); border-bottom: 1px solid var(--line-light); }
     .section-dark {
-      background: linear-gradient(180deg, #0D131B 0%, #090C11 100%);
+      background: linear-gradient(180deg, #13161C 0%, #0A0C0F 100%);
       color: var(--white);
     }
     .container { max-width: var(--maxw); margin: 0 auto; }
@@ -327,10 +510,10 @@
       font-weight: 700;
       letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: var(--brand-hover);
+      color: #6B7482;
       margin-bottom: 8px;
     }
-    .section-dark .eyebrow { color: var(--brand); }
+    .section-dark .eyebrow { color: #B8C1CE; }
 
     .section-title {
       margin: 0;
@@ -341,13 +524,13 @@
     }
     .section-desc { margin: 0; max-width: 420px; font-size: 14.5px; color: var(--slate); }
 
-    /* Направления (6 цельных светло-серых карточек #F1F1F1 + парящие 3D-зубы mix-blend-multiply как в Эмали) */
+    /* Направления (6 цельных карточек #F1F1F1 + парящие 3D-зубы mix-blend-multiply + хромовые акценты) */
     #services { background: var(--white); border-bottom: 1px solid var(--line-light); }
     .quick-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
     .quick-card {
       position: relative;
       background: var(--gray-bg);
-      border: 1px solid #E2E4E7;
+      border: 1px solid #DFE3E8;
       border-radius: 16px;
       padding: 26px 24px 22px;
       display: grid;
@@ -360,10 +543,10 @@
       transition: transform .22s cubic-bezier(.22, 1, .36, 1), border-color .2s ease, box-shadow .22s ease, background .2s ease;
     }
     .quick-card:hover {
-      background: #E9EFF4;
-      border-color: var(--brand);
+      background: linear-gradient(145deg, #F5F7FA 0%, #E7EBF1 100%);
+      border-color: #9AA4B2;
       transform: translateY(-3px);
-      box-shadow: 0 18px 36px rgba(36, 75, 107, 0.12);
+      box-shadow: 0 18px 36px rgba(17, 22, 30, 0.1);
     }
     .quick-body {
       display: flex;
@@ -400,10 +583,10 @@
       position: absolute;
       left: 0;
       top: 7px;
-      width: 5px;
-      height: 5px;
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
-      background: var(--brand);
+      background: linear-gradient(135deg, #B5BECB 0%, #4E5766 100%);
     }
     .quick-art {
       position: relative;
@@ -420,10 +603,10 @@
       width: 12px;
       height: 12px;
       pointer-events: none;
-      opacity: 0.28;
+      opacity: 0.3;
     }
-    .quick-art::before { top: 0; left: 0; border-top: 1px solid var(--black); border-left: 1px solid var(--black); }
-    .quick-art::after { bottom: 0; right: 0; border-bottom: 1px solid var(--black); border-right: 1px solid var(--black); }
+    .quick-art::before { top: 0; left: 0; border-top: 1px solid #434B57; border-left: 1px solid #434B57; }
+    .quick-art::after { bottom: 0; right: 0; border-bottom: 1px solid #434B57; border-right: 1px solid #434B57; }
     .quick-art img {
       width: 148px;
       height: 148px;
@@ -450,16 +633,16 @@
     .quick-more {
       padding: 7px 14px;
       border-radius: 8px;
-      border: 1px solid var(--brand-line);
+      border: 1px solid var(--chrome-border);
       background: var(--white);
-      color: var(--steel);
+      color: var(--graphite);
       font-size: 12.5px;
       font-weight: 600;
       transition: all .18s ease;
     }
     .quick-card:hover .quick-more {
-      background: var(--brand);
-      border-color: var(--brand);
+      background: var(--chrome-dark-btn);
+      border-color: #2D333E;
       color: var(--white);
     }
 
@@ -467,8 +650,8 @@
       margin-top: 26px;
       padding: 18px 22px;
       border-radius: var(--radius);
-      border: 1px solid var(--brand-line);
-      background: var(--brand-soft);
+      border: 1px solid var(--chrome-border);
+      background: var(--chrome-surface);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -476,12 +659,12 @@
       flex-wrap: wrap;
     }
     .photo-trigger-bar p { margin: 0; font-size: 14px; color: var(--graphite); }
-    .photo-trigger-bar b { color: var(--steel); font-weight: 600; }
+    .photo-trigger-bar b { color: var(--black); font-weight: 600; }
     .btn-outline-dark {
       padding: 10px 18px;
       border-radius: 10px;
-      border: 1px solid var(--steel);
-      background: var(--steel);
+      border: 1px solid #2D333E;
+      background: var(--chrome-dark-btn);
       color: var(--white);
       font-family: inherit;
       font-size: 13.5px;
@@ -492,7 +675,7 @@
       gap: 8px;
       transition: all .15s ease;
     }
-    .btn-outline-dark:hover { background: var(--steel-hover); border-color: var(--steel-hover); }
+    .btn-outline-dark:hover { background: var(--chrome-dark-btn-hover); }
 
     /* Прайс */
     .price-controls {
@@ -501,18 +684,18 @@
     }
     .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
     .tab-btn {
-      padding: 9px 16px; border-radius: 8px; border: 1px solid #D0D5DC;
+      padding: 9px 16px; border-radius: 8px; border: 1px solid #CDD3DC;
       background: var(--white); color: var(--graphite);
       font-size: 13.5px; font-weight: 500; cursor: pointer; transition: all .15s ease;
     }
-    .tab-btn:hover { border-color: var(--brand); color: var(--brand-hover); }
-    .tab-btn.active { background: var(--black); border-color: var(--black); color: var(--white); }
+    .tab-btn:hover { border-color: #434B57; color: var(--black); }
+    .tab-btn.active { background: var(--chrome-dark-btn); border-color: #252A33; color: var(--white); }
 
     .price-search {
-      padding: 9px 14px; border-radius: 8px; border: 1px solid #D0D5DC;
+      padding: 9px 14px; border-radius: 8px; border: 1px solid #CDD3DC;
       background: var(--white); font-family: inherit; font-size: 13.5px; min-width: 240px; outline: none;
     }
-    .price-search:focus { border-color: var(--brand); }
+    .price-search:focus { border-color: #434B57; }
 
     .price-table-wrap {
       background: var(--white);
@@ -529,10 +712,11 @@
       border-bottom: 1px solid var(--line-light);
     }
     .price-row:last-child { border-bottom: none; }
-    .price-row:hover { background: #F7FAFD; }
+    .price-row:hover { background: #F7F9FB; }
     .price-code {
       font-family: ui-monospace, Consolas, monospace;
-      font-size: 12px; color: var(--steel); background: var(--brand-soft);
+      font-size: 12px; color: #3A424E; background: #EAEFF5;
+      border: 1px solid #D7DDE6;
       padding: 4px 8px; border-radius: 6px; width: fit-content; font-weight: 600;
     }
     .price-name { font-size: 14.5px; font-weight: 500; color: var(--black); }
@@ -542,33 +726,33 @@
     .doctors-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; max-width: 820px; }
     .doc-card {
       background: var(--gray-bg);
-      border: 1px solid #E2E4E7;
-      border-left: 3px solid var(--brand);
+      border: 1px solid #DFE3E8;
+      border-left: 3px solid #6E7887;
       border-radius: var(--radius);
       padding: 26px;
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
-    .doc-role { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--brand-hover); font-weight: 700; }
+    .doc-role { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.12em; color: #4A5361; font-weight: 700; }
     .doc-name { margin: 0; font-size: 20px; font-weight: 600; }
     .doc-meta { font-size: 14px; color: var(--slate); line-height: 1.55; margin: 0; }
     .doc-foot {
-      margin-top: 12px; padding-top: 14px; border-top: 1px solid #E0E3E6;
+      margin-top: 12px; padding-top: 14px; border-top: 1px solid #DDE1E6;
       display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--slate);
     }
 
     /* О клинике и документы */
     .legal-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 24px; }
     .legal-box {
-      border: 1px solid var(--line-dark);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: var(--radius);
       padding: 28px;
-      background: rgba(255,255,255,0.03);
+      background: linear-gradient(160deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.015) 100%);
     }
     .legal-list {
       margin: 16px 0 0; padding: 0; list-style: none; display: grid; gap: 11px;
-      font-size: 14px; color: #D1DAE3;
+      font-size: 14px; color: #D4DAE3;
     }
     .legal-list li {
       display: flex; justify-content: space-between; gap: 14px;
@@ -579,19 +763,19 @@
 
     .compliance-chips { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
     .comp-btn {
-      padding: 13px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.14);
+      padding: 13px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.16);
       background: rgba(255,255,255,0.04); color: var(--white); text-align: left; cursor: pointer;
       transition: all .15s ease;
     }
-    .comp-btn:hover { background: rgba(45, 159, 253, 0.16); border-color: var(--brand); }
+    .comp-btn:hover { background: rgba(255, 255, 255, 0.11); border-color: #D2DAE6; }
     .comp-btn strong { display: block; font-size: 13.5px; font-weight: 600; margin-bottom: 3px; }
     .comp-btn span { font-size: 12px; color: var(--silver); }
 
-    /* Контакты (фирменный светло-голубой блок Эмаль #D7E8F5 + кнопка #244B6B) */
+    /* Контакты (матовое сатиновое серебро + темный хром) */
     .contacts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
     .contact-card {
-      background: var(--brand-soft);
-      border: 1px solid var(--brand-line);
+      background: var(--chrome-surface);
+      border: 1px solid var(--chrome-border);
       border-radius: var(--radius);
       padding: 30px;
       display: flex;
@@ -599,15 +783,15 @@
       gap: 16px;
     }
     .contact-row { display: flex; flex-direction: column; gap: 3px; }
-    .contact-label { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--steel); font-weight: 700; }
+    .contact-label { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.12em; color: #4A5361; font-weight: 700; }
     .contact-val { font-size: 18px; font-weight: 600; color: var(--black); text-decoration: none; }
-    a.contact-val:hover { color: var(--brand-hover); }
+    a.contact-val:hover { opacity: 0.72; }
 
     .location-card {
       border-radius: var(--radius);
       padding: 32px;
-      background: linear-gradient(145deg, #0E1722 0%, #090D12 100%);
-      border: 1px solid rgba(255,255,255,0.1);
+      background: linear-gradient(145deg, #1E232B 0%, #0E1014 100%);
+      border: 1px solid rgba(255,255,255,0.14);
       color: var(--white);
       display: flex;
       flex-direction: column;
@@ -668,18 +852,18 @@
       width: 100%; padding: 11px 13px; border-radius: 10px; border: 1px solid #D1D5DB;
       font-family: inherit; font-size: 14px; outline: none;
     }
-    .form-input:focus { border-color: var(--brand); }
+    .form-input:focus { border-color: #434B57; }
     .pdn-check {
       display: flex; align-items: flex-start; gap: 9px; font-size: 12px; color: var(--slate);
       margin: 14px 0 18px; cursor: pointer;
     }
-    .pdn-check input { margin-top: 3px; width: 16px; height: 16px; accent-color: var(--steel); }
+    .pdn-check input { margin-top: 3px; width: 16px; height: 16px; accent-color: #2D333E; }
     .btn-submit {
       width: 100%; padding: 13px; border-radius: 10px; border: none;
-      background: var(--steel); color: var(--white); font-size: 14px; font-weight: 600; cursor: pointer;
+      background: var(--chrome-dark-btn); color: var(--white); font-size: 14px; font-weight: 600; cursor: pointer;
       transition: background .15s ease;
     }
-    .btn-submit:hover { background: var(--steel-hover); }
+    .btn-submit:hover { background: var(--chrome-dark-btn-hover); }
     .btn-submit:disabled { opacity: 0.45; cursor: not-allowed; }
     .search-result-item {
       padding: 11px 12px; border-bottom: 1px solid var(--line-light);
@@ -756,20 +940,29 @@
       .price-code { grid-column: 1 / -1; }
       .compliance-chips { grid-template-columns: 1fr; }
     }
+    @media (max-width: 760px) {
+      .hero-inst-img { filter: saturate(0.25) contrast(1.06); }
+      .inst-spatula { left: 8%; top: 38%; width: 46vw; }
+      .inst-tweezers { left: 93%; top: 35%; width: 46vw; }
+      .inst-braces { left: 26%; top: 75%; width: 40vw; }
+      .inst-clamp { left: 32%; top: 24%; width: 22vw; }
+      .inst-tray { left: 80%; top: 68%; width: 42vw; }
+      .hero-quick-btns { display: none; }
+    }
     @media (max-width: 560px) {
+      .header-inner { padding: 0 14px; height: 62px; }
+      .brand-text-sm span { display: none; }
+      .section { padding: 54px 16px; }
+      .lightbox-thumbs { grid-template-columns: repeat(4, 1fr); gap: 6px; }
+      .thumb-btn { height: 52px; }
       .quick-card { grid-template-columns: 1fr 124px; min-height: 184px; padding: 18px 16px; gap: 12px; }
       .quick-card h3 { font-size: 17px; }
       .quick-art { width: 124px; height: 124px; }
       .quick-art img { width: 112px; height: 112px; }
     }
-    @media (max-width: 560px) {
-      .header-inner { padding: 0 14px; height: 62px; }
-      .brand-text-sm span { display: none; }
-      .hero { padding: 48px 16px 42px; }
-      .hero h1 { font-size: 30px; letter-spacing: 0.16em; }
-      .section { padding: 54px 16px; }
-      .lightbox-thumbs { grid-template-columns: repeat(4, 1fr); gap: 6px; }
-      .thumb-btn { height: 52px; }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-emal { height: 100svh; }
+      .float-a, .float-b, .quick-art img { animation: none; }
     }
   </style>
 </head>
@@ -828,45 +1021,93 @@
     </div>
   </header>
 
-  <section class="hero" id="top">
-    <div class="hero-inner">
-      <img src="./img/logo-white.png" alt="Логотип ВВ Эстетик" class="hero-logo-img" />
-
-      <div class="hero-eyebrow">Центр клинической стоматологии · Ярославль</div>
-      <h1>ВВ Эстетик</h1>
-      <p class="hero-sub">
-        Эстетическая и клиническая стоматология полного цикла.
-        Точная диагностика, бережное лечение и прозрачные цены.
-      </p>
-
-      <div class="hero-actions">
-        <button class="btn-hero-primary" data-open-booking>Записаться на приём</button>
-        <a href="#prices" class="btn-hero-outline">Прайс-лист</a>
-        <button class="btn-hero-outline" data-open-gallery="0">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M21 16l-5-5-6 6"/></svg>
-          Фотографии клиники
-        </button>
-      </div>
-
-      <div class="hero-pillars">
-        <div class="pillar">
-          <div class="pillar-num">01</div>
-          <h3>Прозрачный план</h3>
-          <p>Подробная консультация и фиксированная смета до начала лечения. Первичный приём от 600 ₽.</p>
+  <!-- Стартовый экран в стиле Эмаль (Серебряный хром + 5 парящих 3D-инструментов) -->
+  <section class="hero-emal" id="top">
+    <div class="hero-stage">
+      <div class="hero-inst-layer" aria-hidden="true">
+        <div class="hero-inst-pos inst-spatula">
+          <div class="hero-inst-mover" data-inst="0" style="transform:rotate(28deg);opacity:0.86;">
+            <img src="./img/instruments/spatula.png" alt="" class="hero-inst-img float-a" style="animation-delay:-2s;" />
+          </div>
         </div>
-        <div class="pillar">
-          <div class="pillar-num">02</div>
-          <h3>Собственное КТ</h3>
-          <p>Компьютерная томография, лечение под микроскопом и 3D-планирование на месте.</p>
+        <div class="hero-inst-pos inst-tweezers">
+          <div class="hero-inst-mover" data-inst="1" style="transform:rotate(28deg);opacity:0.9;">
+            <img src="./img/instruments/tweezers.png" alt="" class="hero-inst-img float-b" />
+          </div>
         </div>
-        <div class="pillar">
-          <div class="pillar-num">03</div>
-          <h3>Полный цикл</h3>
-          <p>Терапия, имплантация SuperLine / Osstem, керамика E.max, цирконий и ортодонтия.</p>
+        <div class="hero-inst-pos inst-braces">
+          <div class="hero-inst-mover" data-inst="2" style="transform:rotate(-18deg);opacity:1;">
+            <img src="./img/instruments/braces.png" alt="" class="hero-inst-img float-a" style="animation-direction:reverse;" />
+          </div>
+        </div>
+        <div class="hero-inst-pos inst-clamp">
+          <div class="hero-inst-mover" data-inst="3" style="transform:rotate(-24deg);opacity:0.9;">
+            <img src="./img/instruments/clamp.png" alt="" class="hero-inst-img float-b" style="animation-delay:-3s;" />
+          </div>
+        </div>
+        <div class="hero-inst-pos inst-tray">
+          <div class="hero-inst-mover" data-inst="4" style="transform:rotate(22deg);opacity:1;">
+            <img src="./img/instruments/impression-tray.png" alt="" class="hero-inst-img float-a" style="animation-delay:-4s;" />
+          </div>
         </div>
       </div>
+
+      <div class="hero-title-wrap" id="heroTitleWrap">
+        <img src="./img/logo-white.png" alt="Логотип ВВ Эстетик" class="hero-logo-img" />
+        <div class="hero-eyebrow">Центр клинической стоматологии · Ярославль</div>
+        <h1>ВВ Эстетик</h1>
+      </div>
+
+      <div class="hero-slogan-wrap" id="heroSloganWrap">
+        <p class="hero-slogan-title">Здоровье начинается<br />с улыбки</p>
+        <p class="hero-slogan-sub">
+          Эстетическая и клиническая стоматология полного цикла в Ярославле.
+          Точная диагностика, лечение под микроскопом и прозрачные цены.
+        </p>
+        <div class="hero-actions">
+          <button class="btn-hero-primary" data-open-booking>Записаться на приём</button>
+          <a href="#prices" class="btn-hero-outline">Прайс-лист</a>
+          <button class="btn-hero-outline" data-open-gallery="0">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M21 16l-5-5-6 6"/></svg>
+            Фотографии клиники
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-bottom-bar">
+        <a href="#services" class="hero-cue">
+          <span class="hero-cue-pill">↓</span>
+          <span id="heroCueText">Листайте. Улыбайтесь.</span>
+        </a>
+        <div class="hero-quick-btns">
+          <a href="#prices" class="hero-mini-btn">Прайс-лист</a>
+          <button class="hero-mini-btn" data-open-gallery="0" type="button">Фотографии клиники</button>
+        </div>
+      </div>
+
+      <div class="hero-progress" id="heroProgress" aria-hidden="true"></div>
     </div>
   </section>
+
+  <div class="pillars-strip">
+    <div class="hero-pillars">
+      <div class="pillar">
+        <div class="pillar-num">01</div>
+        <h3>Прозрачный план</h3>
+        <p>Подробная консультация и фиксированная смета до начала лечения. Первичный приём от 600 ₽.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">02</div>
+        <h3>Собственное КТ</h3>
+        <p>Компьютерная томография, лечение под микроскопом и 3D-планирование на месте.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">03</div>
+        <h3>Полный цикл</h3>
+        <p>Терапия, имплантация SuperLine / Osstem, керамика E.max, цирконий и ортодонтия.</p>
+      </div>
+    </div>
+  </div>
 
   <section class="section section-white" id="services">
     <div class="container">
@@ -1093,7 +1334,7 @@
           <ul class="legal-list">
             <li><span>ИНН / ОГРН</span><b>7604400580 / 1257600002296</b></li>
             <li><span>Медицинская лицензия</span><b>Л041-01132-76/06778740</b></li>
-            <li><span>Дата выдачи (Приказ №507ол)</span><b>10.09.2026 <span style="color:#6BBBF9;font-weight:600;">(действует)</span></b></li>
+            <li><span>Дата выдачи (Приказ №507ол)</span><b>10.09.2026 <span style="color:#E2E7F0;font-weight:600;">(действует)</span></b></li>
             <li><span>Лицензирующий орган</span><b>Минздрав Ярославской области</b></li>
             <li><span>Адрес</span><b>г. Ярославль, ул. Б. Техническая, д. 13, пом. 1006</b></li>
             <li><span>Участие в ОМС</span><b>Не участвует (только платные услуги)</b></li>
@@ -1493,6 +1734,74 @@
       const on = document.body.classList.toggle('a11y-noimg');
       e.target.textContent = on ? 'Изображения: выкл' : 'Изображения: вкл';
     });
+
+    // Плавная скролл-анимация стартового экрана в стиле Эмаль (GPU translate3d, без лагов на мобильных)
+    (function initEmalChromeHero() {
+      const section = document.getElementById('top');
+      const titleWrap = document.getElementById('heroTitleWrap');
+      const sloganWrap = document.getElementById('heroSloganWrap');
+      const progressBar = document.getElementById('heroProgress');
+      const cueText = document.getElementById('heroCueText');
+      const movers = Array.from(document.querySelectorAll('[data-inst]'));
+      if (!section || !titleWrap || !sloganWrap) return;
+
+      const specs = [
+        { rot: 28, op: 0.86, vx: -1, vy: -0.35 },
+        { rot: 28, op: 0.90, vx: 1, vy: -0.25 },
+        { rot: -18, op: 1.00, vx: -0.8, vy: 0.9 },
+        { rot: -24, op: 0.90, vx: -0.6, vy: -0.8 },
+        { rot: 22, op: 1.00, vx: 0.9, vy: 0.85 },
+      ];
+
+      let rafId = 0;
+      const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+
+      function renderHero() {
+        rafId = 0;
+        const rect = section.getBoundingClientRect();
+        const total = Math.max(1, section.offsetHeight - window.innerHeight);
+        const p = clamp(-rect.top / total, 0, 1);
+
+        // Разлет 5 хромированных инструментов
+        const distX = Math.min(window.innerWidth * 0.42, 480);
+        const distY = Math.min(window.innerHeight * 0.36, 300);
+        const instP = clamp(p / 0.72, 0, 1);
+        const ease = 1 - Math.pow(1 - instP, 3);
+        movers.forEach((el, idx) => {
+          const s = specs[idx];
+          const tx = s.vx * distX * ease;
+          const ty = s.vy * distY * ease;
+          const rot = s.rot + s.vx * 18 * ease;
+          const sc = 1 + 0.08 * ease;
+          const op = s.op * (1 - clamp((p - 0.15) / 0.65, 0, 1));
+          el.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) rotate(${rot.toFixed(1)}deg) scale(${sc.toFixed(3)})`;
+          el.style.opacity = op.toFixed(3);
+        });
+
+        // Фаза 1: логотип и заголовок плавно уходят
+        const titleFade = clamp(p / 0.42, 0, 1);
+        titleWrap.style.opacity = (1 - titleFade).toFixed(3);
+        titleWrap.style.transform = `translate3d(0, ${(-32 * titleFade).toFixed(1)}px, 0) scale(${(1 - 0.08 * titleFade).toFixed(3)})`;
+
+        // Фаза 2: слоган и кнопки плавно появляются
+        const sloganIn = clamp((p - 0.34) / 0.38, 0, 1);
+        sloganWrap.style.opacity = sloganIn.toFixed(3);
+        sloganWrap.style.visibility = sloganIn > 0.02 ? 'visible' : 'hidden';
+        sloganWrap.style.pointerEvents = sloganIn > 0.4 ? 'auto' : 'none';
+        sloganWrap.style.transform = `translate3d(0, ${(28 * (1 - sloganIn)).toFixed(1)}px, 0)`;
+
+        if (progressBar) progressBar.style.transform = `scaleX(${p.toFixed(4)})`;
+        if (cueText) cueText.textContent = p > 0.55 ? 'К направлениям и ценам' : 'Листайте. Улыбайтесь.';
+      }
+
+      function onScroll() {
+        if (!rafId) rafId = requestAnimationFrame(renderHero);
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll, { passive: true });
+      renderHero();
+    })();
   </script>
 </body>
 </html>
