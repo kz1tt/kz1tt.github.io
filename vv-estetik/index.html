@@ -4,1025 +4,116 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ВВ Эстетик - Центр клинической стоматологии в Ярославле</title>
-  <meta name="description" content="Центр клинической стоматологии ВВ Эстетик в Ярославле. Имплантация, протезирование, терапия, ортодонтия и КТ-диагностика." />
+  <meta name="description" content="Центр клинической стоматологии ВВ Эстетик (ООО ЦКС ВВ Дент) в Ярославле на ул. Большая Техническая, 13. Терапия, имплантация, протезирование, хирургия, гигиена Fläsh и ортодонтия." />
+  <meta property="og:title" content="ВВ Эстетик - Центр клинической стоматологии в Ярославле" />
+  <meta property="og:description" content="Эстетическая и клиническая стоматология полного цикла в Ярославле. Полный прайс по приказу № 804н, онлайн-запись, лицензия Л041-01132-76/06778740." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/png" href="./img/logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      /* Палитра: металлический серебряный хром + белый + светло-серый + черный */
-      --black: #0B0D10;
-      --charcoal: #13161B;
-      --graphite: #252A33;
-      --slate: #5A626E;
-      --silver: #9FA8B6;
-      --chrome-bright: #E8ECF2;
-      --chrome-mid: #AEB7C4;
-      --chrome-dark: #3B4350;
-      --chrome-btn: linear-gradient(135deg, #FFFFFF 0%, #D9E0E9 36%, #A3AEBD 68%, #EEF2F7 100%);
-      --chrome-btn-hover: linear-gradient(135deg, #FFFFFF 0%, #E7ECF3 40%, #BDC6D4 72%, #FFFFFF 100%);
-      --chrome-dark-btn: linear-gradient(135deg, #2D333E 0%, #525C6B 48%, #1C2028 100%);
-      --chrome-dark-btn-hover: linear-gradient(135deg, #3A4250 0%, #647082 48%, #252A34 100%);
-      --chrome-surface: linear-gradient(135deg, #F0F3F7 0%, #E1E6EE 52%, #EDF1F6 100%);
-      --chrome-border: #C5CDD9;
-      --line-dark: rgba(255, 255, 255, 0.14);
-      --line-light: #D9DEE6;
-      --gray-bg: #F1F1F1;
-      --white: #FFFFFF;
-      --radius: 14px;
-      --maxw: 1180px;
-    }
-
-    @keyframes emal-float {
-      0%, 100% { transform: translateY(3px) rotate(-0.8deg); }
-      50% { transform: translateY(-7px) rotate(0.8deg); }
-    }
-    @keyframes float-a {
-      0%, 100% { transform: translateY(0) rotate(-1.5deg); }
-      50% { transform: translateY(-10px) rotate(1.5deg); }
-    }
-    @keyframes float-b {
-      0%, 100% { transform: translateY(-7px) rotate(1.5deg); }
-      50% { transform: translateY(7px) rotate(-1.5deg); }
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      font-family: 'Manrope', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      color: var(--black);
-      background: var(--white);
-      line-height: 1.55;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    /* Версия для слабовидящих (ГОСТ Р 52872-2019) */
-    body.a11y-lg { font-size: 118%; }
-    body.a11y-xl { font-size: 136%; }
-    body.a11y-bw, body.a11y-bw * {
-      background: #FFFFFF !important;
-      color: #000000 !important;
-      border-color: #000000 !important;
-      box-shadow: none !important;
-    }
-    body.a11y-wb, body.a11y-wb * {
-      background: #000000 !important;
-      color: #FFFFFF !important;
-      border-color: #FFFFFF !important;
-      box-shadow: none !important;
-    }
-    body.a11y-blue, body.a11y-blue * {
-      background: #9DD1FF !important;
-      color: #063462 !important;
-      border-color: #063462 !important;
-      box-shadow: none !important;
-    }
-    body.a11y-noimg img { opacity: 0.08 !important; }
-
-    .a11y-panel {
-      display: none;
-      background: #0A0B0D;
-      color: #FFFFFF;
-      border-bottom: 1px solid var(--line-dark);
-      padding: 10px 20px;
-      font-size: 13px;
-    }
-    .a11y-panel.open { display: block; }
-    .a11y-inner {
-      max-width: var(--maxw);
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-    .a11y-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .a11y-btn {
-      background: transparent;
-      color: #FFFFFF;
-      border: 1px solid rgba(255,255,255,0.35);
-      padding: 4px 10px;
-      border-radius: 6px;
-      cursor: pointer;
-      font-size: 12px;
-      font-weight: 600;
-    }
-    .a11y-btn.active { background: #FFFFFF; color: #111214; }
-
-    /* Шапка (полированный темный хром) */
-    .header {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 120;
-      background: rgba(11, 13, 17, 0.86);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-    }
-    .header-inner {
-      max-width: var(--maxw);
-      margin: 0 auto;
-      height: 68px;
-      padding: 0 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-    }
-    .brand-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 11px;
-      text-decoration: none;
-      color: var(--white);
-    }
-    .brand-logo-sm {
-      width: 28px;
-      height: 28px;
-      object-fit: contain;
-      display: block;
-    }
-    .brand-text-sm { display: flex; flex-direction: column; line-height: 1.15; }
-    .brand-text-sm strong {
-      font-size: 13.5px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      font-weight: 600;
-    }
-    .brand-text-sm span { font-size: 10.5px; color: var(--silver); letter-spacing: 0.04em; }
-
-    .nav { display: flex; align-items: center; gap: 24px; }
-    .nav a, .nav-btn {
-      color: #D2D8E2;
-      text-decoration: none;
-      font-size: 13.5px;
-      background: none;
-      border: none;
-      padding: 0;
-      font-family: inherit;
-      cursor: pointer;
-      transition: color .15s ease;
-    }
-    .nav a:hover, .nav-btn:hover { color: var(--white); }
-
-    .header-actions { display: flex; align-items: center; gap: 8px; }
-    .icon-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      background: transparent;
-      color: #E5E9F0;
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      transition: background .15s ease, border-color .15s ease;
-    }
-    .icon-btn:hover { background: rgba(255, 255, 255, 0.1); border-color: #D9E0E9; }
-    .btn-header {
-      padding: 9px 18px;
-      border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.65);
-      background: var(--chrome-btn);
-      color: var(--black);
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.85), 0 4px 14px rgba(0,0,0,0.28);
-      transition: all .15s ease;
-    }
-    .btn-header:hover { background: var(--chrome-btn-hover); transform: translateY(-1px); }
-
-    /* =========================================================
-       Стартовый экран в стиле Эмаль (Хром / Серебряный металлик)
-       ========================================================= */
-    .hero-emal {
-      position: relative;
-      height: 175svh;
-      background: #F1F1F1;
-    }
-    .hero-stage {
-      position: sticky;
-      top: 0;
-      height: 100svh;
-      min-height: 560px;
-      overflow: hidden;
-      isolation: isolate;
-      contain: layout style paint;
-      background: linear-gradient(180deg,
-        #07080B 0%,
-        #0F1116 14%,
-        #1D222B 32%,
-        #444D5B 54%,
-        #8D97A6 75%,
-        #CFD6E0 89%,
-        #F1F1F1 100%);
-      color: var(--white);
-    }
-    /* Легкий металлический световой блик-полоса (без ауры вокруг лого) */
-    .hero-stage::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background: linear-gradient(115deg, transparent 22%, rgba(255,255,255,0.06) 46%, rgba(255,255,255,0.12) 50%, rgba(255,255,255,0.04) 54%, transparent 76%);
-      z-index: 1;
-    }
-
-    .hero-inst-layer {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      z-index: 2;
-    }
-    .hero-inst-pos {
-      position: absolute;
-      transform: translate(-50%, -50%);
-    }
-    .hero-inst-mover {
-      will-change: transform, opacity;
-      backface-visibility: hidden;
-    }
-    .hero-inst-img {
-      display: block;
-      width: 100%;
-      height: auto;
-      user-select: none;
-      pointer-events: none;
-      filter: drop-shadow(8px 18px 14px rgba(0, 0, 0, 0.24)) saturate(0.25) contrast(1.06);
-    }
-    .inst-spatula { left: 10%; top: 44%; width: min(30vw, 420px); }
-    .inst-tweezers { left: 90%; top: 38%; width: min(29vw, 410px); }
-    .inst-braces { left: 26%; top: 76%; width: min(23vw, 330px); z-index: 4; }
-    .inst-clamp { left: 33%; top: 27%; width: min(13vw, 185px); }
-    .inst-tray { left: 77%; top: 70%; width: min(24vw, 330px); }
-    .float-a { animation: float-a 7s ease-in-out infinite; }
-    .float-b { animation: float-b 8s ease-in-out infinite; }
-
-    /* Фаза 1: Центр - логотип без рамки + крупное название в хроме */
-    .hero-title-wrap {
-      position: absolute;
-      inset: 0;
-      z-index: 3;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 68px 24px 70px;
-      pointer-events: none;
-      will-change: transform, opacity;
-    }
-    .hero-logo-img {
-      width: clamp(82px, 10vw, 114px);
-      height: clamp(82px, 10vw, 114px);
-      object-fit: contain;
-      display: block;
-      margin-bottom: 18px;
-    }
-    .hero-eyebrow {
-      font-size: 11.5px;
-      letter-spacing: 0.28em;
-      text-transform: uppercase;
-      color: #DCE2EB;
-      margin-bottom: 12px;
-      font-weight: 500;
-    }
-    .hero-emal h1 {
-      margin: 0;
-      font-size: clamp(42px, 9.5vw, 128px);
-      font-weight: 700;
-      letter-spacing: -0.04em;
-      text-transform: uppercase;
-      line-height: 0.96;
-      background: linear-gradient(180deg, #FFFFFF 0%, #E7ECF3 52%, #AAB4C3 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    /* Фаза 2: Слоган и кнопки при прокрутке */
-    .hero-slogan-wrap {
-      position: absolute;
-      inset: 0;
-      z-index: 4;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 68px 24px 64px;
-      opacity: 0;
-      visibility: hidden;
-      will-change: transform, opacity;
-    }
-    .hero-slogan-title {
-      margin: 0;
-      font-size: clamp(32px, 5.2vw, 72px);
-      font-weight: 500;
-      line-height: 1.08;
-      letter-spacing: -0.04em;
-      color: var(--white);
-      text-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
-    }
-    .hero-slogan-sub {
-      margin: 18px auto 0;
-      max-width: 540px;
-      font-size: 15.5px;
-      color: #E7ECF3;
-      font-weight: 400;
-      line-height: 1.55;
-    }
-    .hero-actions {
-      margin-top: 30px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .btn-hero-primary {
-      padding: 14px 28px;
-      border-radius: 10px;
-      border: 1px solid rgba(255,255,255,0.75);
-      background: var(--chrome-btn);
-      color: var(--black);
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      cursor: pointer;
-      text-decoration: none;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), 0 10px 26px rgba(0,0,0,0.28);
-      transition: all .15s ease;
-    }
-    .btn-hero-primary:hover { background: var(--chrome-btn-hover); transform: translateY(-1px); }
-    .btn-hero-outline {
-      padding: 14px 22px;
-      border-radius: 10px;
-      border: 1px solid rgba(255,255,255,0.38);
-      background: rgba(15, 18, 24, 0.42);
-      backdrop-filter: blur(8px);
-      color: var(--white);
-      font-size: 13px;
-      font-weight: 500;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      text-decoration: none;
-      cursor: pointer;
-      font-family: inherit;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      transition: all .15s ease;
-    }
-    .btn-hero-outline:hover { border-color: var(--white); background: rgba(15, 18, 24, 0.72); }
-
-    /* Нижняя панель первого экрана (как в Эмали) */
-    .hero-bottom-bar {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 24px;
-      z-index: 5;
-      max-width: var(--maxw);
-      margin: 0 auto;
-      padding: 0 24px;
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 16px;
-    }
-    .hero-cue {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      color: #1A1E25;
-      text-decoration: none;
-      font-size: 12.5px;
-      font-weight: 600;
-    }
-    .hero-cue-pill {
-      width: 36px;
-      height: 46px;
-      border-radius: 999px;
-      border: 1px solid rgba(17, 20, 26, 0.35);
-      display: grid;
-      place-items: center;
-      background: rgba(255, 255, 255, 0.45);
-      backdrop-filter: blur(6px);
-    }
-    .hero-quick-btns {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .hero-mini-btn {
-      padding: 9px 15px;
-      border-radius: 8px;
-      border: 1px solid rgba(17, 20, 26, 0.25);
-      background: rgba(255, 255, 255, 0.65);
-      backdrop-filter: blur(8px);
-      color: var(--black);
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: all .15s ease;
-    }
-    .hero-mini-btn:hover { background: var(--black); color: var(--white); border-color: var(--black); }
-    .hero-progress {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 2px;
-      z-index: 6;
-      background: linear-gradient(90deg, #525C6B, #FFFFFF, #525C6B);
-      transform-origin: left;
-      transform: scaleX(0);
-    }
-
-    /* Полоса преимуществ под первым экраном */
-    .pillars-strip {
-      background: var(--gray-bg);
-      padding: 30px 24px 54px;
-    }
-    .hero-pillars {
-      max-width: var(--maxw);
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-    }
-    .pillar {
-      padding: 22px 24px;
-      border: 1px solid var(--line-light);
-      border-radius: 14px;
-      background: var(--white);
-      text-align: left;
-    }
-    .pillar-num {
-      font-size: 11.5px;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      color: #6E7785;
-      margin-bottom: 8px;
-    }
-    .pillar h3 {
-      margin: 0 0 6px;
-      font-size: 15px;
-      font-weight: 600;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: var(--black);
-    }
-    .pillar p { margin: 0; font-size: 13.5px; color: var(--slate); line-height: 1.5; }
-
-    /* Секции (хром + белый + светло-серый + черный) */
-    .section { padding: 80px 24px; }
-    .section-white { background: var(--white); color: var(--black); }
-    .section-gray { background: var(--gray-bg); color: var(--black); border-top: 1px solid var(--line-light); border-bottom: 1px solid var(--line-light); }
-    .section-dark {
-      background: linear-gradient(180deg, #13161C 0%, #0A0C0F 100%);
-      color: var(--white);
-    }
-    .container { max-width: var(--maxw); margin: 0 auto; }
-
-    .section-head {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 20px;
-      margin-bottom: 36px;
-      flex-wrap: wrap;
-    }
-    .eyebrow {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: #6B7482;
-      margin-bottom: 8px;
-    }
-    .section-dark .eyebrow { color: #B8C1CE; }
-
-    .section-title {
-      margin: 0;
-      font-size: clamp(26px, 3.6vw, 36px);
-      font-weight: 400;
-      letter-spacing: -0.02em;
-      line-height: 1.18;
-    }
-    .section-desc { margin: 0; max-width: 420px; font-size: 14.5px; color: var(--slate); }
-
-    /* Направления (6 цельных карточек #F1F1F1 + парящие 3D-зубы mix-blend-multiply + хромовые акценты) */
-    #services { background: var(--white); border-bottom: 1px solid var(--line-light); }
-    .quick-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
-    .quick-card {
-      position: relative;
-      background: var(--gray-bg);
-      border: 1px solid #DFE3E8;
-      border-radius: 16px;
-      padding: 26px 24px 22px;
-      display: grid;
-      grid-template-columns: 1fr 164px;
-      gap: 18px;
-      align-items: center;
-      min-height: 222px;
-      cursor: pointer;
-      color: var(--black);
-      transition: transform .22s cubic-bezier(.22, 1, .36, 1), border-color .2s ease, box-shadow .22s ease, background .2s ease;
-    }
-    .quick-card:hover {
-      background: linear-gradient(145deg, #F5F7FA 0%, #E7EBF1 100%);
-      border-color: #9AA4B2;
-      transform: translateY(-3px);
-      box-shadow: 0 18px 36px rgba(17, 22, 30, 0.1);
-    }
-    .quick-body {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 16px;
-      height: 100%;
-      min-width: 0;
-    }
-    .quick-card h3 {
-      margin: 0 0 12px;
-      font-size: 20px;
-      font-weight: 600;
-      line-height: 1.2;
-      color: var(--black);
-      letter-spacing: -0.02em;
-    }
-    .quick-list {
-      margin: 0;
-      padding: 0;
-      list-style: none;
-      display: grid;
-      gap: 6px;
-    }
-    .quick-list li {
-      position: relative;
-      padding-left: 14px;
-      font-size: 13.5px;
-      color: var(--slate);
-      line-height: 1.38;
-    }
-    .quick-list li::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      top: 7px;
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #B5BECB 0%, #4E5766 100%);
-    }
-    .quick-art {
-      position: relative;
-      width: 164px;
-      height: 164px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .quick-art::before,
-    .quick-art::after {
-      content: '';
-      position: absolute;
-      width: 12px;
-      height: 12px;
-      pointer-events: none;
-      opacity: 0.3;
-    }
-    .quick-art::before { top: 0; left: 0; border-top: 1px solid #434B57; border-left: 1px solid #434B57; }
-    .quick-art::after { bottom: 0; right: 0; border-bottom: 1px solid #434B57; border-right: 1px solid #434B57; }
-    .quick-art img {
-      width: 148px;
-      height: 148px;
-      object-fit: contain;
-      display: block;
-      mix-blend-mode: multiply;
-      filter: contrast(1.06);
-      animation: emal-float 7.5s ease-in-out infinite;
-    }
-    .quick-card:nth-child(2) .quick-art img { animation-delay: -1.4s; }
-    .quick-card:nth-child(3) .quick-art img { animation-delay: -2.8s; }
-    .quick-card:nth-child(4) .quick-art img { animation-delay: -4.1s; }
-    .quick-card:nth-child(5) .quick-art img { animation-delay: -5.3s; }
-    .quick-card:nth-child(6) .quick-art img { animation-delay: -6.4s; }
-    .quick-bottom {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding-top: 14px;
-      border-top: 1px solid rgba(0, 0, 0, 0.08);
-    }
-    .quick-price { font-size: 15px; font-weight: 700; color: var(--black); }
-    .quick-more {
-      padding: 7px 14px;
-      border-radius: 8px;
-      border: 1px solid var(--chrome-border);
-      background: var(--white);
-      color: var(--graphite);
-      font-size: 12.5px;
-      font-weight: 600;
-      transition: all .18s ease;
-    }
-    .quick-card:hover .quick-more {
-      background: var(--chrome-dark-btn);
-      border-color: #2D333E;
-      color: var(--white);
-    }
-
-    .photo-trigger-bar {
-      margin-top: 26px;
-      padding: 18px 22px;
-      border-radius: var(--radius);
-      border: 1px solid var(--chrome-border);
-      background: var(--chrome-surface);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-    .photo-trigger-bar p { margin: 0; font-size: 14px; color: var(--graphite); }
-    .photo-trigger-bar b { color: var(--black); font-weight: 600; }
-    .btn-outline-dark {
-      padding: 10px 18px;
-      border-radius: 10px;
-      border: 1px solid #2D333E;
-      background: var(--chrome-dark-btn);
-      color: var(--white);
-      font-family: inherit;
-      font-size: 13.5px;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      transition: all .15s ease;
-    }
-    .btn-outline-dark:hover { background: var(--chrome-dark-btn-hover); }
-
-    /* Прайс */
-    .price-controls {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 14px; margin-bottom: 20px; flex-wrap: wrap;
-    }
-    .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
-    .tab-btn {
-      padding: 9px 16px; border-radius: 8px; border: 1px solid #CDD3DC;
-      background: var(--white); color: var(--graphite);
-      font-size: 13.5px; font-weight: 500; cursor: pointer; transition: all .15s ease;
-    }
-    .tab-btn:hover { border-color: #434B57; color: var(--black); }
-    .tab-btn.active { background: var(--chrome-dark-btn); border-color: #252A33; color: var(--white); }
-
-    .price-search {
-      padding: 9px 14px; border-radius: 8px; border: 1px solid #CDD3DC;
-      background: var(--white); font-family: inherit; font-size: 13.5px; min-width: 240px; outline: none;
-    }
-    .price-search:focus { border-color: #434B57; }
-
-    .price-table-wrap {
-      background: var(--white);
-      border: 1px solid var(--line-light);
-      border-radius: var(--radius);
-      overflow: hidden;
-    }
-    .price-row {
-      display: grid;
-      grid-template-columns: 145px 1fr auto;
-      gap: 16px;
-      align-items: center;
-      padding: 15px 22px;
-      border-bottom: 1px solid var(--line-light);
-    }
-    .price-row:last-child { border-bottom: none; }
-    .price-row:hover { background: #F7F9FB; }
-    .price-code {
-      font-family: ui-monospace, Consolas, monospace;
-      font-size: 12px; color: #3A424E; background: #EAEFF5;
-      border: 1px solid #D7DDE6;
-      padding: 4px 8px; border-radius: 6px; width: fit-content; font-weight: 600;
-    }
-    .price-name { font-size: 14.5px; font-weight: 500; color: var(--black); }
-    .price-val { font-size: 15px; font-weight: 700; white-space: nowrap; color: var(--black); }
-
-    /* Врачи */
-    .doctors-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; max-width: 820px; }
-    .doc-card {
-      background: var(--gray-bg);
-      border: 1px solid #DFE3E8;
-      border-left: 3px solid #6E7887;
-      border-radius: var(--radius);
-      padding: 26px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .doc-role { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.12em; color: #4A5361; font-weight: 700; }
-    .doc-name { margin: 0; font-size: 20px; font-weight: 600; }
-    .doc-meta { font-size: 14px; color: var(--slate); line-height: 1.55; margin: 0; }
-    .doc-foot {
-      margin-top: 12px; padding-top: 14px; border-top: 1px solid #DDE1E6;
-      display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--slate);
-    }
-
-    /* О клинике и документы */
-    .legal-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 24px; }
-    .legal-box {
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: var(--radius);
-      padding: 28px;
-      background: linear-gradient(160deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.015) 100%);
-    }
-    .legal-list {
-      margin: 16px 0 0; padding: 0; list-style: none; display: grid; gap: 11px;
-      font-size: 14px; color: #D4DAE3;
-    }
-    .legal-list li {
-      display: flex; justify-content: space-between; gap: 14px;
-      padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.08);
-    }
-    .legal-list li span:first-child { color: var(--silver); }
-    .legal-list li b { color: var(--white); font-weight: 500; text-align: right; }
-
-    .compliance-chips { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
-    .comp-btn {
-      padding: 13px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.16);
-      background: rgba(255,255,255,0.04); color: var(--white); text-align: left; cursor: pointer;
-      transition: all .15s ease;
-    }
-    .comp-btn:hover { background: rgba(255, 255, 255, 0.11); border-color: #D2DAE6; }
-    .comp-btn strong { display: block; font-size: 13.5px; font-weight: 600; margin-bottom: 3px; }
-    .comp-btn span { font-size: 12px; color: var(--silver); }
-
-    /* Контакты (матовое сатиновое серебро + темный хром) */
-    .contacts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-    .contact-card {
-      background: var(--chrome-surface);
-      border: 1px solid var(--chrome-border);
-      border-radius: var(--radius);
-      padding: 30px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-    .contact-row { display: flex; flex-direction: column; gap: 3px; }
-    .contact-label { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.12em; color: #4A5361; font-weight: 700; }
-    .contact-val { font-size: 18px; font-weight: 600; color: var(--black); text-decoration: none; }
-    a.contact-val:hover { opacity: 0.72; }
-
-    .location-card {
-      border-radius: var(--radius);
-      padding: 32px;
-      background: linear-gradient(145deg, #1E232B 0%, #0E1014 100%);
-      border: 1px solid rgba(255,255,255,0.14);
-      color: var(--white);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 24px;
-      min-height: 290px;
-    }
-    .location-actions { display: flex; gap: 10px; flex-wrap: wrap; }
-
-    .footer {
-      background: var(--black);
-      color: var(--silver);
-      padding: 34px 24px;
-      font-size: 12.5px;
-      border-top: 1px solid rgba(255,255,255,0.08);
-    }
-    .footer-inner {
-      max-width: var(--maxw); margin: 0 auto;
-      display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap; align-items: center;
-    }
-    .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
-    .footer-links button {
-      background: none; border: none; color: #D1D5DB; cursor: pointer; font-size: 12.5px; padding: 0; text-decoration: underline;
-    }
-
-    /* Модальные окна */
-    .modal-bg {
-      position: fixed; inset: 0; background: rgba(10, 11, 13, 0.78);
-      backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center;
-      z-index: 500; padding: 18px;
-    }
-    .modal-bg.open { display: flex; }
-    .modal-card {
-      width: min(500px, 100%); max-height: 92vh; overflow-y: auto;
-      background: var(--white); color: var(--black); border-radius: 16px;
-      padding: 26px; box-shadow: 0 24px 60px rgba(0,0,0,0.45);
-    }
-    .modal-card-wide {
-      width: min(860px, 100%);
-      background: #141619;
-      color: var(--white);
-      border: 1px solid var(--line-dark);
-    }
-    .modal-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
-    .modal-head h3 { margin: 0; font-size: 20px; font-weight: 600; }
-    .modal-close {
-      width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--line-light);
-      background: var(--gray-bg); cursor: pointer; font-size: 18px; color: var(--black);
-    }
-    .modal-card-wide .modal-close {
-      background: rgba(255,255,255,0.08);
-      border-color: var(--line-dark);
-      color: var(--white);
-    }
-    .form-field { margin-bottom: 12px; }
-    .form-field label { display: block; font-size: 12px; font-weight: 600; color: var(--slate); margin-bottom: 5px; }
-    .form-input {
-      width: 100%; padding: 11px 13px; border-radius: 10px; border: 1px solid #D1D5DB;
-      font-family: inherit; font-size: 14px; outline: none;
-    }
-    .form-input:focus { border-color: #434B57; }
-    .pdn-check {
-      display: flex; align-items: flex-start; gap: 9px; font-size: 12px; color: var(--slate);
-      margin: 14px 0 18px; cursor: pointer;
-    }
-    .pdn-check input { margin-top: 3px; width: 16px; height: 16px; accent-color: #2D333E; }
-    .btn-submit {
-      width: 100%; padding: 13px; border-radius: 10px; border: none;
-      background: var(--chrome-dark-btn); color: var(--white); font-size: 14px; font-weight: 600; cursor: pointer;
-      transition: background .15s ease;
-    }
-    .btn-submit:hover { background: var(--chrome-dark-btn-hover); }
-    .btn-submit:disabled { opacity: 0.45; cursor: not-allowed; }
-    .search-result-item {
-      padding: 11px 12px; border-bottom: 1px solid var(--line-light);
-      display: flex; justify-content: space-between; gap: 12px; align-items: center; font-size: 13.5px;
-    }
-
-    /* Галерея в модальном окне */
-    .lightbox-stage {
-      position: relative;
-      border-radius: 12px;
-      overflow: hidden;
-      background: #0B0C0E;
-      aspect-ratio: 16 / 10;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .lightbox-stage img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
-    }
-    .lightbox-nav {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      border: 1px solid rgba(255,255,255,0.28);
-      background: rgba(17,18,20,0.72);
-      color: var(--white);
-      font-size: 20px;
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-    }
-    .lightbox-nav:hover { background: var(--white); color: var(--black); }
-    .lightbox-prev { left: 12px; }
-    .lightbox-next { right: 12px; }
-    .lightbox-caption {
-      margin-top: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 14px;
-      color: #D1D5DB;
-    }
-    .lightbox-thumbs {
-      margin-top: 14px;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-    }
-    .thumb-btn {
-      padding: 0;
-      border: 2px solid transparent;
-      border-radius: 8px;
-      overflow: hidden;
-      cursor: pointer;
-      height: 68px;
-      background: #0B0C0E;
-      opacity: 0.6;
-      transition: all .15s ease;
-    }
-    .thumb-btn.active, .thumb-btn:hover { opacity: 1; border-color: var(--white); }
-    .thumb-btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
-
-    @media (max-width: 960px) {
-      .nav { display: none; }
-      .hero-pillars, .quick-grid, .doctors-grid, .legal-grid, .contacts-grid { grid-template-columns: 1fr; }
-      .price-row { grid-template-columns: 1fr auto; }
-      .price-code { grid-column: 1 / -1; }
-      .compliance-chips { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 760px) {
-      /* Мобильная оптимизация 60 FPS: без тяжелых blur/filter и без конфликта CSS-парения со скроллом */
-      .header { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(11, 13, 17, 0.96); }
-      .btn-hero-outline, .hero-cue-pill, .hero-mini-btn { backdrop-filter: none; -webkit-backdrop-filter: none; }
-      .hero-inst-img { filter: none; }
-      .float-a, .float-b { animation: none; }
-      .hero-emal { height: 155svh; }
-      .inst-spatula { left: 8%; top: 38%; width: 44vw; }
-      .inst-tweezers { left: 93%; top: 35%; width: 44vw; }
-      .inst-braces { left: 26%; top: 75%; width: 38vw; }
-      .inst-clamp { left: 32%; top: 24%; width: 21vw; }
-      .inst-tray { left: 80%; top: 68%; width: 40vw; }
-      .hero-quick-btns { display: none; }
-    }
-    @media (max-width: 560px) {
-      .header-inner { padding: 0 14px; height: 62px; }
-      .brand-text-sm span { display: none; }
-      .section { padding: 54px 16px; }
-      .lightbox-thumbs { grid-template-columns: repeat(4, 1fr); gap: 6px; }
-      .thumb-btn { height: 52px; }
-      .quick-card { grid-template-columns: 1fr 124px; min-height: 184px; padding: 18px 16px; gap: 12px; }
-      .quick-card h3 { font-size: 17px; }
-      .quick-art { width: 124px; height: 124px; }
-      .quick-art img { width: 112px; height: 112px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .hero-emal { height: 100svh; }
-      .float-a, .float-b, .quick-art img { animation: none; }
-    }
-  </style>
+  <link rel="stylesheet" href="./css/styles.css?v=full5" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Dentist",
+    "name": "Центр клинической стоматологии ВВ Эстетик",
+    "legalName": "ООО Центр клинической стоматологии ВВ Дент",
+    "telephone": "+79676750303",
+    "email": "vv.estetik@mail.ru",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "ул. Большая Техническая, д. 13, помещ. 1006",
+      "addressLocality": "Ярославль",
+      "postalCode": "150006",
+      "addressCountry": "RU"
+    },
+    "openingHours": "Mo-Su 09:00-20:00",
+    "priceRange": "₽₽"
+  }
+  </script>
 </head>
 <body>
 
-  <div class="a11y-panel" id="a11yPanel" role="region" aria-label="Версия для слабовидящих">
+  <!-- Панель для слабовидящих (ГОСТ Р 52872-2019) -->
+  <div class="a11y-panel" id="a11yPanel" role="region" aria-label="Версия сайта для слабовидящих по ГОСТ Р 52872-2019">
     <div class="a11y-inner">
       <div class="a11y-group">
-        <span>Шрифт:</span>
+        <span>Размер шрифта:</span>
         <button class="a11y-btn active" data-font="normal">А</button>
         <button class="a11y-btn" data-font="lg">А+</button>
         <button class="a11y-btn" data-font="xl">А++</button>
       </div>
       <div class="a11y-group">
-        <span>Схема:</span>
-        <button class="a11y-btn active" data-scheme="default">Обычная</button>
+        <span>Цвет сайта:</span>
+        <button class="a11y-btn active" data-scheme="default">Обычный</button>
         <button class="a11y-btn" data-scheme="bw">Ч/Б</button>
         <button class="a11y-btn" data-scheme="wb">Б/Ч</button>
-        <button class="a11y-btn" data-scheme="blue">Синяя</button>
+        <button class="a11y-btn" data-scheme="blue">Синий</button>
+        <button class="a11y-btn" data-scheme="beige">Бежевый</button>
       </div>
       <div class="a11y-group">
+        <span>Интервал:</span>
+        <button class="a11y-btn active" data-ls="normal">1x</button>
+        <button class="a11y-btn" data-ls="md">1.5x</button>
+        <button class="a11y-btn" data-ls="lg">2x</button>
+      </div>
+      <div class="a11y-group">
+        <button class="a11y-btn" id="toggleSerif">Шрифт: без засечек</button>
         <button class="a11y-btn" id="toggleNoImg">Изображения: вкл</button>
         <button class="a11y-btn" id="closeA11y">Обычная версия ✕</button>
       </div>
     </div>
   </div>
 
+  <!-- Шапка -->
   <header class="header">
     <div class="header-inner">
       <a href="#top" class="brand-link">
         <img src="./img/logo-white.png" alt="ВВ Эстетик" class="brand-logo-sm" />
         <div class="brand-text-sm">
-          <strong>ВВ Эстетик</strong>
-          <span>Ярославль · 09:00–20:00</span>
+          <strong data-bind="brand">ВВ Эстетик</strong>
+          <span data-bind="cityHours">Ярославль · 09:00-20:00</span>
         </div>
       </a>
 
-      <nav class="nav" aria-label="Навигация">
+      <nav class="nav" aria-label="Основная навигация">
         <a href="#services">Услуги</a>
-        <a href="#prices">Цены</a>
+        <button class="nav-btn" data-open-prices="all" type="button">Цены</button>
         <a href="#doctors">Врачи</a>
-        <button class="nav-btn" data-open-gallery="0">Фото клиники</button>
+        <button class="nav-btn" data-open-gallery="0" type="button">Фото клиники</button>
         <a href="#legal">О клинике</a>
         <a href="#contacts">Контакты</a>
       </nav>
 
       <div class="header-actions">
+        <a class="header-phone" href="tel:+79676750303" data-bind-phone>+7 (967) 675-03-03</a>
         <button class="icon-btn" id="openSearchBtn" title="Поиск по сайту" aria-label="Поиск по сайту">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
         </button>
-        <button class="icon-btn" id="openA11yBtn" title="Версия для слабовидящих" aria-label="Версия для слабовидящих">
+        <button class="icon-btn" id="openA11yBtn" title="Версия для слабовидящих (ГОСТ Р 52872-2019)" aria-label="Версия для слабовидящих">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
         </button>
         <button class="btn-header" data-open-booking>Записаться</button>
+        <button class="icon-btn burger-btn" id="burgerBtn" aria-label="Открыть меню" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <div class="mobile-menu-links">
+        <a href="#services" data-close-mobile>Услуги и направления</a>
+        <button data-open-prices="all" data-close-mobile type="button">Прайс-лист (292 услуги)</button>
+        <a href="#doctors" data-close-mobile>Врачи клиники</a>
+        <button data-open-gallery="0" data-close-mobile type="button">Фотографии клиники (10)</button>
+        <a href="#faq" data-close-mobile>Вопросы пациентов</a>
+        <a href="#legal" data-close-mobile>О клинике и лицензия</a>
+        <a href="#contacts" data-close-mobile>Контакты и проезд</a>
+      </div>
+      <div class="mobile-menu-foot">
+        <a href="tel:+79676750303" data-bind-phone>+7 (967) 675-03-03</a>
+        <span data-bind="hours">Ежедневно с 09:00 до 20:00</span>
       </div>
     </div>
   </header>
@@ -1061,19 +152,19 @@
       <div class="hero-title-wrap" id="heroTitleWrap">
         <img src="./img/logo-white.png" alt="Логотип ВВ Эстетик" class="hero-logo-img" />
         <div class="hero-eyebrow">Центр клинической стоматологии · Ярославль</div>
-        <h1>ВВ Эстетик</h1>
+        <h1 data-bind="brand">ВВ Эстетик</h1>
       </div>
 
       <div class="hero-slogan-wrap" id="heroSloganWrap">
         <p class="hero-slogan-title">Здоровье начинается<br />с улыбки</p>
         <p class="hero-slogan-sub">
-          Эстетическая и клиническая стоматология полного цикла в Ярославле.
-          Точная диагностика, лечение под микроскопом и прозрачные цены.
+          Стоматология в Ярославле: от гигиены и терапии до имплантации.
+          Диагностика на месте, лечение под микроскопом и понятные цены по номенклатуре Минздрава РФ.
         </p>
         <div class="hero-actions">
-          <button class="btn-hero-primary" data-open-booking>Записаться на приём</button>
-          <a href="#prices" class="btn-hero-outline">Прайс-лист</a>
-          <button class="btn-hero-outline" data-open-gallery="0">
+          <button class="btn-hero-primary" data-open-booking type="button">Записаться на приём</button>
+          <button class="btn-hero-outline" data-open-prices="all" type="button">Прайс-лист</button>
+          <button class="btn-hero-outline" data-open-gallery="0" type="button">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M21 16l-5-5-6 6"/></svg>
             Фотографии клиники
           </button>
@@ -1086,8 +177,8 @@
           <span id="heroCueText">Листайте. Улыбайтесь.</span>
         </a>
         <div class="hero-quick-btns">
-          <a href="#prices" class="hero-mini-btn">Прайс-лист</a>
-          <button class="hero-mini-btn" data-open-gallery="0" type="button">Фотографии клиники</button>
+          <button class="hero-mini-btn" data-open-prices="all" type="button">Прайс-лист (292)</button>
+          <button class="hero-mini-btn" data-open-gallery="0" type="button">Фотографии клиники (10)</button>
         </div>
       </div>
 
@@ -1095,26 +186,31 @@
     </div>
   </section>
 
-  <div class="pillars-strip">
-    <div class="hero-pillars">
-      <div class="pillar">
-        <div class="pillar-num">01</div>
-        <h3>Прозрачный план</h3>
-        <p>Подробная консультация и фиксированная смета до начала лечения. Первичный приём от 600 ₽.</p>
+  <!-- Контрастная графитовая полоса (клинический манифест) -->
+  <section class="manifesto-band" aria-label="Подход клиники">
+    <div class="manifesto-inner">
+      <div class="manifesto-lead">
+        <h2>Лечим с увеличением до 25×, согласуем точную смету до начала приёма и работаем по официальному прейскуранту.</h2>
+        <p>Без навязанных процедур: на первой консультации делаем снимок и сразу показываем понятный план лечения.</p>
       </div>
-      <div class="pillar">
-        <div class="pillar-num">02</div>
-        <h3>Собственное КТ</h3>
-        <p>Компьютерная томография, лечение под микроскопом и 3D-планирование на месте.</p>
-      </div>
-      <div class="pillar">
-        <div class="pillar-num">03</div>
-        <h3>Полный цикл</h3>
-        <p>Терапия, имплантация SuperLine / Osstem, керамика E.max, цирконий и ортодонтия.</p>
-      </div>
+      <dl class="manifesto-specs">
+        <div class="manifesto-spec">
+          <dt>Первичный приём</dt>
+          <dd>от 600 ₽</dd>
+        </div>
+        <div class="manifesto-spec">
+          <dt>Диагностика</dt>
+          <dd>3D-КТ и микроскоп</dd>
+        </div>
+        <div class="manifesto-spec">
+          <dt>График работы</dt>
+          <dd data-bind="hours">Ежедневно с 09:00 до 20:00</dd>
+        </div>
+      </dl>
     </div>
-  </div>
+  </section>
 
+  <!-- Основные направления (6 карточек 2x3 с бесшовными 3D-рендерами) -->
   <section class="section section-white" id="services">
     <div class="container">
       <div class="section-head">
@@ -1122,249 +218,106 @@
           <div class="eyebrow">Услуги клиники</div>
           <h2 class="section-title">Основные направления</h2>
         </div>
-        <p class="section-desc">Выберите направление, чтобы сразу перейти к ценам и записаться на консультацию.</p>
+        <p class="section-desc">Нажмите на направление, чтобы открыть нужный раздел прайс-листа.</p>
       </div>
 
-      <div class="quick-grid">
-        <div class="quick-card" data-jump-cat="therapy">
-          <div class="quick-body">
-            <div>
-              <h3>Лечение зубов</h3>
-              <ul class="quick-list">
-                <li>Лечение кариеса</li>
-                <li>Эндодонтия каналов</li>
-                <li>Лечение под микроскопом</li>
-                <li>Эстетическая реставрация</li>
-              </ul>
-            </div>
-            <div class="quick-bottom">
-              <span class="quick-price">от 600 ₽</span>
-              <span class="quick-more">Цены →</span>
-            </div>
-          </div>
-          <div class="quick-art">
-            <img src="./img/3d-therapy.jpg" alt="Лечение зубов" loading="lazy" />
-          </div>
-        </div>
-
-        <div class="quick-card" data-jump-cat="implant">
-          <div class="quick-body">
-            <div>
-              <h3>Имплантация</h3>
-              <ul class="quick-list">
-                <li>MIS / Alpha-Bio</li>
-                <li>Osstem и SuperLine</li>
-                <li>Синус-лифтинг</li>
-                <li>Костная пластика</li>
-              </ul>
-            </div>
-            <div class="quick-bottom">
-              <span class="quick-price">от 27 000 ₽</span>
-              <span class="quick-more">Цены →</span>
-            </div>
-          </div>
-          <div class="quick-art">
-            <img src="./img/3d-implant.jpg" alt="Имплантация зубов" loading="lazy" />
-          </div>
-        </div>
-
-        <div class="quick-card" data-jump-cat="ortho_p">
-          <div class="quick-body">
-            <div>
-              <h3>Протезирование и виниры</h3>
-              <ul class="quick-list">
-                <li>Виниры E.max</li>
-                <li>Диоксид циркония</li>
-                <li>Коронки на имплантатах</li>
-                <li>Съемные протезы</li>
-              </ul>
-            </div>
-            <div class="quick-bottom">
-              <span class="quick-price">от 14 000 ₽</span>
-              <span class="quick-more">Цены →</span>
-            </div>
-          </div>
-          <div class="quick-art">
-            <img src="./img/3d-veneers.jpg" alt="Протезирование и виниры" loading="lazy" />
-          </div>
-        </div>
-
-        <div class="quick-card" data-jump-cat="surgery">
-          <div class="quick-body">
-            <div>
-              <h3>Хирургия</h3>
-              <ul class="quick-list">
-                <li>Бережное удаление зуба</li>
-                <li>Удаление зуба мудрости</li>
-                <li>Резекция верхушки корня</li>
-                <li>Пластика мягких тканей</li>
-              </ul>
-            </div>
-            <div class="quick-bottom">
-              <span class="quick-price">от 3 500 ₽</span>
-              <span class="quick-more">Цены →</span>
-            </div>
-          </div>
-          <div class="quick-art">
-            <img src="./img/3d-surgery.jpg" alt="Хирургическая стоматология" loading="lazy" />
-          </div>
-        </div>
-
-        <div class="quick-card" data-jump-cat="hygiene">
-          <div class="quick-body">
-            <div>
-              <h3>Гигиена и отбеливание</h3>
-              <ul class="quick-list">
-                <li>Профгигиена AirFlow</li>
-                <li>Ультразвуковая чистка</li>
-                <li>Отбеливание Fläsh</li>
-                <li>Фторирование эмали</li>
-              </ul>
-            </div>
-            <div class="quick-bottom">
-              <span class="quick-price">от 6 000 ₽</span>
-              <span class="quick-more">Цены →</span>
-            </div>
-          </div>
-          <div class="quick-art">
-            <img src="./img/3d-hygiene.jpg" alt="Гигиена и отбеливание зубов" loading="lazy" />
-          </div>
-        </div>
-
-        <div class="quick-card" data-jump-cat="braces">
-          <div class="quick-body">
-            <div>
-              <h3>Ортодонтия и КТ</h3>
-              <ul class="quick-list">
-                <li>Брекет-системы</li>
-                <li>Элайнеры и 3D-план</li>
-                <li>Компьютерная томография</li>
-                <li>Ортопантомография</li>
-              </ul>
-            </div>
-            <div class="quick-bottom">
-              <span class="quick-price">от 1 400 ₽</span>
-              <span class="quick-more">Цены →</span>
-            </div>
-          </div>
-          <div class="quick-art">
-            <img src="./img/3d-ortho.jpg" alt="Ортодонтия и КТ-диагностика" loading="lazy" />
-          </div>
-        </div>
-      </div>
+      <div class="quick-grid" id="directionsGrid"></div>
 
       <div class="photo-trigger-bar">
-        <p><b>Интерьер и оборудование клиники:</b> ресепшн, лечебные кабинеты, дентальный микроскоп и отбеливание Fläsh.</p>
-        <button class="btn-outline-dark" data-open-gallery="0">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M21 16l-5-5-6 6"/></svg>
-          Фотографии клиники (4)
-        </button>
+        <p><b>Внутри клиники:</b> ресепшн, зона ожидания, три кабинета, дентальный микроскоп, AirFlow и отбеливание Fläsh.</p>
+        <div class="trigger-actions">
+          <button class="btn-outline-dark" data-open-prices="all" type="button">
+            <span>Весь прайс-лист (292)</span>
+          </button>
+          <button class="btn-outline-dark" data-open-gallery="0" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M21 16l-5-5-6 6"/></svg>
+            <span id="photoCountLabel">Фотографии клиники (10)</span>
+          </button>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="section section-gray" id="prices">
+  <!-- Врачи клиники -->
+  <section class="section section-gray" id="doctors">
     <div class="container">
       <div class="section-head">
         <div>
-          <div class="eyebrow">Приказ Минздрава РФ №804н</div>
-          <h2 class="section-title">Прайс-лист</h2>
+          <div class="eyebrow">Медицинские работники</div>
+          <h2 class="section-title">Специалисты клиники</h2>
         </div>
-        <p class="section-desc">Точную стоимость лечения врач составляет после осмотра и диагностики.</p>
+        <p class="section-desc">Врачи клиники, их образование, квалификация и график. Принимаем ежедневно с 09:00 до 20:00 по записи.</p>
       </div>
 
-      <div class="price-controls">
-        <div class="tabs" id="priceTabs">
-          <button class="tab-btn active" data-cat="therapy">Лечение зубов</button>
-          <button class="tab-btn" data-cat="implant">Имплантация</button>
-          <button class="tab-btn" data-cat="ortho_p">Протезирование и виниры</button>
-          <button class="tab-btn" data-cat="surgery">Хирургия</button>
-          <button class="tab-btn" data-cat="hygiene">Гигиена и отбеливание</button>
-          <button class="tab-btn" data-cat="braces">Ортодонтия и КТ</button>
-        </div>
-        <input class="price-search" id="priceSearch" type="search" placeholder="Поиск по услуге или коду..." />
-      </div>
-
-      <div class="price-table-wrap">
-        <div id="priceRows"></div>
-      </div>
+      <div class="doctors-grid" id="doctorsGrid"></div>
     </div>
   </section>
 
-  <section class="section section-white" id="doctors">
+  <!-- Частые вопросы -->
+  <section class="section section-white" id="faq">
     <div class="container">
       <div class="section-head">
         <div>
-          <div class="eyebrow">Специалисты</div>
-          <h2 class="section-title">Врачи клиники</h2>
+          <div class="eyebrow">Информация для пациентов</div>
+          <h2 class="section-title">Частые вопросы</h2>
         </div>
-        <p class="section-desc">Приём ведётся ежедневно с 09:00 до 20:00 по предварительной записи.</p>
+        <p class="section-desc">Коротко о записи, ценах, налоговом вычете 13% и правилах приёма.</p>
       </div>
 
-      <div class="doctors-grid">
-        <article class="doc-card">
-          <div class="doc-role">Стоматолог-ортопед · хирург</div>
-          <h3 class="doc-name">Гладкий Вячеслав</h3>
-          <p class="doc-meta">Протезирование, эстетическая реставрация, восстановление на имплантатах.</p>
-          <div class="doc-foot">
-            <span>Ежедневно 09:00–20:00</span>
-            <button class="tab-btn" style="padding:6px 14px;font-size:12.5px;" data-open-booking>Записаться</button>
-          </div>
-        </article>
-
-        <article class="doc-card">
-          <div class="doc-role">Врач-стоматолог</div>
-          <h3 class="doc-name">Акулов Владислав Павлович</h3>
-          <p class="doc-meta">Терапевтическое лечение, комплексная диагностика и планирование лечения.</p>
-          <div class="doc-foot">
-            <span>Ежедневно 09:00–20:00</span>
-            <button class="tab-btn" style="padding:6px 14px;font-size:12.5px;" data-open-booking>Записаться</button>
-          </div>
-        </article>
-      </div>
+      <div class="faq-list" id="faqList"></div>
     </div>
   </section>
 
+  <!-- О клинике, лицензия и обязательные документы (ПП № 736 / 323-ФЗ / 152-ФЗ) -->
   <section class="section section-dark" id="legal">
     <div class="container">
       <div class="section-head">
         <div>
-          <div class="eyebrow">Официальные сведения</div>
-          <h2 class="section-title">О клинике и лицензия</h2>
+          <div class="eyebrow">Официальные сведения · ПП РФ № 736 · 323-ФЗ · 152-ФЗ</div>
+          <h2 class="section-title">О клинике, лицензия и документы</h2>
         </div>
+        <p class="section-desc">Реквизиты организации, цифровая выписка из реестра лицензий с QR-кодом и обязательные документы.</p>
       </div>
 
       <div class="legal-grid">
         <div class="legal-box">
-          <h3 style="margin:0;font-size:19px;font-weight:500;">ООО Центр клинической стоматологии «ВВ Дент»</h3>
-          <ul class="legal-list">
-            <li><span>ИНН / ОГРН</span><b>7604400580 / 1257600002296</b></li>
-            <li><span>Медицинская лицензия</span><b>Л041-01132-76/06778740</b></li>
-            <li><span>Дата выдачи (Приказ №507ол)</span><b>10.09.2026 <span style="color:#E2E7F0;font-weight:600;">(действует)</span></b></li>
-            <li><span>Лицензирующий орган</span><b>Минздрав Ярославской области</b></li>
-            <li><span>Адрес</span><b>г. Ярославль, ул. Б. Техническая, д. 13, пом. 1006</b></li>
-            <li><span>Участие в ОМС</span><b>Не участвует (только платные услуги)</b></li>
-          </ul>
+          <h3>Общие сведения об организации</h3>
+          <ul class="legal-list" id="orgLegalList"></ul>
         </div>
 
         <div class="legal-box">
-          <h3 style="margin:0;font-size:19px;font-weight:500;">Документы для пациентов</h3>
+          <h3>Медицинская лицензия и документы</h3>
+          <ul class="legal-list" id="licenseShortList"></ul>
+
+          <div class="license-actions">
+            <button class="btn-dark-solid" data-info="licensePdf" type="button">Открыть выписку PDF с QR</button>
+            <a class="btn-dark-ghost" href="./docs/vypiska-licenziya-vv-dent.pdf" target="_blank" rel="noopener">Скачать PDF</a>
+          </div>
+
           <div class="compliance-chips">
-            <button class="comp-btn" data-info="license">
-              <strong>Выписка из реестра</strong>
-              <span>Лицензия и виды работ</span>
+            <button class="comp-btn" data-info="license" type="button">
+              <strong>Виды работ (866н)</strong>
+              <span>Разрешённые профили</span>
             </button>
-            <button class="comp-btn" data-info="p736">
-              <strong>Постановление №736</strong>
+            <button class="comp-btn" data-info="p736" type="button">
+              <strong>Постановление № 736</strong>
               <span>Правила платных услуг</span>
             </button>
-            <button class="comp-btn" data-info="nok">
-              <strong>Анкета НОК</strong>
-              <span>Оценка качества услуг</span>
+            <button class="comp-btn" data-info="oms" type="button">
+              <strong>Программа ОМС</strong>
+              <span>Госгарантии и условия</span>
             </button>
-            <button class="comp-btn" data-info="pdn">
+            <button class="comp-btn" data-info="regulators" type="button">
+              <strong>Надзорные органы</strong>
+              <span>Контакты ЯО</span>
+            </button>
+            <button class="comp-btn" data-info="pdn" type="button">
               <strong>Политика 152-ФЗ</strong>
               <span>Персональные данные</span>
+            </button>
+            <button class="comp-btn" id="openNokBtn" type="button">
+              <strong>Анкета НОК</strong>
+              <span>Оценка качества услуг</span>
             </button>
           </div>
         </div>
@@ -1372,73 +325,106 @@
     </div>
   </section>
 
+  <!-- Контакты, обратный звонок и схема проезда -->
   <section class="section section-white" id="contacts">
     <div class="container">
       <div class="section-head">
         <div>
-          <div class="eyebrow">Ярославль</div>
-          <h2 class="section-title">Контакты</h2>
+          <div class="eyebrow">Ярославль · Фрунзенский район</div>
+          <h2 class="section-title">Контакты и схема проезда</h2>
         </div>
+        <p class="section-desc">Удобный подъезд и парковка у входа. Запишитесь по телефону или оставьте заявку на обратный звонок.</p>
       </div>
 
       <div class="contacts-grid">
         <div class="contact-card">
           <div class="contact-row">
-            <span class="contact-label">Адрес</span>
-            <span class="contact-val">ул. Большая Техническая, 13, пом. 1006</span>
+            <span class="contact-label">Адрес клиники</span>
+            <span class="contact-val" data-bind="addressShort">ул. Большая Техническая, 13, пом. 1006</span>
           </div>
           <div class="contact-row">
-            <span class="contact-label">Телефон</span>
-            <a class="contact-val" href="tel:+79676750303">+7 (967) 675-03-03</a>
+            <span class="contact-label">Основной телефон</span>
+            <a class="contact-val" href="tel:+79676750303" data-bind-phone>+7 (967) 675-03-03</a>
           </div>
           <div class="contact-row">
             <span class="contact-label">Режим работы</span>
-            <span class="contact-val" style="font-size:16px;">Ежедневно с 09:00 до 20:00</span>
+            <span class="contact-val" style="font-size:16px;" data-bind="hours">Ежедневно с 09:00 до 20:00</span>
           </div>
           <div class="contact-row">
             <span class="contact-label">Электронная почта</span>
-            <a class="contact-val" href="mailto:vv.estetik@mail.ru" style="font-size:16px;">vv.estetik@mail.ru</a>
+            <a class="contact-val" href="mailto:vv.estetik@mail.ru" style="font-size:16px;" data-bind-email>vv.estetik@mail.ru</a>
           </div>
-          <div style="margin-top:8px;">
-            <button class="btn-submit" data-open-booking>Записаться на приём</button>
+
+          <div class="callback-box">
+            <h3>Обратный звонок</h3>
+            <form id="callbackForm">
+              <div class="callback-row">
+                <div class="form-field">
+                  <label for="cbName">Имя</label>
+                  <input class="form-input" id="cbName" type="text" required placeholder="Ваше имя" />
+                </div>
+                <div class="form-field">
+                  <label for="cbPhone">Телефон</label>
+                  <input class="form-input" id="cbPhone" type="tel" required placeholder="+7 (___) ___-__-__" />
+                </div>
+              </div>
+              <label class="pdn-check">
+                <input type="checkbox" id="cbPdnCheck" />
+                <span>Я даю согласие на обработку персональных данных в соответствии с <a href="#" data-info="pdn" style="color:var(--black);font-weight:600;">Политикой конфиденциальности (152-ФЗ)</a>.</span>
+              </label>
+              <button class="btn-submit" id="cbSubmit" type="submit" disabled>Перезвоните мне</button>
+              <div class="form-ok" id="cbOk">Заявку получили. Администратор перезвонит в рабочее время клиники.</div>
+            </form>
           </div>
         </div>
 
-        <div class="location-card">
-          <div>
-            <div class="eyebrow" style="color:var(--silver);">Фрунзенский район · 150006</div>
-            <h3 style="margin:0 0 10px;font-size:24px;font-weight:400;">ВВ Эстетик на карте Ярославля</h3>
-            <p style="margin:0;color:#B4BAC4;font-size:14.5px;max-width:400px;">
-              Удобный подъезд и парковка у входа. Посмотрите маршрут в навигаторе или откройте фотографии клиники.
-            </p>
+        <div class="map-card">
+          <div class="map-frame-wrap">
+            <iframe
+              id="yandexMapFrame"
+              title="Схема проезда к клинике ВВ Эстетик, Ярославль, ул. Большая Техническая, 13"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://yandex.ru/map-widget/v1/?text=%D0%AF%D1%80%D0%BE%D1%81%D0%BB%D0%B0%D0%B2%D0%BB%D1%8C%2C%20%D1%83%D0%BB.%20%D0%91%D0%BE%D0%BB%D1%8C%D1%88%D0%B0%D1%8F%20%D0%A2%D0%B5%D1%85%D0%BD%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F%2C%2013&z=16">
+            </iframe>
           </div>
-          <div class="location-actions">
-            <a class="btn-hero-primary" style="text-decoration:none;padding:12px 20px;font-size:12.5px;" href="https://yandex.ru/maps/?text=%D0%AF%D1%80%D0%BE%D1%81%D0%BB%D0%B0%D0%B2%D0%BB%D1%8C%2C%20%D1%83%D0%BB.%20%D0%91%D0%BE%D0%BB%D1%8C%D1%88%D0%B0%D1%8F%20%D0%A2%D0%B5%D1%85%D0%BD%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F%2C%2013" target="_blank" rel="noopener">Открыть на карте</a>
-            <button class="btn-hero-outline" style="padding:12px 18px;font-size:12.5px;" data-open-gallery="3">Фотографии клиники</button>
+          <div class="map-card-foot">
+            <p>150006, г. Ярославль, ул. Большая Техническая, д. 13, пом. 1006</p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <a class="btn-dark-solid" id="openMapExtLink" href="https://yandex.ru/maps/?text=%D0%AF%D1%80%D0%BE%D1%81%D0%BB%D0%B0%D0%B2%D0%BB%D1%8C%2C%20%D1%83%D0%BB.%20%D0%91%D0%BE%D0%BB%D1%8C%D1%88%D0%B0%D1%8F%20%D0%A2%D0%B5%D1%85%D0%BD%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F%2C%2013" target="_blank" rel="noopener">Построить маршрут</a>
+              <button class="btn-dark-ghost" data-open-gallery="8" type="button">Фотографии клиники</button>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
+  <!-- Футер -->
   <footer class="footer">
     <div class="footer-inner">
-      <div>© 2026 ООО Центр клинической стоматологии «ВВ Дент» · Лицензия Л041-01132-76/06778740</div>
-      <div class="footer-links">
-        <button data-open-gallery="0">Фотографии клиники</button>
-        <button data-info="pdn">Политика конфиденциальности (152-ФЗ)</button>
-        <button data-info="p736">Правила платных услуг</button>
-        <button data-info="nok">Оценка качества (НОК)</button>
+      <div class="footer-top">
+        <div>© 2026 ООО Центр клинической стоматологии «ВВ Дент» · Лицензия Л041-01132-76/06778740</div>
+        <div class="footer-links">
+          <button data-open-prices="all" type="button">Прайс-лист (292)</button>
+          <button data-open-gallery="0" type="button">Фотографии клиники (10)</button>
+          <button data-info="licensePdf" type="button">Выписка из реестра</button>
+          <button data-info="p736" type="button">Правила (ПП № 736)</button>
+          <button data-info="pdn" type="button">Политика 152-ФЗ</button>
+          <button id="footerNokBtn" type="button">Анкета НОК</button>
+          <a href="./admin.html" class="admin-link">Управление сайтом</a>
+        </div>
       </div>
+      <div class="footer-med-warn">Имеются противопоказания. Необходима консультация специалиста.</div>
     </div>
   </footer>
 
-  <!-- МОДАЛЬНОЕ ОКНО: ФОТОГРАФИИ КЛИНИКИ -->
+  <!-- МОДАЛЬНОЕ ОКНО: ФОТОГРАФИИ КЛИНИКИ (10 реальных фото) -->
   <div class="modal-bg" id="galleryModal">
     <div class="modal-card modal-card-wide">
       <div class="modal-head">
         <h3>Фотографии клиники ВВ Эстетик</h3>
-        <button class="modal-close" data-close-modal>&times;</button>
+        <button class="modal-close" data-close-modal aria-label="Закрыть">&times;</button>
       </div>
       <div class="lightbox-stage">
         <img id="galleryMainImg" src="./img/reception.jpg" alt="Фото клиники ВВ Эстетик" />
@@ -1446,396 +432,185 @@
         <button class="lightbox-nav lightbox-next" id="galleryNext" aria-label="Следующее фото">›</button>
       </div>
       <div class="lightbox-caption">
-        <span id="galleryCaptionText">Ресепшн и зона ожидания</span>
-        <span id="galleryCounter" style="color:var(--silver);font-size:13px;">1 / 4</span>
+        <span id="galleryCaptionText"></span>
+        <span id="galleryCounter" style="color:var(--silver);font-size:13px;"></span>
       </div>
       <div class="lightbox-thumbs" id="galleryThumbs"></div>
     </div>
   </div>
 
-  <!-- ЗАПИСЬ -->
-  <div class="modal-bg" id="bookingModal">
-    <div class="modal-card">
-      <div class="modal-head">
-        <h3>Запись на приём</h3>
-        <button class="modal-close" data-close-modal>&times;</button>
+  <!-- МОДАЛЬНОЕ ОКНО: ПРАЙС-ЛИСТ (Liquid Glass) -->
+  <div class="modal-bg modal-bg-glass" id="pricesModal">
+    <div class="glass-card glass-card-wide">
+      <div class="glass-top-bar">
+        <div class="glass-seg" role="tablist" aria-label="Режим прайс-листа">
+          <button class="glass-seg-btn active" id="priceModeDirBtn" type="button">Раздел</button>
+          <button class="glass-seg-btn" id="priceModeAllBtn" type="button">Весь прайс (292)</button>
+        </div>
+        <div class="glass-top-tools">
+          <a class="glass-icon-btn" href="./docs/preyskurant-vv-estetik-804n.docx" download title="Скачать прейскурант (.docx)" aria-label="Скачать прейскурант">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"/></svg>
+          </a>
+          <button class="glass-icon-btn glass-print-btn" id="printPriceBtn" type="button" title="Распечатать прайс-лист" aria-label="Распечатать прайс-лист">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          </button>
+          <button class="glass-icon-btn" data-close-modal type="button" aria-label="Закрыть">&times;</button>
+        </div>
       </div>
-      <form id="bookingForm">
-        <div class="form-field">
-          <label>Ваше имя</label>
-          <input class="form-input" type="text" required placeholder="Анна" />
+
+      <div class="glass-title-row">
+        <div>
+          <h3 class="glass-heading" id="priceModalHeading">Прайс-лист</h3>
+          <div class="glass-submeta" id="priceStats">Приказ Минздрава РФ № 804н</div>
         </div>
-        <div class="form-field">
-          <label>Телефон</label>
-          <input class="form-input" type="tel" required placeholder="+7 (___) ___-__-__" />
+        <div class="glass-search-wrap">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          <input class="glass-search" id="priceSearch" type="search" placeholder="Поиск услуги или кода 804н..." />
         </div>
-        <div class="form-field">
-          <label>Комментарий</label>
-          <input class="form-input" type="text" placeholder="Консультация, имплантация, гигиена..." />
+      </div>
+
+      <div class="glass-cats" id="priceTabs"></div>
+
+      <div class="glass-divider"></div>
+
+      <div class="glass-price-scroll" id="priceScrollBox">
+        <div id="priceRows"></div>
+        <div class="glass-more-bar" id="priceMoreBar" style="display:none;">
+          <span id="priceMoreText"></span>
+          <button class="glass-pill-btn" id="priceShowAllBtn" type="button">Показать все позиции</button>
         </div>
-        <label class="pdn-check">
+      </div>
+
+      <div class="glass-divider"></div>
+
+      <div class="glass-foot">
+        <span class="glass-foot-note">Цены и коды по Приказу № 804н. Точный план и смету врач назовёт на консультации.</span>
+        <button class="glass-cta" data-open-booking type="button">+ Записаться</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- МОДАЛЬНОЕ ОКНО: ОНЛАЙН-ЗАПИСЬ (Liquid Glass Calendar) -->
+  <div class="modal-bg modal-bg-glass" id="bookingModal">
+    <div class="glass-card glass-card-booking">
+      <div class="glass-top-bar">
+        <div class="glass-seg" role="tablist" aria-label="Режим записи">
+          <button class="glass-seg-btn active" id="bkModeDateBtn" type="button">Выбрать дату</button>
+          <button class="glass-seg-btn" id="bkModeFastBtn" type="button">Быстрая запись</button>
+        </div>
+        <button class="glass-icon-btn" data-close-modal type="button" aria-label="Закрыть">&times;</button>
+      </div>
+
+      <!-- Календарный блок в стиле Glass Calendar -->
+      <div id="bkCalendarWrap">
+        <div class="glass-cal-head">
+          <h3 class="glass-heading" id="bkMonthLabel">Декабрь</h3>
+          <div class="glass-cal-nav">
+            <button class="glass-nav-arrow" id="bkPrevWeek" type="button" aria-label="Предыдущая неделя">‹</button>
+            <button class="glass-nav-arrow" id="bkNextWeek" type="button" aria-label="Следующая неделя">›</button>
+          </div>
+        </div>
+        <div class="glass-week-grid" id="bkWeekGrid"></div>
+        <div class="glass-time-row" id="bkTimeRow"></div>
+      </div>
+
+      <div id="bkFastHead" style="display:none;margin-bottom:14px;">
+        <h3 class="glass-heading">Запись на приём</h3>
+        <div class="glass-submeta">Администратор перезвонит и подберёт ближайшее свободное окно</div>
+      </div>
+
+      <div class="glass-divider"></div>
+
+      <form id="bookingForm" class="glass-form">
+        <div class="glass-form-grid">
+          <input class="glass-input" id="bkName" type="text" required placeholder="Ваше имя" aria-label="Ваше имя" />
+          <input class="glass-input" id="bkPhone" type="tel" required placeholder="+7 (___) ___-__-__" aria-label="Телефон" />
+        </div>
+        <div class="glass-form-grid">
+          <select class="glass-input glass-select" id="bkDoctor" aria-label="Врач">
+            <option value="">Любой свободный врач</option>
+          </select>
+          <input class="glass-input" id="bkService" type="text" placeholder="Услуга или заметка..." aria-label="Услуга или комментарий" />
+        </div>
+
+        <label class="glass-pdn-check">
           <input type="checkbox" id="pdnCheckbox" />
-          <span>Я даю согласие на обработку персональных данных в соответствии с <a href="#" data-info="pdn" style="color:var(--black);font-weight:600;">Политикой конфиденциальности (152-ФЗ)</a>.</span>
+          <span>Даю согласие на обработку персональных данных по <a href="#" data-info="pdn">Политике 152-ФЗ</a>.</span>
         </label>
-        <button class="btn-submit" id="bookingSubmit" type="submit" disabled>Отправить заявку</button>
-        <div id="bookingOk" style="display:none;margin-top:12px;padding:12px;border-radius:10px;background:#F3F4F6;border:1px solid #E4E6EA;color:var(--black);font-size:13px;">
-          Заявка отправлена. Администратор свяжется с вами в ближайшее время.
+
+        <div class="glass-foot">
+          <div class="glass-picked-note" id="bkPickedSummary">Выберите удобный день</div>
+          <button class="glass-cta" id="bookingSubmit" type="submit" disabled>+ Записаться</button>
+        </div>
+
+        <div id="identExternalWrap" style="display:none;margin-top:10px;text-align:center;">
+          <a id="identExternalLink" href="#" target="_blank" rel="noopener" style="font-size:12.5px;color:rgba(255,255,255,0.88);font-weight:500;">Или выбрать точное время в онлайн-расписании iDent →</a>
+        </div>
+        <div class="glass-ok" id="bookingOk">
+          Заявку отправили. Администратор перезвонит и согласует удобное время приёма.
         </div>
       </form>
     </div>
   </div>
 
-  <!-- ПОИСК -->
+  <!-- МОДАЛЬНОЕ ОКНО: ГЛОБАЛЬНЫЙ ПОИСК -->
   <div class="modal-bg" id="searchModal">
-    <div class="modal-card">
+    <div class="modal-card modal-card-doc">
       <div class="modal-head">
         <h3>Поиск по сайту</h3>
-        <button class="modal-close" data-close-modal>&times;</button>
+        <button class="modal-close" data-close-modal aria-label="Закрыть">&times;</button>
       </div>
-      <input class="form-input" id="globalSearchInput" type="search" placeholder="Услуга, код 804н или врач..." />
-      <div id="globalSearchResults" style="margin-top:12px;"></div>
+      <input class="form-input" id="globalSearchInput" type="search" placeholder="Введите услугу, код 804н, врача или документ..." />
+      <div id="globalSearchMeta" style="margin-top:8px;font-size:12px;color:var(--slate);"></div>
+      <div id="globalSearchResults" style="margin-top:8px;max-height:56vh;overflow-y:auto;"></div>
     </div>
   </div>
 
-  <!-- ДОКУМЕНТЫ -->
+  <!-- МОДАЛЬНОЕ ОКНО: ДОКУМЕНТЫ И ЛИЦЕНЗИЯ -->
   <div class="modal-bg" id="infoModal">
-    <div class="modal-card">
+    <div class="modal-card modal-card-doc">
       <div class="modal-head">
         <h3 id="infoModalTitle">Информация</h3>
-        <button class="modal-close" data-close-modal>&times;</button>
+        <button class="modal-close" data-close-modal aria-label="Закрыть">&times;</button>
       </div>
-      <div id="infoModalBody" style="font-size:14px;color:var(--graphite);line-height:1.6;"></div>
+      <div class="doc-body" id="infoModalBody"></div>
     </div>
   </div>
 
-  <script>
-    const CLINIC_PHOTOS = [
-      { src: './img/reception.jpg', title: 'Ресепшн и зона ожидания' },
-      { src: './img/cabinet.jpg', title: 'Лечебный кабинет с дентальным микроскопом' },
-      { src: './img/flash.jpg', title: 'Система клинического отбеливания Fläsh' },
-      { src: './img/entrance.jpg', title: 'Вход в клинику на ул. Большая Техническая, 13' },
-    ];
+  <!-- МОДАЛЬНОЕ ОКНО: АНКЕТА НОК -->
+  <div class="modal-bg" id="nokModal">
+    <div class="modal-card modal-card-doc">
+      <div class="modal-head">
+        <h3>Независимая оценка качества услуг (НОК)</h3>
+        <button class="modal-close" data-close-modal aria-label="Закрыть">&times;</button>
+      </div>
+      <p style="margin:0 0 12px;font-size:13.5px;color:var(--slate);">
+        Оцените условия приёма в клинике ВВ Эстетик по 5-балльной шкале. Анкету также можно заполнить на портале Минздрава РФ:
+        <a href="https://anketa.minzdrav.gov.ru/" target="_blank" rel="noopener" style="color:var(--black);font-weight:600;">anketa.minzdrav.gov.ru</a>.
+      </p>
+      <form id="nokForm">
+        <div id="nokCriteriaBox"></div>
+        <div class="form-field" style="margin-top:14px;">
+          <label for="nokComment">Комментарий или предложение (необязательно)</label>
+          <textarea class="form-textarea" id="nokComment" placeholder="Что понравилось или что стоит улучшить..."></textarea>
+        </div>
+        <label class="pdn-check">
+          <input type="checkbox" id="nokPdnCheck" />
+          <span>Я даю согласие на обработку указанных сведений в соответствии с <a href="#" data-info="pdn" style="color:var(--black);font-weight:600;">Политикой конфиденциальности (152-ФЗ)</a>.</span>
+        </label>
+        <button class="btn-submit" id="nokSubmit" type="submit" disabled>Отправить оценку</button>
+        <div class="form-ok" id="nokOk">Спасибо, оценку сохранили и передали руководству клиники.</div>
+      </form>
+    </div>
+  </div>
 
-    const PRICES = {
-      therapy: [
-        { code: 'B01.065.007', name: 'Прием (осмотр, консультация) врача-стоматолога первичный', price: '600 ₽' },
-        { code: 'А16.07.002', name: 'Восстановление зуба пломбой', price: '4 000 ₽' },
-        { code: 'А16.07.002.011', name: 'Восстановление зуба пломбой с нарушением контактного пункта (фотополимер)', price: '4 000 ₽' },
-        { code: 'B01.003.004.002', name: 'Проводниковая анестезия', price: '700 ₽' },
-      ],
-      implant: [
-        { code: 'A16.07.054.001', name: 'Внутрикостная дентальная имплантация «MIS» / «Альфа-Био» (Израиль)', price: '27 000 ₽' },
-        { code: 'A16.07.054.002', name: 'Внутрикостная дентальная имплантация «Осстем» (Ю. Корея)', price: '29 000 ₽' },
-        { code: 'A16.07.054.003', name: 'Внутрикостная дентальная имплантация «SuperLine» (США)', price: '35 000 ₽' },
-        { code: 'А16.07.055', name: 'Синус-лифтинг (костная пластика, остеопластика)', price: '20 000 ₽' },
-      ],
-      ortho_p: [
-        { code: 'A16.07.003.001', name: 'Винир / вкладка E.max или диоксид циркония с индивидуальной эстетикой', price: '25 000 ₽' },
-        { code: 'A16.07.004.005', name: 'Коронка безметалловая из диоксида циркония (стандартная эстетика)', price: '20 000 ₽' },
-        { code: 'A16.07.004.006', name: 'Коронка цельнокерамическая E.max / цирконий (индивидуальная эстетика)', price: '26 000 ₽' },
-        { code: 'A16.07.006.002', name: 'Коронка на имплантате из диоксида циркония с винтовой фиксацией', price: '30 000 ₽' },
-        { code: 'A16.07.004.003', name: 'Коронка постоянная металлокерамическая стандартная', price: '14 000 ₽' },
-      ],
-      surgery: [
-        { code: 'А16.07.001', name: 'Удаление зуба', price: '3 500 ₽' },
-        { code: 'А16.07.001.002', name: 'Удаление постоянного зуба', price: '4 000 ₽' },
-        { code: 'А16.07.001.003', name: 'Удаление зуба сложное с разъединением корней', price: '6 000 ₽' },
-        { code: 'А16.07.007', name: 'Резекция верхушки корня', price: '10 000 ₽' },
-      ],
-      hygiene: [
-        { code: 'А16.07.051', name: 'Профессиональная гигиена полости рта и зубов', price: '6 000 ₽' },
-        { code: 'A16.07.050', name: 'Профессиональное отбеливание зубов (Fläsh)', price: '25 000 ₽' },
-        { code: 'А22.07.002', name: 'Ультразвуковое удаление наддесневых и поддесневых зубных отложений', price: '700 ₽' },
-        { code: 'А11.07.012', name: 'Глубокое фторирование эмали зуба', price: '400 ₽' },
-      ],
-      braces: [
-        { code: 'А06.07.013', name: 'Компьютерная томография челюстно-лицевой области (КТ)', price: '3 000 ₽' },
-        { code: 'А06.07.004', name: 'Ортопантомография', price: '1 400 ₽' },
-        { code: 'A06.30.002', name: '3D-диагностика результата ортодонтического лечения', price: '15 000 ₽' },
-        { code: 'A16.07.048.001', name: 'Ортодонтическая коррекция: металлическая брекет-система', price: '95 000 ₽' },
-        { code: 'A16.07.048.002', name: 'Ортодонтическая коррекция: керамическая брекет-система', price: '130 000 ₽' },
-      ],
-    };
+  <!-- Уведомление о cookie -->
+  <div class="cookie-bar" id="cookieBar" role="dialog" aria-label="Уведомление об использовании файлов cookie">
+    <span>Сайт использует технические cookie и память браузера, чтобы работали настройки и версия для слабовидящих. Подробнее в <a href="#" data-info="pdn">Политике 152-ФЗ</a>.</span>
+    <button class="cookie-accept" id="cookieAccept" type="button">Понятно</button>
+  </div>
 
-    const ALL_SEARCH_ITEMS = [
-      ...Object.values(PRICES).flat().map((x) => ({ title: x.name, meta: x.code, right: x.price, target: '#prices' })),
-      { title: 'Гладкий Вячеслав, стоматолог-ортопед / хирург', meta: 'Врачи', right: 'Специалист', target: '#doctors' },
-      { title: 'Акулов Владислав Павлович, врач-стоматолог', meta: 'Врачи', right: 'Специалист', target: '#doctors' },
-      { title: 'Лицензия Л041-01132-76/06778740 (ООО ВВ Дент)', meta: 'Документы', right: '10.09.2026', target: '#legal' },
-    ];
-
-    let activeCat = 'therapy';
-    let photoIdx = 0;
-
-    function renderPrices() {
-      const q = document.getElementById('priceSearch').value.trim().toLowerCase();
-      const source = q ? Object.values(PRICES).flat() : PRICES[activeCat];
-      const filtered = q ? source.filter((r) => (r.name + ' ' + r.code).toLowerCase().includes(q)) : source;
-      const box = document.getElementById('priceRows');
-      box.innerHTML = filtered.length
-        ? filtered.map((r) => `<div class="price-row"><span class="price-code">${r.code}</span><span class="price-name">${r.name}</span><span class="price-val">${r.price}</span></div>`).join('')
-        : '<div style="padding:20px;color:#5A606A;">По запросу ничего не найдено.</div>';
-    }
-
-    document.querySelectorAll('#priceTabs .tab-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('#priceTabs .tab-btn').forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        activeCat = btn.dataset.cat;
-        document.getElementById('priceSearch').value = '';
-        renderPrices();
-      });
-    });
-
-    document.querySelectorAll('[data-jump-cat]').forEach((card) => {
-      card.addEventListener('click', () => {
-        activeCat = card.dataset.jumpCat;
-        document.querySelectorAll('#priceTabs .tab-btn').forEach((b) => b.classList.toggle('active', b.dataset.cat === activeCat));
-        renderPrices();
-        document.getElementById('prices').scrollIntoView({ behavior: 'smooth' });
-      });
-    });
-
-    document.getElementById('priceSearch').addEventListener('input', renderPrices);
-    renderPrices();
-
-    // Галерея клиники (отдельное окно по кнопке)
-    function renderGallery() {
-      const item = CLINIC_PHOTOS[photoIdx];
-      document.getElementById('galleryMainImg').src = item.src;
-      document.getElementById('galleryMainImg').alt = item.title;
-      document.getElementById('galleryCaptionText').textContent = item.title;
-      document.getElementById('galleryCounter').textContent = `${photoIdx + 1} / ${CLINIC_PHOTOS.length}`;
-      const thumbs = document.getElementById('galleryThumbs');
-      thumbs.innerHTML = CLINIC_PHOTOS.map((p, i) => `
-        <button class="thumb-btn ${i === photoIdx ? 'active' : ''}" data-thumb="${i}" aria-label="${p.title}">
-          <img src="${p.src}" alt="${p.title}" />
-        </button>
-      `).join('');
-      thumbs.querySelectorAll('[data-thumb]').forEach((b) => {
-        b.addEventListener('click', () => { photoIdx = Number(b.dataset.thumb); renderGallery(); });
-      });
-    }
-
-    document.querySelectorAll('[data-open-gallery]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        closeAllModals();
-        photoIdx = Number(btn.dataset.openGallery) || 0;
-        renderGallery();
-        document.getElementById('galleryModal').classList.add('open');
-      });
-    });
-    document.getElementById('galleryPrev').addEventListener('click', () => {
-      photoIdx = (photoIdx - 1 + CLINIC_PHOTOS.length) % CLINIC_PHOTOS.length;
-      renderGallery();
-    });
-    document.getElementById('galleryNext').addEventListener('click', () => {
-      photoIdx = (photoIdx + 1) % CLINIC_PHOTOS.length;
-      renderGallery();
-    });
-
-    function closeAllModals() { document.querySelectorAll('.modal-bg').forEach((m) => m.classList.remove('open')); }
-    document.querySelectorAll('[data-close-modal]').forEach((b) => b.addEventListener('click', closeAllModals));
-    document.querySelectorAll('.modal-bg').forEach((bg) => { bg.addEventListener('click', (e) => { if (e.target === bg) closeAllModals(); }); });
-    window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeAllModals();
-      if (document.getElementById('galleryModal').classList.contains('open')) {
-        if (e.key === 'ArrowLeft') document.getElementById('galleryPrev').click();
-        if (e.key === 'ArrowRight') document.getElementById('galleryNext').click();
-      }
-    });
-
-    document.querySelectorAll('[data-open-booking]').forEach((b) => {
-      b.addEventListener('click', () => {
-        closeAllModals();
-        document.getElementById('bookingOk').style.display = 'none';
-        document.getElementById('bookingModal').classList.add('open');
-      });
-    });
-
-    const pdnCheck = document.getElementById('pdnCheckbox');
-    const bookingSubmit = document.getElementById('bookingSubmit');
-    pdnCheck.addEventListener('change', () => { bookingSubmit.disabled = !pdnCheck.checked; });
-    document.getElementById('bookingForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      if (!pdnCheck.checked) return;
-      document.getElementById('bookingOk').style.display = 'block';
-    });
-
-    const searchInput = document.getElementById('globalSearchInput');
-    const searchResults = document.getElementById('globalSearchResults');
-    function renderGlobalSearch() {
-      const q = searchInput.value.trim().toLowerCase();
-      const hits = q ? ALL_SEARCH_ITEMS.filter((x) => (x.title + ' ' + x.meta).toLowerCase().includes(q)) : ALL_SEARCH_ITEMS.slice(0, 6);
-      searchResults.innerHTML = hits.map((h) => `
-        <a href="${h.target}" class="search-result-item" style="text-decoration:none;color:inherit;" data-close-search>
-          <div><div style="font-weight:500;">${h.title}</div><div style="font-size:11.5px;color:#5A606A;">${h.meta}</div></div>
-          <b style="white-space:nowrap;">${h.right}</b>
-        </a>
-      `).join('') || '<div style="padding:12px;color:#5A606A;">Ничего не найдено</div>';
-      searchResults.querySelectorAll('[data-close-search]').forEach((a) => a.addEventListener('click', closeAllModals));
-    }
-    document.getElementById('openSearchBtn').addEventListener('click', () => {
-      closeAllModals();
-      document.getElementById('searchModal').classList.add('open');
-      renderGlobalSearch();
-      setTimeout(() => searchInput.focus(), 50);
-    });
-    searchInput.addEventListener('input', renderGlobalSearch);
-
-    const INFO_CONTENT = {
-      license: {
-        title: 'Выписка из реестра лицензий',
-        html: '<p><b>ООО Центр клинической стоматологии «ВВ Дент»</b></p><p>Регистрационный номер: <b>Л041-01132-76/06778740</b> от 10.09.2026 (Приказ № 507ол Министерства здравоохранения Ярославской области). Статус: действует.</p><p>Виды работ (Приказ 866н): сестринское дело, стоматология, ортодонтия, стоматология общей практики, ортопедическая, терапевтическая, хирургическая, экспертиза временной нетрудоспособности.</p>',
-      },
-      p736: {
-        title: 'Правила предоставления платных медицинских услуг',
-        html: '<p>Медицинские услуги оказываются на основании Постановления Правительства РФ № 736 и договора на оказание платных медицинских услуг.</p><p>ООО Центр клинической стоматологии «ВВ Дент» <b>не участвует в программе государственных гарантий бесплатного оказания гражданам медицинской помощи (ОМС)</b>.</p>',
-      },
-      nok: {
-        title: 'Независимая оценка качества условий оказания услуг (НОК)',
-        html: '<p>Вы можете оценить качество обслуживания, комфорт пребывания и работу специалистов клиники «ВВ Эстетик».</p><p>Все обращения и оценки направляются непосредственно руководству клиники.</p>',
-      },
-      pdn: {
-        title: 'Политика обработки персональных данных (152-ФЗ)',
-        html: '<p>Оператор персональных данных: <b>ООО Центр клинической стоматологии «ВВ Дент»</b> (ИНН 7604400580, ОГРН 1257600002296, г. Ярославль, ул. Большая Техническая, д. 13, помещ. 1006).</p><p>Персональные данные обрабатываются строго в целях записи на приём и обратной связи в соответствии с Федеральным законом № 152-ФЗ.</p>',
-      },
-    };
-    document.querySelectorAll('[data-info]').forEach((el) => {
-      el.addEventListener('click', (e) => {
-        e.preventDefault();
-        const item = INFO_CONTENT[el.dataset.info];
-        if (!item) return;
-        closeAllModals();
-        document.getElementById('infoModalTitle').textContent = item.title;
-        document.getElementById('infoModalBody').innerHTML = item.html;
-        document.getElementById('infoModal').classList.add('open');
-      });
-    });
-
-    const a11yPanel = document.getElementById('a11yPanel');
-    document.getElementById('openA11yBtn').addEventListener('click', () => a11yPanel.classList.toggle('open'));
-    document.getElementById('closeA11y').addEventListener('click', () => {
-      document.body.classList.remove('a11y-lg', 'a11y-xl', 'a11y-bw', 'a11y-wb', 'a11y-blue', 'a11y-noimg');
-      a11yPanel.classList.remove('open');
-    });
-    document.querySelectorAll('[data-font]').forEach((b) => {
-      b.addEventListener('click', () => {
-        document.querySelectorAll('[data-font]').forEach((x) => x.classList.remove('active'));
-        b.classList.add('active');
-        document.body.classList.remove('a11y-lg', 'a11y-xl');
-        if (b.dataset.font === 'lg') document.body.classList.add('a11y-lg');
-        if (b.dataset.font === 'xl') document.body.classList.add('a11y-xl');
-      });
-    });
-    document.querySelectorAll('[data-scheme]').forEach((b) => {
-      b.addEventListener('click', () => {
-        document.querySelectorAll('[data-scheme]').forEach((x) => x.classList.remove('active'));
-        b.classList.add('active');
-        document.body.classList.remove('a11y-bw', 'a11y-wb', 'a11y-blue');
-        if (b.dataset.scheme !== 'default') document.body.classList.add('a11y-' + b.dataset.scheme);
-      });
-    });
-    document.getElementById('toggleNoImg').addEventListener('click', (e) => {
-      const on = document.body.classList.toggle('a11y-noimg');
-      e.target.textContent = on ? 'Изображения: выкл' : 'Изображения: вкл';
-    });
-
-    // Плавная скролл-анимация стартового экрана в стиле Эмаль (GPU translate3d + мягкий lerp для 60 FPS на телефонах)
-    (function initEmalChromeHero() {
-      const section = document.getElementById('top');
-      const titleWrap = document.getElementById('heroTitleWrap');
-      const sloganWrap = document.getElementById('heroSloganWrap');
-      const progressBar = document.getElementById('heroProgress');
-      const cueText = document.getElementById('heroCueText');
-      const movers = Array.from(document.querySelectorAll('[data-inst]'));
-      if (!section || !titleWrap || !sloganWrap) return;
-
-      const specs = [
-        { rot: 28, op: 0.86, vx: -1, vy: -0.35 },
-        { rot: 28, op: 0.90, vx: 1, vy: -0.25 },
-        { rot: -18, op: 1.00, vx: -0.8, vy: 0.9 },
-        { rot: -24, op: 0.90, vx: -0.6, vy: -0.8 },
-        { rot: 22, op: 1.00, vx: 0.9, vy: 0.85 },
-      ];
-
-      const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
-      let cachedTotal = 1;
-      let cachedDistX = 320;
-      let cachedDistY = 220;
-      let cachedTop = 0;
-      let lastWidth = 0;
-
-      function measure(force) {
-        const w = window.innerWidth;
-        if (!force && Math.abs(w - lastWidth) < 2) return;
-        lastWidth = w;
-        cachedTop = section.offsetTop;
-        cachedTotal = Math.max(1, section.offsetHeight - window.innerHeight);
-        cachedDistX = Math.min(w * 0.42, 480);
-        cachedDistY = Math.min(window.innerHeight * 0.34, 290);
-      }
-
-      let targetP = 0;
-      let smoothP = 0;
-      let rafId = 0;
-
-      function applyProgress(p) {
-        const instP = clamp(p / 0.72, 0, 1);
-        const ease = 1 - Math.pow(1 - instP, 3);
-        const instOpFade = 1 - clamp((p - 0.15) / 0.65, 0, 1);
-
-        for (let idx = 0; idx < movers.length; idx++) {
-          const s = specs[idx];
-          const tx = s.vx * cachedDistX * ease;
-          const ty = s.vy * cachedDistY * ease;
-          const rot = s.rot + s.vx * 16 * ease;
-          const sc = 1 + 0.06 * ease;
-          const el = movers[idx];
-          el.style.transform = `translate3d(${tx.toFixed(1)}px,${ty.toFixed(1)}px,0) rotate(${rot.toFixed(1)}deg) scale(${sc.toFixed(3)})`;
-          el.style.opacity = (s.op * instOpFade).toFixed(3);
-        }
-
-        const titleFade = clamp(p / 0.42, 0, 1);
-        titleWrap.style.opacity = (1 - titleFade).toFixed(3);
-        titleWrap.style.transform = `translate3d(0,${(-28 * titleFade).toFixed(1)}px,0) scale(${(1 - 0.07 * titleFade).toFixed(3)})`;
-
-        const sloganIn = clamp((p - 0.34) / 0.38, 0, 1);
-        sloganWrap.style.opacity = sloganIn.toFixed(3);
-        sloganWrap.style.visibility = sloganIn > 0.02 ? 'visible' : 'hidden';
-        sloganWrap.style.pointerEvents = sloganIn > 0.4 ? 'auto' : 'none';
-        sloganWrap.style.transform = `translate3d(0,${(24 * (1 - sloganIn)).toFixed(1)}px,0)`;
-
-        if (progressBar) progressBar.style.transform = `scaleX(${p.toFixed(4)})`;
-        if (cueText) cueText.textContent = p > 0.55 ? 'К направлениям и ценам' : 'Листайте. Улыбайтесь.';
-      }
-
-      function tick() {
-        const diff = targetP - smoothP;
-        if (Math.abs(diff) < 0.0008) {
-          smoothP = targetP;
-          applyProgress(smoothP);
-          rafId = 0;
-          return;
-        }
-        smoothP += diff * 0.22;
-        applyProgress(smoothP);
-        rafId = requestAnimationFrame(tick);
-      }
-
-      function onScroll() {
-        targetP = clamp((window.scrollY - cachedTop) / cachedTotal, 0, 1);
-        if (!rafId) rafId = requestAnimationFrame(tick);
-      }
-
-      measure(true);
-      targetP = clamp((window.scrollY - cachedTop) / cachedTotal, 0, 1);
-      smoothP = targetP;
-      applyProgress(smoothP);
-
-      window.addEventListener('scroll', onScroll, { passive: true });
-      window.addEventListener('resize', () => { measure(false); onScroll(); }, { passive: true });
-    })();
-  </script>
+  <script src="./js/data.js?v=full5"></script>
+  <script src="./js/app.js?v=full5"></script>
 </body>
 </html>

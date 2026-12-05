@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Управление сайтом - ВВ Эстетик</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/png" href="./img/logo.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --black: #0B0D10;
+      --charcoal: #14171D;
+      --graphite: #252A33;
+      --slate: #5A626E;
+      --line: #DCE1E8;
+      --bg: #F1F1F1;
+      --white: #FFFFFF;
+      --chrome-btn: linear-gradient(135deg, #2D333E 0%, #525C6B 48%, #1C2028 100%);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Manrope', -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--black);
+      line-height: 1.5;
+    }
+    button, input, select, textarea { font-family: inherit; }
+
+    .login-wrap {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background: linear-gradient(180deg, #0A0C10 0%, #1C212A 55%, #0F1217 100%);
+    }
+    .login-card {
+      width: min(400px, 100%);
+      background: var(--white);
+      border-radius: 16px;
+      padding: 30px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.4);
+    }
+    .login-card h1 { margin: 0 0 6px; font-size: 22px; }
+    .login-card p { margin: 0 0 18px; font-size: 13.5px; color: var(--slate); }
+
+    .topbar {
+      background: var(--charcoal);
+      color: var(--white);
+      padding: 0 24px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .topbar-brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; }
+    .topbar-brand img { width: 26px; height: 26px; object-fit: contain; }
+    .topbar-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .btn {
+      padding: 9px 15px;
+      border-radius: 8px;
+      border: 1px solid #C5CDD9;
+      background: var(--white);
+      color: var(--black);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:hover { border-color: var(--black); }
+    .btn-primary {
+      background: var(--chrome-btn);
+      border-color: #252A33;
+      color: var(--white);
+    }
+    .btn-primary:hover { opacity: 0.92; }
+    .btn-light {
+      background: linear-gradient(135deg, #FFFFFF 0%, #D8DFE9 48%, #EEF2F7 100%);
+      border-color: rgba(255,255,255,0.7);
+      color: var(--black);
+    }
+    .btn-ghost-dark {
+      background: transparent;
+      border-color: rgba(255,255,255,0.28);
+      color: var(--white);
+    }
+
+    .wrap { max-width: 1180px; margin: 24px auto 60px; padding: 0 20px; }
+    .nav-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+    .nav-tab {
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--white);
+      color: var(--graphite);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .nav-tab.active { background: var(--chrome-btn); color: var(--white); border-color: #252A33; }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+    .card h2 { margin: 0 0 14px; font-size: 18px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 12px; font-weight: 600; color: var(--slate); margin-bottom: 4px; }
+    .input, .textarea, .select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid #CDD3DC;
+      font-size: 13.5px;
+      outline: none;
+      background: var(--white);
+    }
+    .textarea { min-height: 84px; resize: vertical; }
+    .input:focus, .textarea:focus { border-color: #434B57; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
+    th { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--slate); background: #F7F8FA; }
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: #EAEFF5;
+      color: #2D333E;
+    }
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background: var(--charcoal);
+      color: var(--white);
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.28);
+      display: none;
+      z-index: 200;
+    }
+    .toast.show { display: block; }
+    @media (max-width: 760px) { .grid-2 { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+  <!-- Экран входа -->
+  <div class="login-wrap" id="loginView">
+    <div class="login-card">
+      <h1>ВВ Эстетик · Панель управления</h1>
+      <p>Введите пароль администратора клиники для редактирования прайса, врачей, заявок и интеграций.</p>
+      <form id="loginForm">
+        <div class="field">
+          <label for="pinInput">Пароль</label>
+          <input class="input" id="pinInput" type="password" placeholder="Введите пароль" required />
+        </div>
+        <button class="btn btn-primary" style="width:100%;justify-content:center;padding:12px;" type="submit">Войти</button>
+        <div id="loginErr" style="display:none;margin-top:10px;color:#B91C1C;font-size:13px;">Неверный пароль.</div>
+      </form>
+      <div style="margin-top:16px;text-align:center;">
+        <a href="./index.html" style="font-size:13px;color:var(--slate);">← Вернуться на сайт</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Основной интерфейс админки -->
+  <div id="adminView" style="display:none;">
+    <header class="topbar">
+      <div class="topbar-brand">
+        <img src="./img/logo-white.png" alt="ВВ" />
+        <span>ВВ Эстетик · Админ-панель</span>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn btn-light" id="saveAllBtn" type="button">Сохранить на сайте</button>
+        <button class="btn btn-ghost-dark" id="exportJsBtn" type="button">Скачать data.js</button>
+        <a class="btn btn-ghost-dark" href="./index.html">Открыть сайт →</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="nav-tabs">
+        <button class="nav-tab active" data-tab="leads" type="button">Заявки и НОК</button>
+        <button class="nav-tab" data-tab="prices" type="button">Прайс-лист (804н)</button>
+        <button class="nav-tab" data-tab="doctors" type="button">Врачи и дипломы</button>
+        <button class="nav-tab" data-tab="settings" type="button">Контакты, Mango и iDent</button>
+      </div>
+
+      <!-- 1. Заявки и НОК -->
+      <section class="panel active" id="tab-leads">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
+            <h2 style="margin:0;">Заявки на запись и обратные звонки</h2>
+            <button class="btn" id="exportLeadsCsv" type="button">Выгрузить CSV</button>
+          </div>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead>
+                <tr><th>Дата</th><th>Тип</th><th>Имя</th><th>Телефон</th><th>Врач / Услуга</th><th>Статус</th></tr>
+              </thead>
+              <tbody id="leadsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Анкеты независимой оценки качества (НОК)</h2>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead>
+                <tr><th>Дата</th><th>Средний балл</th><th>Оценки (5 критериев)</th><th>Комментарий</th></tr>
+              </thead>
+              <tbody id="nokTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Прайс-лист -->
+      <section class="panel" id="tab-prices">
+        <div class="card">
+          <h2>Добавить новую услугу в прейскурант</h2>
+          <div class="grid-2">
+            <div class="field">
+              <label>Раздел</label>
+              <select class="select" id="newSvcTab"></select>
+            </div>
+            <div class="field">
+              <label>Код 804н</label>
+              <input class="input" id="newSvcCode" placeholder="Например: A16.07.002" />
+            </div>
+            <div class="field">
+              <label>Наименование услуги</label>
+              <input class="input" id="newSvcName" placeholder="Полное название услуги" />
+            </div>
+            <div class="field">
+              <label>Цена (в рублях)</label>
+              <input class="input" id="newSvcPrice" type="number" placeholder="4500" />
+            </div>
+          </div>
+          <button class="btn btn-primary" id="addSvcBtn" type="button">Добавить услугу</button>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
+            <h2 style="margin:0;">Редактирование цен (<span id="adminTotalPrices">0</span> позиций)</h2>
+            <input class="input" id="adminPriceSearch" style="max-width:340px;" type="search" placeholder="Поиск по услуге или коду..." />
+          </div>
+          <div style="overflow-x:auto;max-height:580px;overflow-y:auto;">
+            <table>
+              <thead>
+                <tr><th>Код</th><th>Услуга</th><th style="width:150px;">Цена (₽)</th><th style="width:90px;">Удалить</th></tr>
+              </thead>
+              <tbody id="adminPriceBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Врачи -->
+      <section class="panel" id="tab-doctors">
+        <div id="adminDoctorsList"></div>
+        <button class="btn btn-primary" id="addDoctorBtn" type="button">+ Добавить врача</button>
+      </section>
+
+      <!-- 4. Контакты и интеграции -->
+      <section class="panel" id="tab-settings">
+        <div class="card">
+          <h2>Контакты и режим работы клиники</h2>
+          <div class="grid-2">
+            <div class="field"><label>Название клиники</label><input class="input" id="cfgBrand" /></div>
+            <div class="field"><label>Основной телефон</label><input class="input" id="cfgPhone" /></div>
+            <div class="field"><label>Электронная почта</label><input class="input" id="cfgEmail" /></div>
+            <div class="field"><label>Режим работы</label><input class="input" id="cfgHours" /></div>
+            <div class="field"><label>Короткий адрес</label><input class="input" id="cfgAddress" /></div>
+            <div class="field"><label>Директор клиники</label><input class="input" id="cfgDirector" /></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Интеграции: Mango Office, iDent и заявки</h2>
+          <div class="field">
+            <label>Ссылка на онлайн-запись iDent (если используется виджет)</label>
+            <input class="input" id="cfgIdentUrl" placeholder="https://..." />
+          </div>
+          <div class="field">
+            <label>Код виджета / коллтрекинга Mango Office (вставьте скрипт из личного кабинета Mango)</label>
+            <textarea class="textarea" id="cfgMangoCode" placeholder="<script>...</script>"></textarea>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label>Обработчик заявок на сервере (Beget)</label>
+              <input class="input" id="cfgEndpoint" placeholder="./send.php" />
+            </div>
+            <div class="field">
+              <label>Пароль входа в админ-панель</label>
+              <input class="input" id="cfgPin" placeholder="vvestetik2026" />
+            </div>
+          </div>
+          <p style="font-size:12.5px;color:var(--slate);margin:6px 0 0;">
+            После изменений нажмите <b>«Сохранить на сайте»</b> (обновит локально сразу) или <b>«Скачать data.js»</b>, чтобы заменить файл <code>js/data.js</code> на хостинге Beget для всех посетителей.
+          </p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast">Сохранено</div>
+
+  <script src="./js/data.js?v=full1"></script>
+  <script>
+    const STORAGE_KEY = 'vv_estetik_config_v1';
+    const LEADS_KEY = 'vv_estetik_leads_v1';
+    const NOK_KEY = 'vv_estetik_nok_v1';
+
+    function loadState() {
+      const base = JSON.parse(JSON.stringify(window.VV_DEFAULT_DATA));
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+        if (saved) {
+          if (saved.clinic) Object.assign(base.clinic, saved.clinic);
+          if (saved.integrations) Object.assign(base.integrations, saved.integrations);
+          if (Array.isArray(saved.doctors)) base.doctors = saved.doctors;
+          if (Array.isArray(saved.priceTabs)) base.priceTabs = saved.priceTabs;
+        }
+      } catch (e) {}
+      return base;
+    }
+
+    let STATE = loadState();
+
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    function esc(s) {
+      return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    function fmtRub(num) {
+      const n = parseInt(String(num).replace(/[^\d]/g, ''), 10) || 0;
+      return n ? n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₽' : 'по запросу';
+    }
+
+    // Вход
+    document.getElementById('loginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const pin = document.getElementById('pinInput').value.trim();
+      const expected = (STATE.integrations && STATE.integrations.adminPin) || 'vvestetik2026';
+      if (pin === expected) {
+        document.getElementById('loginView').style.display = 'none';
+        document.getElementById('adminView').style.display = 'block';
+        renderAll();
+      } else {
+        document.getElementById('loginErr').style.display = 'block';
+      }
+    });
+
+    // Переключение вкладок
+    document.querySelectorAll('.nav-tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.nav-tab').forEach((b) => b.classList.remove('active'));
+        document.querySelectorAll('.panel').forEach((p) => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    function renderLeads() {
+      const leads = JSON.parse(localStorage.getItem(LEADS_KEY) || '[]');
+      const tbody = document.getElementById('leadsTableBody');
+      tbody.innerHTML = leads.length ? leads.map((l, idx) => `
+        <tr>
+          <td>${esc(l.createdAt)}</td>
+          <td><span class="badge">${l.type === 'callback' ? 'Звонок' : 'Запись'}</span></td>
+          <td><b>${esc(l.name)}</b></td>
+          <td><a href="tel:${esc(l.phone)}">${esc(l.phone)}</a></td>
+          <td>${esc([l.doctor, l.service].filter(Boolean).join(' · '))}</td>
+          <td>
+            <select class="select" style="padding:5px 8px;font-size:12px;" data-lead-status="${idx}">
+              ${['Новая','В работе','Записан','Закрыта'].map((st) => `<option ${l.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+            </select>
+          </td>
+        </tr>
+      `).join('') : '<tr><td colspan="6" style="color:var(--slate);">Заявок пока нет. Оставьте тестовую заявку на сайте, и она сразу появится здесь.</td></tr>';
+
+      tbody.querySelectorAll('[data-lead-status]').forEach((sel) => {
+        sel.addEventListener('change', () => {
+          const arr = JSON.parse(localStorage.getItem(LEADS_KEY) || '[]');
+          const i = Number(sel.dataset.leadStatus);
+          if (arr[i]) {
+            arr[i].status = sel.value;
+            localStorage.setItem(LEADS_KEY, JSON.stringify(arr));
+            toast('Статус заявки обновлён');
+          }
+        });
+      });
+
+      const noks = JSON.parse(localStorage.getItem(NOK_KEY) || '[]');
+      const nokBody = document.getElementById('nokTableBody');
+      nokBody.innerHTML = noks.length ? noks.map((n) => `
+        <tr>
+          <td>${esc(n.createdAt)}</td>
+          <td><b>${esc(n.average)} / 5</b></td>
+          <td>${esc((n.scores || []).join(', '))}</td>
+          <td>${esc(n.comment || '-')}</td>
+        </tr>
+      `).join('') : '<tr><td colspan="4" style="color:var(--slate);">Анкет НОК пока нет.</td></tr>';
+    }
+
+    function renderPrices() {
+      const tabSel = document.getElementById('newSvcTab');
+      tabSel.innerHTML = STATE.priceTabs.map((t, i) => `<option value="${i}">${esc(t.label)}</option>`).join('');
+
+      const q = (document.getElementById('adminPriceSearch').value || '').trim().toLowerCase();
+      let total = 0;
+      const rows = [];
+      STATE.priceTabs.forEach((t, ti) => {
+        t.groups.forEach((g, gi) => {
+          g.items.forEach((it, ii) => {
+            total++;
+            if (!q || (it.name + ' ' + it.code + ' ' + g.title).toLowerCase().includes(q)) {
+              rows.push({ ti, gi, ii, it });
+            }
+          });
+        });
+      });
+      document.getElementById('adminTotalPrices').textContent = total;
+      const tbody = document.getElementById('adminPriceBody');
+      tbody.innerHTML = rows.slice(0, 120).map(({ ti, gi, ii, it }) => `
+        <tr>
+          <td><code>${esc(it.code)}</code></td>
+          <td>${esc(it.name)}</td>
+          <td><input class="input" style="padding:6px 9px;" type="number" value="${it.priceNum || 0}" data-p="${ti}:${gi}:${ii}" /></td>
+          <td><button class="btn" style="padding:5px 10px;font-size:12px;" data-del="${ti}:${gi}:${ii}" type="button">✕</button></td>
+        </tr>
+      `).join('');
+
+      tbody.querySelectorAll('[data-p]').forEach((inp) => {
+        inp.addEventListener('change', () => {
+          const [ti, gi, ii] = inp.dataset.p.split(':').map(Number);
+          const v = parseInt(inp.value, 10) || 0;
+          STATE.priceTabs[ti].groups[gi].items[ii].priceNum = v;
+          STATE.priceTabs[ti].groups[gi].items[ii].price = fmtRub(v);
+        });
+      });
+      tbody.querySelectorAll('[data-del]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const [ti, gi, ii] = btn.dataset.del.split(':').map(Number);
+          STATE.priceTabs[ti].groups[gi].items.splice(ii, 1);
+          renderPrices();
+        });
+      });
+    }
+
+    function renderDoctors() {
+      const box = document.getElementById('adminDoctorsList');
+      box.innerHTML = STATE.doctors.map((d, idx) => `
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+            <h2 style="margin:0;">Врач #${idx + 1}: ${esc(d.name)}</h2>
+            <button class="btn" data-del-doc="${idx}" type="button">Удалить</button>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label>ФИО</label><input class="input" data-doc="${idx}:name" value="${esc(d.name)}" /></div>
+            <div class="field"><label>Должность и специализация</label><input class="input" data-doc="${idx}:role" value="${esc(d.role)}" /></div>
+            <div class="field"><label>Стаж / опыт</label><input class="input" data-doc="${idx}:experience" value="${esc(d.experience)}" /></div>
+            <div class="field"><label>График приёма</label><input class="input" data-doc="${idx}:schedule" value="${esc(d.schedule)}" /></div>
+            <div class="field"><label>Образование (вуз, год, специальность)</label><textarea class="textarea" data-doc="${idx}:education">${esc(d.education)}</textarea></div>
+            <div class="field"><label>Аккредитация / сертификат (номер, срок)</label><textarea class="textarea" data-doc="${idx}:accreditation">${esc(d.accreditation)}</textarea></div>
+            <div class="field"><label>Описание профиля</label><textarea class="textarea" data-doc="${idx}:bio">${esc(d.bio)}</textarea></div>
+            <div class="field"><label>Фото врача (путь, например ./img/doc-1.jpg)</label><input class="input" data-doc="${idx}:photo" value="${esc(d.photo)}" /></div>
+          </div>
+        </div>
+      `).join('');
+
+      box.querySelectorAll('[data-doc]').forEach((el) => {
+        el.addEventListener('input', () => {
+          const [i, field] = el.dataset.doc.split(':');
+          STATE.doctors[Number(i)][field] = el.value;
+        });
+      });
+      box.querySelectorAll('[data-del-doc]').forEach((b) => {
+        b.addEventListener('click', () => {
+          STATE.doctors.splice(Number(b.dataset.delDoc), 1);
+          renderDoctors();
+        });
+      });
+    }
+
+    function renderSettings() {
+      document.getElementById('cfgBrand').value = STATE.clinic.brand || '';
+      document.getElementById('cfgPhone').value = STATE.clinic.phone || '';
+      document.getElementById('cfgEmail').value = STATE.clinic.email || '';
+      document.getElementById('cfgHours').value = STATE.clinic.hours || '';
+      document.getElementById('cfgAddress').value = STATE.clinic.addressShort || '';
+      document.getElementById('cfgDirector').value = STATE.clinic.director || '';
+      document.getElementById('cfgIdentUrl').value = (STATE.integrations && STATE.integrations.identBookingUrl) || '';
+      document.getElementById('cfgMangoCode').value = (STATE.integrations && STATE.integrations.mangoWidgetCode) || '';
+      document.getElementById('cfgEndpoint').value = (STATE.integrations && STATE.integrations.sendEndpoint) || './send.php';
+      document.getElementById('cfgPin').value = (STATE.integrations && STATE.integrations.adminPin) || 'vvestetik2026';
+    }
+
+    function pullSettings() {
+      STATE.clinic.brand = document.getElementById('cfgBrand').value.trim();
+      STATE.clinic.phone = document.getElementById('cfgPhone').value.trim();
+      STATE.clinic.phoneHref = '+' + STATE.clinic.phone.replace(/[^\d]/g, '');
+      STATE.clinic.email = document.getElementById('cfgEmail').value.trim();
+      STATE.clinic.hours = document.getElementById('cfgHours').value.trim();
+      STATE.clinic.addressShort = document.getElementById('cfgAddress').value.trim();
+      STATE.clinic.director = document.getElementById('cfgDirector').value.trim();
+      STATE.integrations.identBookingUrl = document.getElementById('cfgIdentUrl').value.trim();
+      STATE.integrations.mangoWidgetCode = document.getElementById('cfgMangoCode').value.trim();
+      STATE.integrations.sendEndpoint = document.getElementById('cfgEndpoint').value.trim();
+      STATE.integrations.adminPin = document.getElementById('cfgPin').value.trim() || 'vvestetik2026';
+    }
+
+    function renderAll() {
+      renderLeads();
+      renderPrices();
+      renderDoctors();
+      renderSettings();
+    }
+
+    document.getElementById('adminPriceSearch').addEventListener('input', renderPrices);
+    document.getElementById('addSvcBtn').addEventListener('click', () => {
+      const ti = Number(document.getElementById('newSvcTab').value);
+      const code = document.getElementById('newSvcCode').value.trim();
+      const name = document.getElementById('newSvcName').value.trim();
+      const priceNum = parseInt(document.getElementById('newSvcPrice').value, 10) || 0;
+      if (!name) return;
+      STATE.priceTabs[ti].groups[0].items.unshift({ code, name, price: fmtRub(priceNum), priceNum });
+      document.getElementById('newSvcCode').value = '';
+      document.getElementById('newSvcName').value = '';
+      document.getElementById('newSvcPrice').value = '';
+      renderPrices();
+      toast('Услуга добавлена. Нажмите «Сохранить на сайте».');
+    });
+
+    document.getElementById('addDoctorBtn').addEventListener('click', () => {
+      STATE.doctors.push({
+        id: 'doc-' + Date.now(),
+        name: 'Новый специалист',
+        role: 'Врач-стоматолог',
+        experience: '',
+        bio: '',
+        education: '',
+        accreditation: '',
+        schedule: 'Ежедневно 09:00-20:00 (по записи)',
+        photo: '',
+      });
+      renderDoctors();
+    });
+
+    document.getElementById('saveAllBtn').addEventListener('click', () => {
+      pullSettings();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(STATE));
+      toast('Изменения сохранены и применены к сайту');
+    });
+
+    document.getElementById('exportJsBtn').addEventListener('click', () => {
+      pullSettings();
+      const content = '// Полные данные клиники ВВ Эстетик (ООО ЦКС «ВВ Дент»)\nwindow.VV_DEFAULT_DATA = ' + JSON.stringify(STATE, null, 2) + ';\n';
+      const blob = new Blob([content], { type: 'application/javascript;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'data.js';
+      a.click();
+      toast('Файл data.js скачан');
+    });
+
+    document.getElementById('exportLeadsCsv').addEventListener('click', () => {
+      const leads = JSON.parse(localStorage.getItem(LEADS_KEY) || '[]');
+      const lines = ['Дата;Тип;Имя;Телефон;Врач;Услуга;Статус'];
+      leads.forEach((l) => lines.push([l.createdAt, l.type, l.name, l.phone, l.doctor, l.service, l.status].map((v) => '"' + String(v || '').replace(/"/g, '""') + '"').join(';')));
+      const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'vv-estetik-leads.csv';
+      a.click();
+    });
+  </script>
+</body>
+</html>
