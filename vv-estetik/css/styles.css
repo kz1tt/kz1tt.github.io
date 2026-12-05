@@ -1930,11 +1930,13 @@ body.a11y-noimg img, body.a11y-noimg iframe {
   .hero-inst-img { filter: none; }
   .float-a, .float-b { animation: none; }
   .hero-emal { height: 155svh; }
-  .inst-spatula { left: 8%; top: 38%; width: 44vw; }
-  .inst-tweezers { left: 93%; top: 35%; width: 44vw; }
-  .inst-braces { left: 26%; top: 75%; width: 38vw; }
-  .inst-clamp { left: 32%; top: 24%; width: 21vw; }
-  .inst-tray { left: 80%; top: 68%; width: 40vw; }
+  .hero-eyebrow { font-size: 10px; letter-spacing: 0.14em; }
+  /* Мобильная раскладка: инструменты в верхней и нижней полосе, все 5 целиком в кадре, центр свободен */
+  .inst-clamp { left: 22%; top: 19%; width: 19vw; }
+  .inst-tweezers { left: 76%; top: 20%; width: 28vw; }
+  .inst-spatula { left: 17%; top: 72%; width: 26vw; }
+  .inst-braces { left: 48%; top: 82%; width: 28vw; }
+  .inst-tray { left: 79%; top: 73%; width: 28vw; }
   .hero-quick-btns { display: none; }
 
   .callback-row { grid-template-columns: 1fr; }
@@ -1956,9 +1958,15 @@ body.a11y-noimg img, body.a11y-noimg iframe {
   .price-search { min-width: 100%; max-width: 100%; }
 }
 @media (max-width: 560px) {
-  .header-inner { padding: 0 14px; height: 62px; }
-  .a11y-panel { top: 62px; }
+  .header-inner { padding: 0 12px; height: 60px; gap: 8px; }
+  .brand-link { gap: 7px; }
+  .brand-logo-sm { width: 24px; height: 24px; }
+  .brand-text-sm strong { font-size: 11.5px; letter-spacing: 0.08em; }
   .brand-text-sm span { display: none; }
+  .header-actions { gap: 5px; }
+  .icon-btn { width: 32px; height: 32px; }
+  .btn-header { padding: 7px 11px; font-size: 12px; }
+  .a11y-panel { top: 60px; }
   .section { padding: 54px 16px; }
   .manifesto-band { padding: 42px 16px; }
   .manifesto-spec { padding: 13px 0; }

@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./css/styles.css?v=full5" />
+  <link rel="stylesheet" href="./css/styles.css?v=full7" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -610,7 +610,24 @@
     <button class="cookie-accept" id="cookieAccept" type="button">Понятно</button>
   </div>
 
-  <script src="./js/data.js?v=full5"></script>
-  <script src="./js/app.js?v=full5"></script>
+  <script src="./js/data.js?v=full7"></script>
+  <script src="./js/app.js?v=full7"></script>
+  <script>
+    (function(w, d, u, i, o, s, p) {
+      if (d.getElementById(i)) { return; }
+      w['MangoObject'] = o;
+      w[o] = w[o] || function() { (w[o].q = w[o].q || []).push(arguments); };
+      w[o].u = u;
+      w[o].t = 1 * new Date();
+      s = d.createElement('script');
+      s.async = 1;
+      s.id = i;
+      s.src = u;
+      s.charset = 'utf-8';
+      p = d.getElementsByTagName('script')[0];
+      p.parentNode.insertBefore(s, p);
+    }(window, document, 'https://widgets.mango-office.ru/widgets/mango.js', 'mango-js', 'mgo'));
+    mgo({ multichannel: { id: 82650 } });
+  </script>
 </body>
 </html>

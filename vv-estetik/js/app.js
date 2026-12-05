@@ -13,7 +13,13 @@
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
       if (saved && typeof saved === 'object') {
         if (saved.clinic) Object.assign(base.clinic, saved.clinic);
-        if (saved.integrations) Object.assign(base.integrations, saved.integrations);
+        if (saved.integrations) {
+          Object.keys(saved.integrations).forEach((k) => {
+            if (saved.integrations[k] !== '' && saved.integrations[k] != null) {
+              base.integrations[k] = saved.integrations[k];
+            }
+          });
+        }
         if (Array.isArray(saved.doctors) && saved.doctors.length) base.doctors = saved.doctors;
         if (Array.isArray(saved.priceTabs) && saved.priceTabs.length) base.priceTabs = saved.priceTabs;
         if (Array.isArray(saved.faq) && saved.faq.length) base.faq = saved.faq;
