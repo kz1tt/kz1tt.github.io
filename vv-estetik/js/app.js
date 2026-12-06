@@ -496,9 +496,15 @@
             </div>
           </div>
           <p class="doc-meta">${esc(d.bio)}</p>
-          <div class="doc-details">
-            <div><b>Образование:</b> ${esc(d.education)}</div>
-            <div><b>Аккредитация:</b> ${esc(d.accreditation)}</div>
+          <div class="doc-cred">
+            <button class="doc-cred-btn" type="button" aria-expanded="false">
+              <span>Образование и аккредитация</span>
+              <svg class="doc-cred-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="doc-details">
+              <div><b>Образование:</b> ${esc(d.education)}</div>
+              <div><b>Аккредитация:</b> ${esc(d.accreditation)}</div>
+            </div>
           </div>
           <div class="doc-foot">
             <span>${esc(d.schedule)}</span>
@@ -515,6 +521,14 @@
 
     grid.querySelectorAll('[data-book-doctor]').forEach((btn) => {
       btn.addEventListener('click', () => openBookingModal({ doctor: btn.dataset.bookDoctor }));
+    });
+    grid.querySelectorAll('.doc-cred-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const box = btn.closest('.doc-cred');
+        if (!box) return;
+        const isOpen = box.classList.toggle('open');
+        btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      });
     });
   }
 

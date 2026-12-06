@@ -907,13 +907,14 @@ body.a11y-noimg img, body.a11y-noimg iframe {
 /* =========================================================
    Врачи клиники
    ========================================================= */
-.doctors-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.doctors-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: start; }
 .doc-card {
   background: var(--gray-bg);
   border: 1px solid #DFE3E8;
   border-left: 3px solid #6E7887;
   border-radius: var(--radius);
   padding: 24px;
+  min-height: 290px;
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -938,8 +939,33 @@ body.a11y-noimg img, body.a11y-noimg iframe {
 .doc-name { margin: 0 0 4px; font-size: 20px; font-weight: 600; line-height: 1.25; }
 .doc-exp { font-size: 13px; color: var(--graphite); font-weight: 500; }
 .doc-meta { font-size: 14px; color: var(--graphite); line-height: 1.55; margin: 0; }
+.doc-cred { display: flex; flex-direction: column; gap: 8px; }
+.doc-cred-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid #D8DDE4;
+  background: var(--white);
+  color: var(--black);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color .15s ease, background .15s ease;
+}
+.doc-cred-btn:hover { border-color: #9AA3B0; background: #FAFBFD; }
+.doc-cred-chevron {
+  flex-shrink: 0;
+  color: #556070;
+  transition: transform .18s ease;
+}
+.doc-cred.open .doc-cred-chevron { transform: rotate(180deg); }
 .doc-details {
-  display: grid;
+  display: none;
   gap: 8px;
   padding: 14px 16px;
   border-radius: 10px;
@@ -947,7 +973,9 @@ body.a11y-noimg img, body.a11y-noimg iframe {
   border: 1px solid var(--line-light);
   font-size: 13px;
   color: var(--slate);
+  line-height: 1.5;
 }
+.doc-cred.open .doc-details { display: grid; }
 .doc-details div b { color: var(--black); font-weight: 600; }
 .doc-foot {
   margin-top: auto;
@@ -2012,4 +2040,5 @@ body.a11y-noimg img, body.a11y-noimg iframe {
   .glass-heading, .glass-p-name, .glass-p-val, .glass-p-code { color: #000 !important; text-shadow: none !important; }
   body { background: #FFF; color: #000; }
   .section { padding: 20px 0; }
+  .doc-details { display: grid !important; }
 }
