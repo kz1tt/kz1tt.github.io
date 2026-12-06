@@ -919,7 +919,7 @@ body.a11y-noimg img, body.a11y-noimg iframe {
   flex-direction: column;
   gap: 14px;
 }
-.doc-top { display: flex; align-items: flex-start; gap: 16px; min-height: 114px; }
+.doc-top { display: flex; align-items: flex-start; gap: 16px; min-height: 136px; }
 .doc-avatar {
   width: 64px;
   height: 64px;
