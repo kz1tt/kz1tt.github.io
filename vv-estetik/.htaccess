@@ -1,7 +1,7 @@
 AddDefaultCharset UTF-8
 DirectoryIndex index.html
 
-<FilesMatch "\.(backup\.js|tmp)$">
+<FilesMatch "\.(backup\.js|tmp|log)$">
   Require all denied
 </FilesMatch>
 

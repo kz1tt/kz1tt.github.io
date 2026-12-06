@@ -391,8 +391,28 @@
       });
     });
 
+    let SERVER_LEADS = null;
+    let SERVER_NOK = null;
+
+    async function loadServerLeads() {
+      if (!sessionPin) return;
+      try {
+        const res = await fetch('./get-leads.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ pin: sessionPin, action: 'list' }),
+        });
+        const json = await res.json().catch(() => null);
+        if (res.ok && json && json.ok) {
+          SERVER_LEADS = Array.isArray(json.leads) ? json.leads : [];
+          SERVER_NOK = Array.isArray(json.nok) ? json.nok : [];
+          renderLeads();
+        }
+      } catch (e) {}
+    }
+
     function renderLeads() {
-      const leads = JSON.parse(localStorage.getItem(LEADS_KEY) || '[]');
+      const leads = Array.isArray(SERVER_LEADS) ? SERVER_LEADS : JSON.parse(localStorage.getItem(LEADS_KEY) || '[]');
       const tbody = document.getElementById('leadsTableBody');
       tbody.innerHTML = leads.length ? leads.map((l, idx) => `
         <tr>
@@ -402,7 +422,7 @@
           <td><a href="tel:${esc(l.phone)}">${esc(l.phone)}</a></td>
           <td>${esc([l.doctor, l.service].filter(Boolean).join(' · '))}</td>
           <td>
-            <select class="select" style="padding:5px 8px;font-size:12px;" data-lead-status="${idx}">
+            <select class="select" style="padding:5px 8px;font-size:12px;" data-lead-status="${idx}" data-lead-id="${esc(l.id)}">
               ${['Новая','В работе','Записан','Закрыта'].map((st) => `<option ${l.status === st ? 'selected' : ''}>${st}</option>`).join('')}
             </select>
           </td>
@@ -410,9 +430,22 @@
       `).join('') : '<tr><td colspan="6" style="color:var(--slate);">Заявок пока нет. Оставьте тестовую заявку на сайте, и она сразу появится здесь.</td></tr>';
 
       tbody.querySelectorAll('[data-lead-status]').forEach((sel) => {
-        sel.addEventListener('change', () => {
-          const arr = JSON.parse(localStorage.getItem(LEADS_KEY) || '[]');
+        sel.addEventListener('change', async () => {
           const i = Number(sel.dataset.leadStatus);
+          const id = sel.dataset.leadId;
+          if (Array.isArray(SERVER_LEADS)) {
+            if (SERVER_LEADS[i]) SERVER_LEADS[i].status = sel.value;
+            try {
+              await fetch('./get-leads.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ pin: sessionPin, action: 'updateStatus', id, status: sel.value }),
+              });
+            } catch (e) {}
+            toast('Статус заявки обновлён на сервере');
+            return;
+          }
+          const arr = JSON.parse(localStorage.getItem(LEADS_KEY) || '[]');
           if (arr[i]) {
             arr[i].status = sel.value;
             localStorage.setItem(LEADS_KEY, JSON.stringify(arr));
@@ -421,7 +454,7 @@
         });
       });
 
-      const noks = JSON.parse(localStorage.getItem(NOK_KEY) || '[]');
+      const noks = Array.isArray(SERVER_NOK) ? SERVER_NOK : JSON.parse(localStorage.getItem(NOK_KEY) || '[]');
       const nokBody = document.getElementById('nokTableBody');
       nokBody.innerHTML = noks.length ? noks.map((n) => `
         <tr>
@@ -542,6 +575,7 @@
 
     function renderAll() {
       renderLeads();
+      loadServerLeads();
       renderPrices();
       renderDoctors();
       renderSettings();
@@ -614,7 +648,7 @@
     });
 
     document.getElementById('exportLeadsCsv').addEventListener('click', () => {
-      const leads = JSON.parse(localStorage.getItem(LEADS_KEY) || '[]');
+      const leads = Array.isArray(SERVER_LEADS) ? SERVER_LEADS : JSON.parse(localStorage.getItem(LEADS_KEY) || '[]');
       const lines = ['Дата;Тип;Имя;Телефон;Врач;Услуга;Статус'];
       leads.forEach((l) => lines.push([l.createdAt, l.type, l.name, l.phone, l.doctor, l.service, l.status].map((v) => '"' + String(v || '').replace(/"/g, '""') + '"').join(';')));
       const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8' });
