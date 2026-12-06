@@ -907,13 +907,13 @@ body.a11y-noimg img, body.a11y-noimg iframe {
 /* =========================================================
    Врачи клиники
    ========================================================= */
-.doctors-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+.doctors-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .doc-card {
   background: var(--gray-bg);
   border: 1px solid #DFE3E8;
   border-left: 3px solid #6E7887;
   border-radius: var(--radius);
-  padding: 28px;
+  padding: 24px;
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -1915,6 +1915,9 @@ body.a11y-noimg img, body.a11y-noimg iframe {
 /* =========================================================
    Адаптивность (60 FPS на телефонах) и печать
    ========================================================= */
+@media (max-width: 1080px) {
+  .doctors-grid { grid-template-columns: 1fr; }
+}
 @media (max-width: 1020px) {
   .nav, .header-phone { display: none; }
   .burger-btn { display: grid; }

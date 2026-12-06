@@ -309,7 +309,7 @@
           </div>
           <div class="grid-2">
             <div class="field">
-              <label>Обработчик заявок на сервере (Beget)</label>
+              <label>Обработчик заявок на сервере</label>
               <input class="input" id="cfgEndpoint" placeholder="./send.php" />
             </div>
             <div class="field">
@@ -318,7 +318,7 @@
             </div>
           </div>
           <p style="font-size:12.5px;color:var(--slate);margin:6px 0 0;">
-            После изменений нажмите <b>«Сохранить на сайте»</b> (обновит локально сразу) или <b>«Скачать data.js»</b>, чтобы заменить файл <code>js/data.js</code> на хостинге Beget для всех посетителей.
+            На боевом хостинге кнопка <b>«Сохранить на сайте»</b> сразу обновляет файл <code>js/data.js</code> на сервере для всех посетителей. Также можно скачать резервную копию кнопкой <b>«Скачать data.js»</b>.
           </p>
         </div>
       </section>
@@ -327,9 +327,9 @@
 
   <div class="toast" id="toast">Сохранено</div>
 
-  <script src="./js/data.js?v=full1"></script>
+  <script src="./js/data.js?v=full8"></script>
   <script>
-    const STORAGE_KEY = 'vv_estetik_config_v1';
+    const STORAGE_KEY = 'vv_estetik_config_v2';
     const LEADS_KEY = 'vv_estetik_leads_v1';
     const NOK_KEY = 'vv_estetik_nok_v1';
 
@@ -348,6 +348,7 @@
     }
 
     let STATE = loadState();
+    let sessionPin = '';
 
     function toast(msg) {
       const el = document.getElementById('toast');
@@ -371,6 +372,7 @@
       const pin = document.getElementById('pinInput').value.trim();
       const expected = (STATE.integrations && STATE.integrations.adminPin) || 'vvestetik2026';
       if (pin === expected) {
+        sessionPin = pin;
         document.getElementById('loginView').style.display = 'none';
         document.getElementById('adminView').style.display = 'block';
         renderAll();
@@ -575,10 +577,29 @@
       renderDoctors();
     });
 
-    document.getElementById('saveAllBtn').addEventListener('click', () => {
+    document.getElementById('saveAllBtn').addEventListener('click', async () => {
       pullSettings();
       localStorage.setItem(STORAGE_KEY, JSON.stringify(STATE));
-      toast('Изменения сохранены и применены к сайту');
+      try {
+        const res = await fetch('./save-data.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ pin: sessionPin, data: STATE }),
+        });
+        const json = await res.json().catch(() => null);
+        if (res.ok && json && json.ok) {
+          sessionPin = (STATE.integrations && STATE.integrations.adminPin) || sessionPin;
+          toast('Сохранено на сервере и опубликовано для всех посетителей');
+          return;
+        }
+        if (res.status === 403) {
+          toast('Ошибка: неверный пароль сервера');
+          return;
+        }
+      } catch (e) {
+        // Статический хостинг без PHP (GitHub Pages)
+      }
+      toast('Сохранено локально в браузере (для публикации всем нужен PHP-хостинг)');
     });
 
     document.getElementById('exportJsBtn').addEventListener('click', () => {

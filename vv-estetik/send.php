@@ -1,5 +1,5 @@
 <?php
-// Обработчик заявок и анкет НОК для хостинга Beget (почта + Telegram)
+// Обработчик заявок и анкет НОК для российского PHP-хостинга (REG.RU / Timeweb / Beget)
 header('Content-Type: application/json; charset=utf-8');
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -50,7 +50,7 @@ if ($type === 'nok') {
 // 1. Отправка на почту клиники
 $headers = "MIME-Version: 1.0\r\n"
     . "Content-Type: text/plain; charset=UTF-8\r\n"
-    . "From: no-reply@" . ($_SERVER['HTTP_HOST'] ?? 'vvestetik.ru') . "\r\n";
+    . "From: no-reply@" . preg_replace('/^www\./i', '', ($_SERVER['HTTP_HOST'] ?? 'vv-estetik.ru')) . "\r\n";
 @mail($CLINIC_EMAIL, '=?UTF-8?B?' . base64_encode($subject) . '?=', $text, $headers);
 
 // 2. Отправка в Telegram (если указаны токен и chat_id)

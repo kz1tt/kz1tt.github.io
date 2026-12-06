@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  const STORAGE_KEY = 'vv_estetik_config_v1';
+  const STORAGE_KEY = 'vv_estetik_config_v2';
   const LEADS_KEY = 'vv_estetik_leads_v1';
   const NOK_KEY = 'vv_estetik_nok_v1';
   const A11Y_KEY = 'vv_estetik_a11y_v1';
