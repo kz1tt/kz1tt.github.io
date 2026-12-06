@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /data/
+Disallow: /send.php
+Disallow: /save-data.php
+Disallow: /get-leads.php
+
+Host: https://vv-estetik.ru
+Sitemap: https://vv-estetik.ru/sitemap.xml
