@@ -40,7 +40,7 @@
       title: 'Лечение зубов',
       items: ['Лечение кариеса', 'Эндодонтия каналов', 'Лечение под микроскопом', 'Эстетическая реставрация'],
       from: 'от 600 ₽',
-      img: './img/3d-therapy.jpg?v=f1',
+      img: './img/3d-therapy.jpg?v=chrome2',
       filter: (tab) => tab.id === 'therapy',
     },
     {
@@ -49,7 +49,7 @@
       title: 'Имплантация',
       items: ['MIS / Alpha-Bio', 'Osstem и SuperLine', 'Синус-лифтинг', 'Костная пластика'],
       from: 'от 27 000 ₽',
-      img: './img/3d-implant.jpg?v=f1',
+      img: './img/3d-implant.jpg?v=chrome2',
       filter: (tab, grp) => (tab.id === 'surgery' && /имплант/i.test(grp.title)) || (tab.id === 'ortho_p' && /имплант/i.test(grp.title)),
     },
     {
@@ -58,7 +58,7 @@
       title: 'Протезирование и виниры',
       items: ['Виниры E.max', 'Диоксид циркония', 'Коронки на имплантатах', 'Съемные протезы'],
       from: 'от 14 000 ₽',
-      img: './img/3d-veneers.jpg?v=f1',
+      img: './img/3d-veneers.jpg?v=chrome2',
       filter: (tab) => tab.id === 'ortho_p',
     },
     {
@@ -67,7 +67,7 @@
       title: 'Хирургия',
       items: ['Бережное удаление зуба', 'Удаление зуба мудрости', 'Резекция верхушки корня', 'Пластика мягких тканей'],
       from: 'от 3 500 ₽',
-      img: './img/3d-surgery.jpg?v=f1',
+      img: './img/3d-surgery.jpg?v=chrome2',
       filter: (tab, grp) => tab.id === 'surgery' && !/имплант/i.test(grp.title),
     },
     {
@@ -76,7 +76,7 @@
       title: 'Гигиена и отбеливание',
       items: ['Профгигиена AirFlow', 'Ультразвуковая чистка', 'Отбеливание Fläsh', 'Фторирование эмали'],
       from: 'от 6 000 ₽',
-      img: './img/3d-hygiene.jpg?v=f1',
+      img: './img/3d-hygiene.jpg?v=chrome2',
       filter: (tab) => tab.id === 'hygiene',
     },
     {
@@ -85,7 +85,7 @@
       title: 'Ортодонтия и КТ',
       items: ['Брекет-системы', 'Элайнеры и 3D-план', 'Компьютерная томография', 'Ортопантомография'],
       from: 'от 1 400 ₽',
-      img: './img/3d-ortho.jpg?v=f1',
+      img: './img/3d-ortho.jpg?v=chrome2',
       filter: (tab, grp) => tab.id === 'braces' || (tab.id === 'consult' && /рентген|кт|консультац/i.test(grp.title)),
     },
   ];

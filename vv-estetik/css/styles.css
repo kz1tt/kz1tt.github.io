@@ -314,11 +314,11 @@ body.a11y-noimg img, body.a11y-noimg iframe {
   pointer-events: none;
   filter: drop-shadow(8px 18px 14px rgba(0, 0, 0, 0.24)) saturate(0.25) contrast(1.06);
 }
-.inst-spatula { left: 10%; top: 44%; width: min(30vw, 420px); }
-.inst-tweezers { left: 90%; top: 38%; width: min(29vw, 410px); }
-.inst-braces { left: 26%; top: 76%; width: min(23vw, 330px); z-index: 4; }
-.inst-clamp { left: 33%; top: 27%; width: min(13vw, 185px); }
-.inst-tray { left: 77%; top: 70%; width: min(24vw, 330px); }
+.inst-spatula { left: 9%; top: 47%; width: min(20vw, 31vh, 340px); }
+.inst-tweezers { left: 90%; top: 34%; width: min(21vw, 32vh, 340px); }
+.inst-braces { left: 19%; top: 82%; width: min(18vw, 26vh, 275px); }
+.inst-clamp { left: 25%; top: 23%; width: min(10.5vw, 15.5vh, 160px); }
+.inst-tray { left: 86%; top: 76%; width: min(17vw, 26vh, 265px); }
 .float-a { animation: float-a 7s ease-in-out infinite; }
 .float-b { animation: float-b 8s ease-in-out infinite; }
 
@@ -336,11 +336,11 @@ body.a11y-noimg img, body.a11y-noimg iframe {
   will-change: transform, opacity;
 }
 .hero-logo-img {
-  width: clamp(82px, 10vw, 114px);
-  height: clamp(82px, 10vw, 114px);
+  width: clamp(68px, min(8.5vw, 12vh), 108px);
+  height: clamp(68px, min(8.5vw, 12vh), 108px);
   object-fit: contain;
   display: block;
-  margin-bottom: 18px;
+  margin-bottom: clamp(10px, 1.8vh, 18px);
 }
 .hero-eyebrow {
   font-size: 11.5px;
@@ -352,7 +352,7 @@ body.a11y-noimg img, body.a11y-noimg iframe {
 }
 .hero-emal h1 {
   margin: 0;
-  font-size: clamp(42px, 9.5vw, 128px);
+  font-size: clamp(38px, min(6.8vw, 11vh), 112px);
   font-weight: 700;
   letter-spacing: -0.04em;
   text-transform: uppercase;
