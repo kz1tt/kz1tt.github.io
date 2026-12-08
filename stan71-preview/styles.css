@@ -667,6 +667,7 @@ textarea {
 
 .hero-inset-card {
   position: absolute;
+  z-index: 6;
   left: -36px;
   bottom: 124px;
   width: 170px;

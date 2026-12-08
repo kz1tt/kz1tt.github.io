@@ -52,26 +52,26 @@
     const octx = off.getContext('2d');
     octx.clearRect(0, 0, sampleW, sampleH);
 
-    // Draw bold monumental "STAN 71" with slightly thickened stroke so stones pack cleanly into solid letters
-    const fontSize = isMobile ? Math.floor(sampleW * 0.23) : Math.min(126, Math.floor(sampleW * 0.21));
+    // Draw bold monumental "STAN 71" in Cinzel (lining uppercase numerals, no descender on 7)
+    const fontSize = isMobile ? Math.floor(sampleW * 0.19) : Math.min(110, Math.floor(sampleW * 0.175));
     octx.fillStyle = '#ffffff';
     octx.strokeStyle = '#ffffff';
     octx.lineWidth = isMobile ? 2.4 : 3.2;
     octx.lineJoin = 'round';
-    octx.font = `600 ${fontSize}px "Cormorant Garamond", Georgia, serif`;
+    octx.font = `600 ${fontSize}px "Cinzel", "Cormorant Garamond", Georgia, serif`;
     octx.textAlign = 'center';
     octx.textBaseline = 'middle';
 
     // Draw spaced characters for unmistakable legibility as a stone mosaic
     const label = 'STAN 71';
     const cxMask = sampleW / 2;
-    const cyMask = sampleH * 0.52;
+    const cyMask = sampleH * 0.46;
     octx.strokeText(label, cxMask, cyMask);
     octx.fillText(label, cxMask, cyMask);
 
-    // Subtle stone underline bar below STAN 71
-    const ruleW = sampleW * (isMobile ? 0.68 : 0.58);
-    octx.fillRect(cxMask - ruleW / 2, sampleH * 0.86, ruleW, isMobile ? 4 : 5);
+    // Subtle stone underline bar well below STAN 71
+    const ruleW = sampleW * (isMobile ? 0.68 : 0.56);
+    octx.fillRect(cxMask - ruleW / 2, sampleH * 0.85, ruleW, isMobile ? 4 : 5);
 
     const data = octx.getImageData(0, 0, sampleW, sampleH).data;
     const pts = [];
