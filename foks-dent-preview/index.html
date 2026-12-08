@@ -12,12 +12,12 @@
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-  <!-- Opening golden particle convergence into the real Foks Dent logo -->
+  <!-- Fiery golden-terracotta brushstrokes converge into the REAL Foks Dent logo and stay as living strokes (no flat image swap!) -->
   <div id="preloader" aria-hidden="true">
     <canvas id="fxCanvas"></canvas>
   </div>
 
-  <!-- Hero: 50/50 split on desktop, clean full-bleed reception on mobile (no zoom lag) -->
+  <!-- Hero: 50/50 split on desktop, fixed 100svh full-bleed on mobile (zero touch-scroll jump) -->
   <section class="hero-split" id="top">
     <header class="hero-header">
       <div class="hero-header-left">
@@ -95,73 +95,109 @@
   </section>
 
   <main>
-    <!-- 1. Directions (clean original 2-col list with GPU side-slide reveal on scroll) -->
+    <!-- 1. Framed Direction Cards with GPU side-slide scroll reveal -->
     <section class="section" id="directions">
       <div class="container">
         <div class="section-head">
           <h2 class="section-title">Направления клиники</h2>
-          <p class="section-desc">Под каждое направление в полной версии вынесем подробное описание, цены и запись.</p>
+          <p class="section-desc">Под каждое направление в полной версии вынесем подробное описание, актуальный прайс и запись.</p>
         </div>
 
-        <div class="directions-list">
-          <article class="direction-row" data-reveal>
-            <span class="direction-num">01</span>
-            <div class="direction-body">
+        <div class="cards-grid">
+          <article class="service-card" data-reveal>
+            <div>
+              <span class="card-num">01</span>
               <h3>Эстетика и виниры</h3>
-              <p>Керамические виниры, художественная реставрация и отбеливание.</p>
+              <ul class="card-list">
+                <li>Керамические виниры E-max</li>
+                <li>Художественная реставрация</li>
+                <li>Деликатное отбеливание</li>
+              </ul>
             </div>
-            <button type="button" class="direction-btn" data-open-modal="Эстетика и виниры">Записаться</button>
+            <div class="card-foot">
+              <button type="button" class="card-action" data-open-modal="Эстетика и виниры">Записаться</button>
+            </div>
           </article>
 
-          <article class="direction-row" data-reveal>
-            <span class="direction-num">02</span>
-            <div class="direction-body">
+          <article class="service-card" data-reveal>
+            <div>
+              <span class="card-num">02</span>
               <h3>Лечение зубов</h3>
-              <p>Лечение кариеса, пульпита и перелечивание каналов.</p>
+              <ul class="card-list">
+                <li>Лечение кариеса и пульпита</li>
+                <li>Перелечивание каналов</li>
+                <li>Диагностика и план лечения</li>
+              </ul>
             </div>
-            <button type="button" class="direction-btn" data-open-modal="Лечение зубов">Записаться</button>
+            <div class="card-foot">
+              <button type="button" class="card-action" data-open-modal="Лечение зубов">Записаться</button>
+            </div>
           </article>
 
-          <article class="direction-row" data-reveal>
-            <span class="direction-num">03</span>
-            <div class="direction-body">
+          <article class="service-card" data-reveal>
+            <div>
+              <span class="card-num">03</span>
               <h3>Имплантация</h3>
-              <p>Восстановление утраченных зубов по заранее согласованному плану.</p>
+              <ul class="card-list">
+                <li>Установка имплантов под ключ</li>
+                <li>Одномоментная имплантация</li>
+                <li>Костная пластика</li>
+              </ul>
             </div>
-            <button type="button" class="direction-btn" data-open-modal="Имплантация">Записаться</button>
+            <div class="card-foot">
+              <button type="button" class="card-action" data-open-modal="Имплантация">Записаться</button>
+            </div>
           </article>
 
-          <article class="direction-row" data-reveal>
-            <span class="direction-num">04</span>
-            <div class="direction-body">
+          <article class="service-card" data-reveal>
+            <div>
+              <span class="card-num">04</span>
               <h3>Протезирование</h3>
-              <p>Коронки из диоксида циркония и керамики в тон натуральной эмали.</p>
+              <ul class="card-list">
+                <li>Коронки из диоксида циркония</li>
+                <li>Безметалловая керамика</li>
+                <li>Протезирование на имплантах</li>
+              </ul>
             </div>
-            <button type="button" class="direction-btn" data-open-modal="Протезирование">Записаться</button>
+            <div class="card-foot">
+              <button type="button" class="card-action" data-open-modal="Протезирование">Записаться</button>
+            </div>
           </article>
 
-          <article class="direction-row" data-reveal>
-            <span class="direction-num">05</span>
-            <div class="direction-body">
+          <article class="service-card" data-reveal>
+            <div>
+              <span class="card-num">05</span>
               <h3>Профгигиена</h3>
-              <p>Комплексная чистка, снятие налёта и подбор домашнего ухода.</p>
+              <ul class="card-list">
+                <li>Ультразвуковая чистка</li>
+                <li>Удаление налёта Air Flow</li>
+                <li>Полировка и реминерализация</li>
+              </ul>
             </div>
-            <button type="button" class="direction-btn" data-open-modal="Профгигиена">Записаться</button>
+            <div class="card-foot">
+              <button type="button" class="card-action" data-open-modal="Профгигиена">Записаться</button>
+            </div>
           </article>
 
-          <article class="direction-row" data-reveal>
-            <span class="direction-num">06</span>
-            <div class="direction-body">
+          <article class="service-card" data-reveal>
+            <div>
+              <span class="card-num">06</span>
               <h3>Ортодонтия</h3>
-              <p>Исправление прикуса на элайнерах и современных брекет-системах.</p>
+              <ul class="card-list">
+                <li>Исправление прикуса элайнерами</li>
+                <li>Керамические и металлические брекеты</li>
+                <li>Ретенционные капы</li>
+              </ul>
             </div>
-            <button type="button" class="direction-btn" data-open-modal="Ортодонтия">Записаться</button>
+            <div class="card-foot">
+              <button type="button" class="card-action" data-open-modal="Ортодонтия">Записаться</button>
+            </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- 2. Clean Original Contacts -->
+    <!-- 2. Clean Contacts -->
     <section class="section section-contacts" id="contacts">
       <div class="container contacts-grid">
         <div>
@@ -185,7 +221,7 @@
 
         <div class="info-panel" data-reveal>
           <img class="info-panel-logo" src="logo-dark.png" alt="Фокс Дент стоматология" width="339" height="184" />
-          <p>В полный сайт добавим фото кабинетов и врачей, актуальный прайс-лист, раздел лицензии и передачу заявок напрямую в Sqns и Telegram администратора.</p>
+          <p>В финальную версию добавим фото кабинетов и врачей, актуальный прайс-лист, раздел лицензии и передачу заявок напрямую в Sqns и Telegram администратора.</p>
         </div>
       </div>
     </section>
@@ -232,13 +268,19 @@
         return t < 0.5 ? Math.pow(2, 20 * t - 10) / 2 : (2 - Math.pow(2, -20 * t + 10)) / 2;
       }
 
-      function easeOutQuint(t) {
-        return 1 - Math.pow(1 - t, 5);
-      }
+      // Fiery gold + terracotta palette matching the exact aesthetic of the brushstroke screenshot
+      const EMBER_PALETTE = [
+        '#e6c173',
+        '#f2d591',
+        '#d9a44e',
+        '#cc5d28',
+        '#b8481d',
+        '#f7e2b0'
+      ];
 
-      function buildShardsFromLogo(img, viewW, viewH) {
+      function buildFireStrokes(img, viewW, viewH) {
         const isMobile = viewW < 768;
-        const targetW = Math.min(440, Math.floor(viewW * 0.8));
+        const targetW = Math.min(460, Math.floor(viewW * 0.82));
         const targetH = Math.round(targetW * (img.height / img.width));
         const off = document.createElement('canvas');
         off.width = targetW;
@@ -250,48 +292,59 @@
         const offsetX = Math.round((viewW - targetW) / 2);
         const offsetY = Math.round((viewH - targetH) / 2);
 
-        const step = 4;
-        const shards = [];
-
-        // Desktop: exact compact center swirl from v1!
-        // Mobile: smooth taller vertical orbit so it uses the whole phone screen cleanly at 60fps
-        const desktopMax = Math.min(viewW, viewH) * 0.44;
-
+        const step = isMobile ? 3 : 4;
+        const rawPts = [];
         for (let y = 0; y < targetH; y += step) {
           for (let x = 0; x < targetW; x += step) {
             const idx = (y * targetW + x) * 4;
-            const a = data[idx + 3];
-            if (a > 75) {
-              const isFlame = y < targetH * 0.52;
-              let rx, ry;
-              if (isMobile) {
-                rx = viewW * (0.14 + Math.random() * 0.34);
-                ry = viewH * (0.14 + Math.random() * 0.33);
-              } else {
-                const rad = 110 + Math.random() * desktopMax;
-                rx = rad;
-                ry = rad * 0.56;
-              }
-              shards.push({
-                tx: offsetX + x,
-                ty: offsetY + y,
-                color: `rgb(${data[idx]},${data[idx + 1]},${data[idx + 2]})`,
-                alpha: a / 255,
-                angle: Math.random() * Math.PI * 2,
-                rx,
-                ry,
-                orbitSpeed: (Math.random() > 0.5 ? 1 : -1) * (1.35 + Math.random() * 2.15),
-                freqX: 0.85 + Math.random() * 1.4,
-                freqY: 0.8 + Math.random() * 1.45,
-                phase: Math.random() * Math.PI * 2,
-                streakLen: 8 + Math.random() * 16,
-                dotSize: step * 1.05,
-                delay: (isFlame ? 0 : 0.16) + Math.random() * 0.14
-              });
+            if (data[idx + 3] > 85) {
+              rawPts.push({ x, y });
             }
           }
         }
-        return { shards, offsetX, offsetY, targetW, targetH };
+
+        // Dense enough to read razor-clearly as "ФОКС ДЕНТ" + flame, yet textured like living fiery brushstrokes!
+        const maxStrokes = isMobile ? 540 : 680;
+        const stride = Math.max(1, Math.floor(rawPts.length / maxStrokes));
+        const desktopMax = Math.min(viewW, viewH) * 0.42;
+        const strokes = [];
+
+        for (let i = 0; i < rawPts.length; i += stride) {
+          const pt = rawPts[i];
+          const isFlame = pt.y < targetH * 0.52;
+          let rx, ry;
+          if (isMobile) {
+            rx = viewW * (0.14 + Math.random() * 0.34);
+            ry = viewH * (0.14 + Math.random() * 0.32);
+          } else {
+            const rad = 95 + Math.random() * desktopMax;
+            rx = rad;
+            ry = rad * 0.56;
+          }
+
+          // Rest angle gives the living hand-drawn fiery brushstroke look once assembled
+          const restAngle = (Math.random() - 0.5) * 1.4;
+          const color = EMBER_PALETTE[Math.floor(Math.random() * EMBER_PALETTE.length)];
+          strokes.push({
+            tx: offsetX + pt.x,
+            ty: offsetY + pt.y,
+            color,
+            angle: Math.random() * Math.PI * 2,
+            rx,
+            ry,
+            orbitSpeed: (Math.random() > 0.5 ? 1 : -1) * (1.3 + Math.random() * 2.1),
+            freqX: 0.85 + Math.random() * 1.4,
+            freqY: 0.8 + Math.random() * 1.45,
+            phase: Math.random() * Math.PI * 2,
+            flyLen: 10 + Math.random() * 18,
+            restLen: isFlame ? (4.5 + Math.random() * 5.5) : (3.2 + Math.random() * 4.2),
+            thick: 1.6 + Math.random() * 1.7,
+            restAngle,
+            shimmerFreq: 4 + Math.random() * 5,
+            delay: (isFlame ? 0 : 0.14) + Math.random() * 0.16
+          });
+        }
+        return { strokes, offsetX, offsetY, targetW, targetH };
       }
 
       function clearAnim() {
@@ -315,7 +368,7 @@
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
         const bg = getComputedStyle(document.documentElement).getPropertyValue('--curtain-bg').trim() || '#140f0c';
-        const geom = buildShardsFromLogo(logoImg, w, h);
+        const geom = buildFireStrokes(logoImg, w, h);
 
         preloader.style.display = 'flex';
         preloader.classList.remove('is-sliding');
@@ -326,88 +379,70 @@
 
         const tStart = performance.now();
 
+        // Timeline (ms):
+        // 0..1300    : Fiery golden & terracotta strokes swirl in compact vortex
+        // 1300..2450 : Strokes converge into the REAL flame + "ФОКС ДЕНТ" silhouette
+        // 2450..3250 : Strokes STAY as the living fiery brushstroke logo (NO flat image swap!) with subtle golden ember shimmer
+        // 3250+      : Curtain slides smoothly downward
         function frame(now) {
           const elapsed = now - tStart;
           const cx = w / 2;
           const cy = h / 2;
 
-          const clearAlpha = elapsed < 1500 ? 0.28 : (elapsed < 2450 ? 0.52 : 1);
+          const clearAlpha = elapsed < 1450 ? 0.28 : (elapsed < 2400 ? 0.55 : 0.92);
           ctx.globalAlpha = clearAlpha;
           ctx.fillStyle = bg;
           ctx.fillRect(0, 0, w, h);
           ctx.globalAlpha = 1;
 
           const tSec = elapsed / 1000;
-          const entryAlpha = Math.min(1, elapsed / 400);
-          const sealProgress = Math.max(0, Math.min(1, (elapsed - 2300) / 420));
-          const shardFade = 1 - sealProgress * 0.85;
+          const entryAlpha = Math.min(1, elapsed / 420);
 
-          if (sealProgress > 0.01) {
+          for (let i = 0; i < geom.strokes.length; i++) {
+            const p = geom.strokes[i];
+            const swirl = p.angle + tSec * p.orbitSpeed;
+            const breathe = 0.78 + 0.26 * Math.sin(tSec * 2.0 + p.phase);
+            const ox = cx + Math.cos(swirl * p.freqX) * p.rx * breathe;
+            const oy = cy + Math.sin(swirl * p.freqY + p.phase * 0.5) * p.ry * breathe;
+
+            const convStart = 1180 + p.delay * 900;
+            const rawC = Math.max(0, Math.min(1, (elapsed - convStart) / 1050));
+            const c = easeInOutExpo(rawC);
+
+            // Subtle living ember micro-drift once locked in place
+            const liveJitterX = c > 0.98 ? Math.sin(tSec * p.shimmerFreq + p.phase) * 0.45 : 0;
+            const liveJitterY = c > 0.98 ? Math.cos(tSec * p.shimmerFreq + p.phase) * 0.45 : 0;
+
+            const x = ox + (p.tx - ox) * c + liveJitterX;
+            const y = oy + (p.ty - oy) * c + liveJitterY;
+
+            const nextSwirl = swirl + 0.045;
+            const nox = cx + Math.cos(nextSwirl * p.freqX) * p.rx * breathe;
+            const noy = cy + Math.sin(nextSwirl * p.freqY + p.phase * 0.5) * p.ry * breathe;
+            const vx = (nox - ox) * (1 - c) + (p.tx - ox) * 0.09 * c;
+            const vy = (noy - oy) * (1 - c) + (p.ty - oy) * 0.09 * c;
+            const flyDir = Math.atan2(vy, vx);
+
+            // Blend smoothly from flight angle into organic brushstroke angle
+            const dir = flyDir * (1 - c) + p.restAngle * c;
+            const len = p.flyLen * (1 - c) + p.restLen * c;
+            const shimmerAlpha = c > 0.95 ? (0.82 + 0.18 * Math.sin(tSec * p.shimmerFreq + p.phase)) : (0.65 + 0.35 * c);
+
             ctx.save();
-            ctx.globalAlpha = easeOutQuint(sealProgress);
-            ctx.drawImage(logoImg, geom.offsetX, geom.offsetY, geom.targetW, geom.targetH);
+            ctx.translate(x, y);
+            ctx.rotate(dir);
+            ctx.beginPath();
+            ctx.moveTo(-len / 2, 0);
+            ctx.lineTo(len / 2, 0);
+            ctx.strokeStyle = p.color;
+            ctx.lineWidth = p.thick;
+            ctx.lineCap = 'round';
+            ctx.globalAlpha = entryAlpha * shimmerAlpha;
+            ctx.stroke();
             ctx.restore();
           }
 
-          if (shardFade > 0.02) {
-            for (let i = 0; i < geom.shards.length; i++) {
-              const p = geom.shards[i];
-              const swirl = p.angle + tSec * p.orbitSpeed;
-              const breathe = 0.78 + 0.26 * Math.sin(tSec * 2.0 + p.phase);
-              const ox = cx + Math.cos(swirl * p.freqX) * p.rx * breathe;
-              const oy = cy + Math.sin(swirl * p.freqY + p.phase * 0.5) * p.ry * breathe;
-
-              const convStart = 1220 + p.delay * 920;
-              const rawC = Math.max(0, Math.min(1, (elapsed - convStart) / 1020));
-              const c = easeInOutExpo(rawC);
-
-              const x = ox + (p.tx - ox) * c;
-              const y = oy + (p.ty - oy) * c;
-
-              if (c < 0.96) {
-                const nextSwirl = swirl + 0.045;
-                const nox = cx + Math.cos(nextSwirl * p.freqX) * p.rx * breathe;
-                const noy = cy + Math.sin(nextSwirl * p.freqY + p.phase * 0.5) * p.ry * breathe;
-                const vx = (nox - ox) * (1 - c) + (p.tx - ox) * 0.1 * c;
-                const vy = (noy - oy) * (1 - c) + (p.ty - oy) * 0.1 * c;
-                const dir = Math.atan2(vy, vx);
-                const len = p.streakLen * (1 - c) + p.dotSize * c;
-
-                ctx.save();
-                ctx.translate(x, y);
-                ctx.rotate(dir);
-                ctx.beginPath();
-                ctx.moveTo(-len / 2, 0);
-                ctx.lineTo(len / 2, 0);
-                ctx.strokeStyle = p.color;
-                ctx.lineWidth = Math.max(1.5, p.dotSize * (0.6 + 0.35 * c));
-                ctx.lineCap = 'round';
-                ctx.globalAlpha = entryAlpha * p.alpha * shardFade;
-                ctx.stroke();
-                ctx.restore();
-              } else {
-                ctx.fillStyle = p.color;
-                ctx.globalAlpha = p.alpha * shardFade;
-                ctx.fillRect(x - p.dotSize / 2, y - p.dotSize / 2, p.dotSize, p.dotSize);
-              }
-            }
-          }
-
-          if (elapsed >= 2500 && elapsed <= 3120) {
-            const sp = easeOutQuint((elapsed - 2500) / 620);
-            const sx = geom.offsetX - 80 + sp * (geom.targetW + 160);
-            ctx.save();
-            ctx.globalCompositeOperation = 'source-atop';
-            const grad = ctx.createLinearGradient(sx - 55, geom.offsetY, sx + 55, geom.offsetY + geom.targetH);
-            grad.addColorStop(0, 'rgba(255,248,225,0)');
-            grad.addColorStop(0.5, 'rgba(255,248,225,0.45)');
-            grad.addColorStop(1, 'rgba(255,248,225,0)');
-            ctx.fillStyle = grad;
-            ctx.fillRect(geom.offsetX, geom.offsetY, geom.targetW, geom.targetH);
-            ctx.restore();
-          }
-
-          if (elapsed < 3220) {
+          if (elapsed < 3280) {
             rafId = requestAnimationFrame(frame);
           } else {
             preloader.classList.add('is-sliding');
@@ -436,7 +471,7 @@
         });
       });
 
-      // Smooth GPU side-slide scroll reveals for directions & contacts
+      // Smooth GPU side-slide scroll reveals
       const revealEls = document.querySelectorAll('[data-reveal]');
       if ('IntersectionObserver' in window) {
         const io = new IntersectionObserver(function (entries) {
@@ -446,20 +481,18 @@
               io.unobserve(entry.target);
             }
           });
-        }, { threshold: 0.14, rootMargin: '0px 0px -24px 0px' });
+        }, { threshold: 0.12, rootMargin: '0px 0px -20px 0px' });
         revealEls.forEach(function (el) { io.observe(el); });
       } else {
         revealEls.forEach(function (el) { el.classList.add('is-visible'); });
       }
 
-      // Visually-impaired toggle
       const a11yBtn = document.getElementById('a11yToggle');
       a11yBtn.addEventListener('click', function () {
         const active = document.documentElement.classList.toggle('a11y-mode');
         a11yBtn.setAttribute('aria-pressed', String(active));
       });
 
-      // Lightweight booking modal
       const modal = document.getElementById('bookingModal');
       const modalLabel = document.getElementById('modalServiceLabel');
       const modalStatus = document.getElementById('modalStatus');

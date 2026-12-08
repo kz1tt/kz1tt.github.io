@@ -1,5 +1,5 @@
-/* Hallmark v2.0.0 | theme: custom (terracotta, espresso & champagne gold) | genre: editorial | shape: split-cinematic | signature: real logo particle convergence + Forum classical display type + side-sliding directions */
-/* critique: compact desktop logo swirl and full-viewport mobile swirl, static zero-lag reception hero, Forum display matching clinic wordmark, GPU side-reveal directions, clean contacts */
+/* Hallmark v2.0.0 | theme: custom (terracotta, espresso & champagne gold) | genre: editorial | shape: split-cinematic | signature: fiery golden brushstroke convergence into real Foks Dent logo + svh zero-jump hero + Forum type + framed direction cards */
+/* critique: living fiery-gold brushstroke logo without flat image swap, 100svh mobile hero eliminating address-bar zoom jump, Forum display font, framed 3x2 direction cards with GPU side reveal, clean contacts */
 
 :root {
   --curtain-bg: #140f0c;
@@ -48,7 +48,7 @@
   --radius-pill: 999px;
   --radius-card: 16px;
   --container-max: 1240px;
-  --col-gap: 48px;
+  --col-gap: 32px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-curtain: cubic-bezier(0.76, 0, 0.24, 1);
 }
@@ -114,13 +114,14 @@ input {
 }
 
 /* ======================================================
-   1. OPENING PRELOADER CURTAIN
+   1. OPENING PRELOADER CURTAIN (Fixed svh — zero bar-jump)
    ====================================================== */
 #preloader {
   position: fixed;
   inset: 0;
   z-index: 100;
-  height: 100dvh;
+  height: 100svh;
+  min-height: 100vh;
   width: 100%;
   background-color: var(--curtain-bg);
   display: flex;
@@ -145,13 +146,14 @@ input {
 }
 
 /* ======================================================
-   2. HERO (50/50 Split Desktop, Clean Full-Bleed Mobile, Zero Zoom Lag)
+   2. HERO (50/50 Desktop, 100svh Fixed Full-Bleed Mobile — ZERO Scroll Jump)
    ====================================================== */
 .hero-split {
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  min-height: 100dvh;
+  height: 100svh;
+  min-height: 600px;
   overflow: hidden;
   border-bottom: 1px solid var(--border);
 }
@@ -352,7 +354,6 @@ input {
   padding: 108px 36px 32px;
 }
 
-/* Static full-bleed photo — zero scroll zoom lag on phones */
 .hero-photo-wrap {
   position: absolute;
   inset: 0;
@@ -408,7 +409,6 @@ input {
   display: none;
 }
 
-/* Desktop straddling dual-color center title */
 .hero-headline-layer {
   position: absolute;
   inset: 0;
@@ -477,7 +477,7 @@ input {
 }
 
 /* ======================================================
-   3. DIRECTIONS (Clean Original 2-Col List + Smooth GPU Side-Slide Reveal)
+   3. FRAMED DIRECTION CARDS (Forum Font + Smooth Side/Fade Scroll Reveal)
    ====================================================== */
 .container {
   width: 100%;
@@ -496,7 +496,7 @@ input {
   column-gap: var(--col-gap);
   row-gap: 16px;
   align-items: end;
-  margin-bottom: 44px;
+  margin-bottom: 40px;
 }
 
 .section-title {
@@ -518,70 +518,99 @@ input {
   max-width: 48ch;
 }
 
-.directions-list {
+.cards-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: var(--col-gap);
-  border-top: 1px solid var(--border);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--col-gap);
 }
 
-.direction-row {
-  display: grid;
-  grid-template-columns: 40px minmax(0, 1fr) auto;
-  gap: 16px;
-  align-items: start;
-  padding-block: 24px;
-  border-bottom: 1px solid var(--border);
-  transition: opacity 640ms var(--ease), transform 680ms var(--ease);
+.service-card {
+  background-color: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  transition: border-color 180ms var(--ease), opacity 620ms var(--ease), transform 680ms var(--ease);
 }
 
-/* Smooth side-entrance on scroll (GPU transform + opacity only) */
-.js .direction-row:nth-child(odd) {
+.service-card:hover {
+  border-color: var(--accent);
+}
+
+/* Smooth alternating side-slide GPU reveal */
+.js .service-card:nth-child(odd) {
   opacity: 0;
-  transform: translate3d(-32px, 0, 0);
+  transform: translate3d(-28px, 0, 0);
 }
 
-.js .direction-row:nth-child(even) {
+.js .service-card:nth-child(even) {
   opacity: 0;
-  transform: translate3d(32px, 0, 0);
+  transform: translate3d(28px, 0, 0);
 }
 
-.js .direction-row.is-visible {
+.js .service-card.is-visible {
   opacity: 1;
   transform: translate3d(0, 0, 0);
 }
 
-.direction-num {
-  font-size: 14px;
-  font-weight: 500;
+.card-num {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
   color: var(--accent);
-  padding-top: 4px;
+  margin-bottom: 12px;
 }
 
-.direction-body h3 {
+.service-card h3 {
   font-family: var(--font-display);
   font-size: 28px;
   font-weight: 400;
   letter-spacing: 0.01em;
   line-height: 1.15;
-  margin: 0 0 8px;
+  margin: 0 0 12px;
   color: var(--text);
 }
 
-.direction-body p {
-  font-size: 15px;
-  color: var(--text-muted);
+.card-list {
+  list-style: none;
   margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--text-muted);
 }
 
-.direction-btn {
-  align-self: center;
+.card-list li {
+  padding-left: 16px;
+  position: relative;
+}
+
+.card-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 6px;
+  height: 1px;
+  background-color: var(--accent);
+}
+
+.card-foot {
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.card-action {
   padding: 8px 16px;
   min-height: 36px;
   border-radius: var(--radius-control);
-  border: 1px solid var(--border);
-  background-color: var(--surface-raised);
+  border: 1px solid var(--border-strong);
+  background-color: transparent;
   color: var(--text);
   font-size: 14px;
   font-weight: 500;
@@ -589,19 +618,19 @@ input {
   transition: background-color 180ms var(--ease), border-color 180ms var(--ease), color 180ms var(--ease);
 }
 
-.direction-btn:hover {
+.card-action:hover {
   background-color: var(--accent);
   border-color: var(--accent);
   color: var(--accent-ink);
 }
 
-.direction-btn:disabled {
+.card-action:disabled {
   opacity: 0.45;
   cursor: not-allowed;
 }
 
 /* ======================================================
-   4. CONTACTS (Original Clean Layout + Reveal)
+   4. CLEAN CONTACTS
    ====================================================== */
 .section-contacts {
   background-color: var(--surface);
@@ -644,7 +673,7 @@ input {
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
   padding: 28px;
-  transition: opacity 640ms var(--ease), transform 680ms var(--ease);
+  transition: opacity 620ms var(--ease), transform 680ms var(--ease);
 }
 
 .js .info-panel {
@@ -666,11 +695,7 @@ input {
 .info-panel p {
   font-size: 15px;
   color: var(--text-muted);
-  margin: 0 0 12px;
-}
-
-.info-panel p:last-child {
-  margin-bottom: 0;
+  margin: 0;
 }
 
 .site-footer {
@@ -689,7 +714,7 @@ input {
 }
 
 /* ======================================================
-   5. LIGHTWEIGHT BOOKING MODAL (On "Записаться" Click)
+   5. LIGHTWEIGHT BOOKING MODAL
    ====================================================== */
 .modal-backdrop {
   position: fixed;
@@ -820,12 +845,13 @@ input {
 }
 
 /* ======================================================
-   6. MOBILE (Silky Smooth Full-Bleed Hero + Side-Slide Directions)
+   6. MOBILE (Fixed 100svh — ZERO address-bar zoom jump!)
    ====================================================== */
 @media (max-width: 960px) {
   .hero-split {
     grid-template-columns: minmax(0, 1fr);
-    min-height: 100dvh;
+    height: 100svh;
+    min-height: 580px;
   }
 
   .hero-header {
@@ -860,7 +886,8 @@ input {
   }
 
   .hero-right {
-    min-height: 100dvh;
+    height: 100svh;
+    min-height: 580px;
     padding: 96px 20px 28px;
     justify-content: flex-end;
   }
@@ -941,25 +968,10 @@ input {
   }
 
   .section-head,
-  .directions-list,
+  .cards-grid,
   .contacts-grid {
     grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
-  }
-
-  .direction-row {
-    padding-block: 20px;
-  }
-}
-
-@media (max-width: 600px) {
-  .direction-row {
-    grid-template-columns: 32px minmax(0, 1fr);
-  }
-
-  .direction-btn {
-    grid-column: 2;
-    justify-self: start;
+    gap: 20px;
   }
 
   .info-panel {
@@ -978,7 +990,7 @@ input {
   }
 
   .js .headline-line > span,
-  .js .direction-row,
+  .js .service-card,
   .js .info-panel {
     opacity: 1;
     transform: none;
