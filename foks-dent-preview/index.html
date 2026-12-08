@@ -99,8 +99,8 @@
     <section class="section" id="directions">
       <div class="container">
         <div class="section-head">
-          <h2 class="section-title">Направления клиники</h2>
-          <p class="section-desc">Под каждое направление в полной версии вынесем подробное описание, актуальный прайс и запись.</p>
+          <h2 class="section-title" data-reveal-text>Направления клиники</h2>
+          <p class="section-desc" data-reveal-text>Под каждое направление в полной версии вынесем подробное описание, актуальный прайс и запись.</p>
         </div>
 
         <div class="cards-grid">
@@ -201,18 +201,18 @@
     <section class="section section-contacts" id="contacts">
       <div class="container contacts-grid">
         <div>
-          <h2 class="section-title">Контакты клиники</h2>
+          <h2 class="section-title" data-reveal-text>Контакты клиники</h2>
           <div class="contact-list">
-            <div class="contact-item">
+            <div class="contact-item" data-reveal-text>
               <span class="meta-caption">Адрес</span>
               <span class="contact-value">Санкт-Петербург, Московский проспект, 72 к2</span>
             </div>
-            <div class="contact-item">
+            <div class="contact-item" data-reveal-text>
               <span class="meta-caption">Телефоны</span>
               <a class="contact-value contact-value-link" href="tel:+79111377272">+7 (911) 137-72-72</a>
               <a class="contact-value contact-value-link" href="tel:+79110855599">+7 (911) 085-55-99</a>
             </div>
-            <div class="contact-item">
+            <div class="contact-item" data-reveal-text>
               <span class="meta-caption">Часы работы</span>
               <span class="contact-value">Пн-Пт с 10:00 до 21:00, Сб с 10:00 до 18:00</span>
             </div>
@@ -471,8 +471,8 @@
         });
       });
 
-      // Smooth GPU side-slide scroll reveals
-      const revealEls = document.querySelectorAll('[data-reveal]');
+      // Smooth GPU side-slide & text scroll reveals
+      const revealEls = document.querySelectorAll('[data-reveal], [data-reveal-text]');
       if ('IntersectionObserver' in window) {
         const io = new IntersectionObserver(function (entries) {
           entries.forEach(function (entry) {

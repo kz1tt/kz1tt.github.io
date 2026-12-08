@@ -509,6 +509,7 @@ input {
   margin: 0;
   overflow-wrap: break-word;
   min-width: 0;
+  transition: opacity 700ms var(--ease), transform 760ms var(--ease);
 }
 
 .section-desc {
@@ -516,6 +517,17 @@ input {
   color: var(--text-muted);
   margin: 0;
   max-width: 48ch;
+  transition: opacity 700ms var(--ease) 100ms, transform 760ms var(--ease) 100ms;
+}
+
+.js [data-reveal-text] {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+}
+
+.js [data-reveal-text].is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
 }
 
 .cards-grid {
@@ -655,6 +667,15 @@ input {
 .contact-item {
   display: grid;
   gap: 4px;
+  transition: opacity 640ms var(--ease), transform 700ms var(--ease);
+}
+
+.js .contact-item:nth-child(2) {
+  transition-delay: 80ms;
+}
+
+.js .contact-item:nth-child(3) {
+  transition-delay: 160ms;
 }
 
 .contact-value {
@@ -991,7 +1012,8 @@ input {
 
   .js .headline-line > span,
   .js .service-card,
-  .js .info-panel {
+  .js .info-panel,
+  .js [data-reveal-text] {
     opacity: 1;
     transform: none;
   }
