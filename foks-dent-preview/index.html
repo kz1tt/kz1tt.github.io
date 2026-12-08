@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Фокс Дент, эстетическая стоматология в Санкт-Петербурге</title>
+  <meta name="description" content="Эстетическая стоматология Фокс Дент на Московском проспекте, 72 к2 в Санкт-Петербурге. Онлайн-запись в расписание клиники." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <svg class="brand-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <path d="M18.6 4.5C15.2 9.4 12.2 13.4 12.2 19.2C12.2 24.4 15.2 28.6 18.8 31.5C17.4 27.9 18.2 24.2 21.1 20.6C23.8 17.3 25.1 13.6 22.9 8.7C21.8 6.4 20.2 5.2 18.6 4.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+          <path d="M16.5 23.8C16.5 20.2 19.2 17.5 21.8 14.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">Фокс Дент</span>
+          <span class="brand-sub">Эстетическая стоматология</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a class="nav-link" href="#directions">Направления</a>
+        <a class="nav-link" href="#booking">Онлайн-запись</a>
+        <a class="nav-link" href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="phone-link" href="tel:+79111377272">+7 (911) 137-72-72</a>
+        <button type="button" class="icon-btn" id="a11yToggle" aria-pressed="false" aria-label="Версия для слабовидящих" title="Версия для слабовидящих">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+        </button>
+        <a class="btn btn-primary btn-header" href="#booking">Записаться</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="hero-location">Санкт-Петербург, Московский проспект, 72 к2</p>
+          <h1 class="hero-title">Эстетическая стоматология без спешки и лишнего</h1>
+          <p class="hero-lead">Бережное лечение, эстетика улыбки и удобная онлайн-запись напрямую в расписание врачей.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#booking">Записаться онлайн</a>
+            <a class="btn btn-secondary" href="#directions">Направления клиники</a>
+          </div>
+
+          <div class="hero-facts">
+            <div>
+              <span class="fact-label">Режим работы</span>
+              <span class="fact-value">Пн-Пт с 10:00 до 21:00, Сб с 10:00 до 18:00</span>
+            </div>
+            <div>
+              <span class="fact-label">Запись по телефону</span>
+              <a class="fact-value" href="tel:+79111377272">+7 (911) 137-72-72</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <figure class="photo-frame">
+            <img src="reception.jpg" alt="Интерьер и стойка администратора стоматологии Фокс Дент в Санкт-Петербурге" width="900" height="1035" />
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="directions">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Направления клиники</h2>
+          <p class="section-desc">Каждое направление можно вынести на отдельную страницу с подробным описанием и прайсом для поиска в Яндексе.</p>
+        </div>
+
+        <div class="directions-list">
+          <article class="direction-row">
+            <span class="direction-num">01</span>
+            <div class="direction-body">
+              <h3>Эстетика и виниры</h3>
+              <p>Керамические виниры, художественная реставрация и деликатное отбеливание.</p>
+            </div>
+            <button type="button" class="direction-btn" data-select-service="Эстетика и виниры">Выбрать</button>
+          </article>
+
+          <article class="direction-row">
+            <span class="direction-num">02</span>
+            <div class="direction-body">
+              <h3>Лечение зубов</h3>
+              <p>Лечение кариеса, пульпита и перелечивание каналов с аккуратной анестезией.</p>
+            </div>
+            <button type="button" class="direction-btn" data-select-service="Лечение зубов">Выбрать</button>
+          </article>
+
+          <article class="direction-row">
+            <span class="direction-num">03</span>
+            <div class="direction-body">
+              <h3>Имплантация</h3>
+              <p>Восстановление утраченных зубов с предварительным планом и прогнозируемым сроком.</p>
+            </div>
+            <button type="button" class="direction-btn" data-select-service="Имплантация">Выбрать</button>
+          </article>
+
+          <article class="direction-row">
+            <span class="direction-num">04</span>
+            <div class="direction-body">
+              <h3>Протезирование</h3>
+              <p>Коронки из диоксида циркония и керамики с естественным оттенком эмали.</p>
+            </div>
+            <button type="button" class="direction-btn" data-select-service="Протезирование">Выбрать</button>
+          </article>
+
+          <article class="direction-row">
+            <span class="direction-num">05</span>
+            <div class="direction-body">
+              <h3>Профгигиена</h3>
+              <p>Комплексная чистка, снятие налёта и подбор домашнего ухода после приёма.</p>
+            </div>
+            <button type="button" class="direction-btn" data-select-service="Профгигиена">Выбрать</button>
+          </article>
+
+          <article class="direction-row">
+            <span class="direction-num">06</span>
+            <div class="direction-body">
+              <h3>Ортодонтия</h3>
+              <p>Исправление прикуса на элайнерах и современных брекет-системах.</p>
+            </div>
+            <button type="button" class="direction-btn" data-select-service="Ортодонтия">Выбрать</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="booking-band" id="booking">
+      <div class="container booking-grid">
+        <div>
+          <h2 class="section-title">Онлайн-запись в расписание клиники</h2>
+          <p class="booking-lead">Сюда подключается живой виджет Sqns или прямая передача заявок, чтобы свободные окна и визиты синхронизировались с расписанием администратора.</p>
+          <ul class="booking-points">
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+              <span>Выбор направления, врача и свободного времени без звонка</span>
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+              <span>Автоматическое создание записи и карточки пациента в Sqns</span>
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+              <span>Мгновенный дубль заявки администратору в Telegram и на почту</span>
+            </li>
+          </ul>
+        </div>
+
+        <form class="sqns-panel" id="sqnsForm">
+          <p class="sqns-step-label">Направление приёма</p>
+          <div class="chip-row" id="serviceChips">
+            <button type="button" class="chip is-selected" data-service="Эстетика и виниры">Эстетика и виниры</button>
+            <button type="button" class="chip" data-service="Лечение зубов">Лечение зубов</button>
+            <button type="button" class="chip" data-service="Имплантация">Имплантация</button>
+            <button type="button" class="chip" data-service="Профгигиена">Профгигиена</button>
+            <button type="button" class="chip" data-service="Консультация">Консультация</button>
+          </div>
+
+          <p class="sqns-step-label">Удобное время (пример окон из расписания Sqns)</p>
+          <div class="chip-row" id="timeChips">
+            <button type="button" class="chip is-selected" data-time="Завтра, 11:30">Завтра, 11:30</button>
+            <button type="button" class="chip" data-time="Завтра, 14:00">Завтра, 14:00</button>
+            <button type="button" class="chip" data-time="Завтра, 17:30">Завтра, 17:30</button>
+            <button type="button" class="chip" data-time="Послезавтра, 12:00">Послезавтра, 12:00</button>
+          </div>
+
+          <div class="form-row">
+            <input class="field-input" type="text" id="clientName" name="name" placeholder="Ваше имя" required />
+            <input class="field-input" type="tel" id="clientPhone" name="phone" placeholder="+7 (___) ___-__-__" required />
+          </div>
+
+          <div class="sqns-submit-row">
+            <button type="submit" class="btn btn-primary">Подтвердить запись</button>
+            <p class="sqns-note">Согласие на обработку данных и передача в Sqns</p>
+          </div>
+
+          <div class="sqns-result" id="sqnsResult" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+
+    <section class="section" id="contacts">
+      <div class="container contacts-grid">
+        <div>
+          <h2 class="section-title">Контакты клиники</h2>
+          <div class="contact-list">
+            <div class="contact-item">
+              <span class="fact-label">Адрес</span>
+              <span class="contact-value">Санкт-Петербург, Московский проспект, 72 к2</span>
+            </div>
+            <div class="contact-item">
+              <span class="fact-label">Телефоны</span>
+              <a class="contact-value contact-value-link" href="tel:+79111377272">+7 (911) 137-72-72</a>
+              <a class="contact-value contact-value-link" href="tel:+79110855599">+7 (911) 085-55-99</a>
+            </div>
+            <div class="contact-item">
+              <span class="fact-label">Часы работы</span>
+              <span class="contact-value">Пн-Пт с 10:00 до 21:00, Сб с 10:00 до 18:00</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-panel">
+          <h3>Что добавим в финальную версию</h3>
+          <p>В полный сайт перенесём ваших врачей с фотографиями и стажем, интерактивный прайс-лист с поиском по услугам, реальные отзывы, карту проезда и обязательный раздел лицензии и документов.</p>
+          <p>Палитра, шрифты и сетка уже построены под ваш интерьер на Московском проспекте, 72 к2.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Фокс Дент, Санкт-Петербург</span>
+      <span class="footer-concept">Предварительный дизайн-концепт сайта</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const a11yBtn = document.getElementById('a11yToggle');
+      a11yBtn.addEventListener('click', function () {
+        const active = document.documentElement.classList.toggle('a11y-mode');
+        a11yBtn.setAttribute('aria-pressed', String(active));
+      });
+
+      let selectedService = 'Эстетика и виниры';
+      let selectedSlot = 'Завтра, 11:30';
+
+      function bindChips(containerId, attr, onSelect) {
+        const wrap = document.getElementById(containerId);
+        wrap.addEventListener('click', function (e) {
+          const btn = e.target.closest('button.chip');
+          if (!btn) return;
+          wrap.querySelectorAll('button.chip').forEach(function (c) { c.classList.remove('is-selected'); });
+          btn.classList.add('is-selected');
+          onSelect(btn.getAttribute(attr));
+        });
+      }
+
+      bindChips('serviceChips', 'data-service', function (v) { selectedService = v; });
+      bindChips('timeChips', 'data-time', function (v) { selectedSlot = v; });
+
+      document.querySelectorAll('[data-select-service]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const val = btn.getAttribute('data-select-service');
+          selectedService = val;
+          const chips = document.querySelectorAll('#serviceChips button.chip');
+          let matched = false;
+          chips.forEach(function (c) {
+            const isMatch = c.getAttribute('data-service') === val;
+            c.classList.toggle('is-selected', isMatch);
+            if (isMatch) matched = true;
+          });
+          if (!matched && chips.length) chips[chips.length - 1].classList.add('is-selected');
+          document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      document.getElementById('sqnsForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const name = document.getElementById('clientName').value.trim();
+        const phone = document.getElementById('clientPhone').value.trim();
+        const out = document.getElementById('sqnsResult');
+        out.textContent = 'Демо-проверка Sqns: заявка от ' + name + ' (' + phone + ') на «' + selectedService + '», время «' + selectedSlot + '». В готовом сайте запись сразу уйдёт в расписание Sqns и в Telegram администратора.';
+        out.classList.add('is-visible');
+      });
+    })();
+  </script>
+</body>
+</html>
