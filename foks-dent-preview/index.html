@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Фокс Дент, эстетическая стоматология</title>
+  <title>Фокс Дент, эстетическая стоматология в Санкт-Петербурге</title>
+  <meta name="description" content="Эстетическая стоматология Фокс Дент на Московском проспекте, 72 к2 в Санкт-Петербурге." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -11,41 +12,45 @@
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-  <!-- Pure opening preloader: golden shards converge directly into the real Foks Dent logo, then curtain slides down -->
+  <!-- Full-viewport opening preloader: golden shards sweep the ENTIRE screen (even vertical phones) then converge seamlessly into the real Foks Dent logo -->
   <div id="preloader" aria-hidden="true">
     <canvas id="fxCanvas"></canvas>
   </div>
 
-  <!-- Single-screen 50/50 split concept -->
-  <main class="hero-split" id="top">
+  <!-- 50/50 split hero (left/right on desktop, top/bottom on mobile) -->
+  <section class="hero-split" id="top">
     <header class="hero-header">
       <div class="hero-header-left">
         <a class="brand" href="#top">
-          <img class="brand-flame brand-flame-dark" src="flame-dark.png" alt="" width="20" height="34" />
-          <img class="brand-flame brand-flame-light" src="flame-gold.png" alt="" width="20" height="34" />
+          <img class="brand-flame" src="flame-dark.png" alt="" width="20" height="34" />
           <span class="brand-name">Фокс Дент</span>
         </a>
-        <nav class="hero-nav" aria-label="Разделы">
-          <button type="button" class="nav-item" data-open-modal>Услуги</button>
-          <button type="button" class="nav-item" data-open-modal>Прайс</button>
-          <button type="button" class="nav-item" data-open-modal>Врачи</button>
-          <button type="button" class="nav-item" data-open-modal>Контакты</button>
+        <nav class="hero-nav" aria-label="Основная навигация">
+          <a class="nav-link" href="#directions">Направления</a>
+          <a class="nav-link" href="#booking">Запись</a>
+          <a class="nav-link" href="#contacts">Контакты</a>
         </nav>
       </div>
 
       <div class="hero-header-right">
         <a class="hero-phone" href="tel:+79111377272">+7 (911) 137-72-72</a>
-        <button type="button" class="pill-cta" data-open-modal>Записаться</button>
+        <button type="button" class="icon-btn" id="a11yToggle" aria-pressed="false" aria-label="Версия для слабовидящих" title="Версия для слабовидящих">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+        </button>
+        <a class="pill-cta" href="#booking">Записаться</a>
       </div>
     </header>
 
     <div class="hero-left">
       <div class="hero-left-bottom">
-        <div class="hero-meta">
+        <div class="hero-meta-block">
           <span class="meta-caption">Санкт-Петербург</span>
           <span class="meta-strong">Московский проспект, 72 к2</span>
         </div>
-        <button type="button" class="replay-btn" id="replayIntroBtn">Повторить интро</button>
+        <button type="button" class="replay-link" id="replayIntroBtn">Повторить интро</button>
       </div>
     </div>
 
@@ -55,12 +60,12 @@
         <div class="hero-photo-overlay"></div>
       </div>
       <div class="hero-right-bottom">
-        <p class="hero-note">Эстетическая стоматология</p>
-        <p class="hero-hours">Пн-Пт 10:00-21:00, Сб 10:00-18:00</p>
+        <p class="hero-tagline">Эстетическая стоматология</p>
+        <p class="hero-subnote">Пн-Пт 10:00-21:00, Сб 10:00-18:00</p>
       </div>
     </div>
 
-    <!-- Dual-color straddling brand title across the 50/50 seam -->
+    <!-- Dual-color straddling title across the 50/50 seam -->
     <div class="hero-headline-layer hero-headline-dark" aria-hidden="true">
       <p class="hero-display">
         <span class="headline-line"><span>Фокс</span></span>
@@ -73,24 +78,163 @@
         <span class="headline-line"><span class="headline-second">Дент</span></span>
       </h1>
     </div>
+  </section>
+
+  <main>
+    <section class="section" id="directions">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Направления клиники</h2>
+          <p class="section-desc">Под каждое направление делаем отдельную страницу с ценами и записью, чтобы клиника выходила в поиске Яндекса.</p>
+        </div>
+
+        <div class="directions-list">
+          <article class="direction-row">
+            <span class="direction-num">01</span>
+            <div class="direction-body">
+              <h3>Эстетика и виниры</h3>
+              <p>Керамические виниры, художественная реставрация и отбеливание.</p>
+            </div>
+            <button type="button" class="direction-btn" data-select-service="Эстетика и виниры">Выбрать</button>
+          </article>
+
+          <article class="direction-row">
+            <span class="direction-num">02</span>
+            <div class="direction-body">
+              <h3>Лечение зубов</h3>
+              <p>Лечение кариеса, пульпита и перелечивание каналов.</p>
+            </div>
+            <button type="button" class="direction-btn" data-select-service="Лечение зубов">Выбрать</button>
+          </article>
+
+          <article class="direction-row">
+            <span class="direction-num">03</span>
+            <div class="direction-body">
+              <h3>Имплантация</h3>
+              <p>Восстановление зубов по заранее согласованному плану.</p>
+            </div>
+            <button type="button" class="direction-btn" data-select-service="Имплантация">Выбрать</button>
+          </article>
+
+          <article class="direction-row">
+            <span class="direction-num">04</span>
+            <div class="direction-body">
+              <h3>Протезирование</h3>
+              <p>Коронки из циркония и керамики в тон натуральной эмали.</p>
+            </div>
+            <button type="button" class="direction-btn" data-select-service="Протезирование">Выбрать</button>
+          </article>
+
+          <article class="direction-row">
+            <span class="direction-num">05</span>
+            <div class="direction-body">
+              <h3>Профгигиена</h3>
+              <p>Комплексная чистка, снятие налёта и подбор домашнего ухода.</p>
+            </div>
+            <button type="button" class="direction-btn" data-select-service="Профгигиена">Выбрать</button>
+          </article>
+
+          <article class="direction-row">
+            <span class="direction-num">06</span>
+            <div class="direction-body">
+              <h3>Ортодонтия</h3>
+              <p>Исправление прикуса на элайнерах и брекет-системах.</p>
+            </div>
+            <button type="button" class="direction-btn" data-select-service="Ортодонтия">Выбрать</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="booking-band" id="booking">
+      <div class="container booking-grid">
+        <div>
+          <h2 class="section-title">Онлайн-запись на приём</h2>
+          <p class="booking-lead">Подключим прямую передачу заявок в Sqns и мгновенное уведомление администратору в Telegram, чтобы ни одно обращение не терялось.</p>
+          <ul class="booking-points">
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+              <span>Выбор направления и удобного времени без звонка</span>
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+              <span>Заявка сразу уходит в Sqns и в рабочий Telegram клиники</span>
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+              <span>Согласие на обработку данных и раздел лицензии</span>
+            </li>
+          </ul>
+        </div>
+
+        <form class="sqns-panel" id="sqnsForm">
+          <p class="sqns-step-label">Направление</p>
+          <div class="chip-row" id="serviceChips">
+            <button type="button" class="chip is-selected" aria-pressed="true" data-service="Эстетика и виниры">Эстетика и виниры</button>
+            <button type="button" class="chip" aria-pressed="false" data-service="Лечение зубов">Лечение зубов</button>
+            <button type="button" class="chip" aria-pressed="false" data-service="Имплантация">Имплантация</button>
+            <button type="button" class="chip" aria-pressed="false" data-service="Профгигиена">Профгигиена</button>
+            <button type="button" class="chip" aria-pressed="false" data-service="Консультация">Консультация</button>
+          </div>
+
+          <p class="sqns-step-label">Удобное время</p>
+          <div class="chip-row" id="timeChips">
+            <button type="button" class="chip is-selected" aria-pressed="true" data-time="Завтра, 11:30">Завтра, 11:30</button>
+            <button type="button" class="chip" aria-pressed="false" data-time="Завтра, 14:00">Завтра, 14:00</button>
+            <button type="button" class="chip" aria-pressed="false" data-time="Завтра, 17:30">Завтра, 17:30</button>
+            <button type="button" class="chip" aria-pressed="false" data-time="Послезавтра, 12:00">Послезавтра, 12:00</button>
+          </div>
+
+          <div class="form-row">
+            <input class="field-input" type="text" id="clientName" name="name" placeholder="Ваше имя" required />
+            <input class="field-input" type="tel" id="clientPhone" name="phone" placeholder="+7 (___) ___-__-__" required />
+          </div>
+
+          <div class="sqns-submit-row">
+            <button type="submit" class="btn-primary">Подтвердить запись</button>
+            <p class="sqns-note">Передача в Sqns и дубль в Telegram</p>
+          </div>
+
+          <div class="sqns-result" id="sqnsResult" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+
+    <section class="section" id="contacts">
+      <div class="container contacts-grid">
+        <div>
+          <h2 class="section-title">Контакты клиники</h2>
+          <div class="contact-list">
+            <div class="contact-item">
+              <span class="meta-caption">Адрес</span>
+              <span class="contact-value">Санкт-Петербург, Московский проспект, 72 к2</span>
+            </div>
+            <div class="contact-item">
+              <span class="meta-caption">Телефоны</span>
+              <a class="contact-value contact-value-link" href="tel:+79111377272">+7 (911) 137-72-72</a>
+              <a class="contact-value contact-value-link" href="tel:+79110855599">+7 (911) 085-55-99</a>
+            </div>
+            <div class="contact-item">
+              <span class="meta-caption">Часы работы</span>
+              <span class="contact-value">Пн-Пт с 10:00 до 21:00, Сб с 10:00 до 18:00</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-panel">
+          <img class="info-panel-logo" src="logo-dark.png" alt="Фокс Дент стоматология" width="339" height="184" />
+          <p>В полный сайт перенесём фото кабинетов и врачей, интерактивный прайс-лист с поиском, карту проезда и раздел с лицензией клиники.</p>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <!-- Minimal booking modal -->
-  <div class="modal-backdrop" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-box">
-      <div class="modal-head">
-        <h2 class="modal-title" id="modalTitle">Запись на приём</h2>
-        <button type="button" class="modal-close" id="closeModalBtn" aria-label="Закрыть">&times;</button>
-      </div>
-      <p class="modal-sub">Заявка с сайта сразу уходит в Sqns и администратору в Telegram.</p>
-      <form class="modal-form" id="modalForm">
-        <input class="field-input" type="text" id="mName" placeholder="Имя" required />
-        <input class="field-input" type="tel" id="mPhone" placeholder="+7 (___) ___-__-__" required />
-        <button type="submit" class="btn-submit">Отправить заявку</button>
-      </form>
-      <div class="modal-status" id="modalStatus" role="status"></div>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Фокс Дент, Санкт-Петербург</span>
+      <span>Предварительный концепт сайта</span>
     </div>
-  </div>
+  </footer>
 
   <script>
     (function () {
@@ -114,7 +258,7 @@
       }
 
       function buildShardsFromLogo(img, viewW, viewH) {
-        const targetW = Math.min(440, Math.floor(viewW * 0.78));
+        const targetW = Math.min(440, Math.floor(viewW * 0.8));
         const targetH = Math.round(targetW * (img.height / img.width));
         const off = document.createElement('canvas');
         off.width = targetW;
@@ -128,7 +272,13 @@
 
         const step = viewW < 600 ? 3 : 4;
         const shards = [];
-        const maxOrbit = Math.min(viewW, viewH) * 0.44;
+
+        // Independent full-viewport X and Y orbital radii so BOTH phones (390x844) and desktops (1440x900)
+        // fill 100% of the screen from top to bottom and left to right (no trapped box in center!)
+        const minRx = viewW * 0.14;
+        const maxRx = viewW * 0.49;
+        const minRy = viewH * 0.14;
+        const maxRy = viewH * 0.48;
 
         for (let y = 0; y < targetH; y += step) {
           for (let x = 0; x < targetW; x += step) {
@@ -142,12 +292,13 @@
                 color: `rgb(${data[idx]},${data[idx + 1]},${data[idx + 2]})`,
                 alpha: a / 255,
                 angle: Math.random() * Math.PI * 2,
-                radius: 110 + Math.random() * maxOrbit,
-                orbitSpeed: (Math.random() > 0.5 ? 1 : -1) * (1.35 + Math.random() * 2.15),
+                rx: minRx + Math.random() * (maxRx - minRx),
+                ry: minRy + Math.random() * (maxRy - minRy),
+                orbitSpeed: (Math.random() > 0.5 ? 1 : -1) * (1.35 + Math.random() * 2.1),
                 freqX: 0.85 + Math.random() * 1.4,
                 freqY: 0.8 + Math.random() * 1.45,
                 phase: Math.random() * Math.PI * 2,
-                streakLen: 8 + Math.random() * 16,
+                streakLen: 10 + Math.random() * 18,
                 dotSize: step * 1.05,
                 delay: (isFlame ? 0 : 0.16) + Math.random() * 0.14
               });
@@ -194,7 +345,7 @@
           const cx = w / 2;
           const cy = h / 2;
 
-          const clearAlpha = elapsed < 1500 ? 0.28 : (elapsed < 2450 ? 0.52 : 1);
+          const clearAlpha = elapsed < 1500 ? 0.26 : (elapsed < 2450 ? 0.52 : 1);
           ctx.globalAlpha = clearAlpha;
           ctx.fillStyle = bg;
           ctx.fillRect(0, 0, w, h);
@@ -216,9 +367,9 @@
             for (let i = 0; i < geom.shards.length; i++) {
               const p = geom.shards[i];
               const swirl = p.angle + tSec * p.orbitSpeed;
-              const breathe = 0.75 + 0.3 * Math.sin(tSec * 2.0 + p.phase);
-              const ox = cx + Math.cos(swirl * p.freqX) * p.radius * breathe;
-              const oy = cy + Math.sin(swirl * p.freqY + p.phase * 0.5) * (p.radius * 0.56) * breathe;
+              const breathe = 0.82 + 0.24 * Math.sin(tSec * 2.0 + p.phase);
+              const ox = cx + Math.cos(swirl * p.freqX) * p.rx * breathe;
+              const oy = cy + Math.sin(swirl * p.freqY + p.phase * 0.5) * p.ry * breathe;
 
               const convStart = 1220 + p.delay * 920;
               const rawC = Math.max(0, Math.min(1, (elapsed - convStart) / 1020));
@@ -229,8 +380,8 @@
 
               if (c < 0.96) {
                 const nextSwirl = swirl + 0.045;
-                const nox = cx + Math.cos(nextSwirl * p.freqX) * p.radius * breathe;
-                const noy = cy + Math.sin(nextSwirl * p.freqY + p.phase * 0.5) * (p.radius * 0.56) * breathe;
+                const nox = cx + Math.cos(nextSwirl * p.freqX) * p.rx * breathe;
+                const noy = cy + Math.sin(nextSwirl * p.freqY + p.phase * 0.5) * p.ry * breathe;
                 const vx = (nox - ox) * (1 - c) + (p.tx - ox) * 0.1 * c;
                 const vy = (noy - oy) * (1 - c) + (p.ty - oy) * 0.1 * c;
                 const dir = Math.atan2(vy, vx);
@@ -297,27 +448,60 @@
         if (logoImg) playIntro();
       });
 
-      // Modal wiring
-      const modal = document.getElementById('bookingModal');
-      const status = document.getElementById('modalStatus');
-      document.querySelectorAll('[data-open-modal]').forEach(function (el) {
-        el.addEventListener('click', function () {
-          status.classList.remove('is-visible');
-          modal.classList.add('is-open');
+      const a11yBtn = document.getElementById('a11yToggle');
+      a11yBtn.addEventListener('click', function () {
+        const active = document.documentElement.classList.toggle('a11y-mode');
+        a11yBtn.setAttribute('aria-pressed', String(active));
+      });
+
+      let selectedService = 'Эстетика и виниры';
+      let selectedTime = 'Завтра, 11:30';
+
+      function bindChips(containerId, attr, onSelect) {
+        const wrap = document.getElementById(containerId);
+        wrap.addEventListener('click', function (e) {
+          const btn = e.target.closest('button.chip');
+          if (!btn) return;
+          wrap.querySelectorAll('button.chip').forEach(function (c) {
+            c.classList.remove('is-selected');
+            c.setAttribute('aria-pressed', 'false');
+          });
+          btn.classList.add('is-selected');
+          btn.setAttribute('aria-pressed', 'true');
+          onSelect(btn.getAttribute(attr));
+        });
+      }
+
+      bindChips('serviceChips', 'data-service', function (v) { selectedService = v; });
+      bindChips('timeChips', 'data-time', function (v) { selectedTime = v; });
+
+      document.querySelectorAll('[data-select-service]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const val = btn.getAttribute('data-select-service');
+          selectedService = val;
+          const chips = document.querySelectorAll('#serviceChips button.chip');
+          let matched = false;
+          chips.forEach(function (c) {
+            const isMatch = c.getAttribute('data-service') === val;
+            c.classList.toggle('is-selected', isMatch);
+            c.setAttribute('aria-pressed', String(isMatch));
+            if (isMatch) matched = true;
+          });
+          if (!matched && chips.length) {
+            chips[chips.length - 1].classList.add('is-selected');
+            chips[chips.length - 1].setAttribute('aria-pressed', 'true');
+          }
+          document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
         });
       });
-      document.getElementById('closeModalBtn').addEventListener('click', function () {
-        modal.classList.remove('is-open');
-      });
-      modal.addEventListener('click', function (e) {
-        if (e.target === modal) modal.classList.remove('is-open');
-      });
-      document.getElementById('modalForm').addEventListener('submit', function (e) {
+
+      document.getElementById('sqnsForm').addEventListener('submit', function (e) {
         e.preventDefault();
-        const name = document.getElementById('mName').value.trim();
-        const phone = document.getElementById('mPhone').value.trim();
-        status.textContent = 'Заявка от ' + name + ' (' + phone + ') готова к отправке в Sqns и Telegram.';
-        status.classList.add('is-visible');
+        const name = document.getElementById('clientName').value.trim();
+        const phone = document.getElementById('clientPhone').value.trim();
+        const out = document.getElementById('sqnsResult');
+        out.textContent = 'Проверка Sqns: заявка от ' + name + ' (' + phone + ') на «' + selectedService + '», время «' + selectedTime + '». В готовом сайте сразу уйдёт в Sqns и в Telegram администратора.';
+        out.classList.add('is-visible');
       });
     })();
   </script>
