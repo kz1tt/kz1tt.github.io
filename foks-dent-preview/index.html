@@ -102,7 +102,7 @@
       <div class="container">
         <div class="section-head">
           <h2 class="section-title" data-reveal-text>Направления клиники</h2>
-          <p class="section-desc" data-reveal-text>Под каждое направление в полной версии вынесем подробное описание, актуальный прайс и запись.</p>
+          <p class="section-desc" data-reveal-text>Подберём лечение под вашу ситуацию и заранее согласуем план и стоимость.</p>
         </div>
 
         <div class="cards-grid">
@@ -223,7 +223,7 @@
 
         <div class="info-panel" data-reveal>
           <img class="info-panel-logo" src="logo-dark.png" alt="Фокс Дент стоматология" width="339" height="184" />
-          <p>В финальную версию добавим фото кабинетов и врачей, актуальный прайс-лист, раздел лицензии и передачу заявок напрямую в Sqns и Telegram администратора.</p>
+          <p>Запишитесь по телефону или оставьте заявку на сайте. Администратор перезвонит и подберёт удобное время.</p>
         </div>
       </div>
     </section>
@@ -232,7 +232,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <span>Фокс Дент, Санкт-Петербург</span>
-      <span>Предварительный концепт сайта</span>
+      <span>Эстетическая стоматология</span>
     </div>
   </footer>
 
@@ -679,7 +679,7 @@
         e.preventDefault();
         const name = document.getElementById('mName').value.trim();
         const phone = document.getElementById('mPhone').value.trim();
-        modalStatus.textContent = 'Заявка от ' + name + ' (' + phone + ') на «' + currentService + '» — в готовом сайте сразу уйдёт в Sqns и Telegram администратора.';
+        modalStatus.textContent = 'Спасибо, ' + name + '! Администратор перезвонит вам по номеру ' + phone + ' в ближайшее время.';
         modalStatus.classList.add('is-visible');
       });
     })();
