@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Forum&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="stylesheet" href="styles.css?v=6" />
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -16,6 +16,8 @@
   <div id="preloader" aria-hidden="true">
     <canvas id="fxCanvas"></canvas>
   </div>
+  <!-- Lightweight overlay canvas for fiery brushstroke card assembly on scroll -->
+  <canvas id="scrollFxCanvas" aria-hidden="true"></canvas>
 
   <!-- Hero: 50/50 split on desktop, fixed 100svh full-bleed on mobile (zero touch-scroll jump) -->
   <section class="hero-split" id="top">
@@ -483,17 +485,163 @@
       }
       lockMobileHeroHeight();
 
-      // Smooth GPU side-slide & text scroll reveals
-      const revealEls = document.querySelectorAll('[data-reveal], [data-reveal-text]');
+      // Fiery golden brushstrokes fly in and trace each card's perimeter as it materializes on scroll
+      const scrollCanvas = document.getElementById('scrollFxCanvas');
+      const sctx = scrollCanvas.getContext('2d');
+      let scrollBursts = [];
+      let scrollRaf = null;
+      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function syncScrollCanvas() {
+        scrollCanvas.width = Math.floor(window.innerWidth * dpr);
+        scrollCanvas.height = Math.floor(window.innerHeight * dpr);
+        sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      syncScrollCanvas();
+      window.addEventListener('resize', syncScrollCanvas, { passive: true });
+
+      function spawnCardEmbers(el, fromSide) {
+        if (reducedMotion) return;
+        const rect = el.getBoundingClientRect();
+        if (rect.width < 40 || rect.height < 40) return;
+
+        const count = window.innerWidth < 768 ? 44 : 58;
+        const now = performance.now();
+        const perim = 2 * (rect.width + rect.height);
+        const sideDir = fromSide === 'left' ? -1 : 1;
+
+        for (let i = 0; i < count; i++) {
+          // Point along the exact card perimeter
+          let d = (i / count) * perim + Math.random() * 14;
+          d = d % perim;
+          let tx, ty;
+          if (d < rect.width) {
+            tx = rect.left + d;
+            ty = rect.top;
+          } else if (d < rect.width + rect.height) {
+            tx = rect.right;
+            ty = rect.top + (d - rect.width);
+          } else if (d < 2 * rect.width + rect.height) {
+            tx = rect.right - (d - rect.width - rect.height);
+            ty = rect.bottom;
+          } else {
+            tx = rect.left;
+            ty = rect.bottom - (d - 2 * rect.width - rect.height);
+          }
+
+          // Launch from sweeping swirl off the left/right/bottom of the card
+          const sx = tx + sideDir * (120 + Math.random() * 220) + (Math.random() - 0.5) * 90;
+          const sy = ty + (60 + Math.random() * 160) * (Math.random() > 0.35 ? 1 : -0.6);
+          const ctrlX = (sx + tx) * 0.5 + (Math.random() - 0.5) * 140;
+          const ctrlY = (sy + ty) * 0.5 - (30 + Math.random() * 90);
+
+          scrollBursts.push({
+            born: now + Math.random() * 140,
+            dur: 620 + Math.random() * 220,
+            fadeDur: 340,
+            sx, sy, ctrlX, ctrlY, tx, ty,
+            driftX: (Math.random() - 0.5) * 18,
+            driftY: -6 - Math.random() * 16,
+            color: EMBER_PALETTE[Math.floor(Math.random() * EMBER_PALETTE.length)],
+            len: 10 + Math.random() * 14,
+            thick: 1.8 + Math.random() * 1.8,
+            el,
+            baseTop: rect.top
+          });
+        }
+
+        if (!scrollRaf) {
+          scrollRaf = requestAnimationFrame(tickScrollEmbers);
+        }
+      }
+
+      function tickScrollEmbers(now) {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        sctx.clearRect(0, 0, w, h);
+
+        const alive = [];
+        for (let i = 0; i < scrollBursts.length; i++) {
+          const b = scrollBursts[i];
+          const age = now - b.born;
+          if (age < 0) {
+            alive.push(b);
+            continue;
+          }
+          const total = b.dur + b.fadeDur;
+          if (age >= total) continue;
+
+          // Keep sparks aligned with the card even while user continues scrolling!
+          const curTop = b.el.getBoundingClientRect().top;
+          const dyScroll = curTop - b.baseTop;
+
+          if (age < b.dur) {
+            const p = easeInOutExpo(age / b.dur);
+            const inv = 1 - p;
+            const x = inv * inv * b.sx + 2 * inv * p * b.ctrlX + p * p * b.tx;
+            const y = inv * inv * b.sy + 2 * inv * p * b.ctrlY + p * p * b.ty + dyScroll;
+
+            // Tangent along quadratic Bezier
+            const vx = 2 * inv * (b.ctrlX - b.sx) + 2 * p * (b.tx - b.ctrlX);
+            const vy = 2 * inv * (b.ctrlY - b.sy) + 2 * p * (b.ty - b.ctrlY);
+            const dir = Math.atan2(vy, vx);
+            const curLen = b.len * (1 - p * 0.55);
+
+            sctx.save();
+            sctx.translate(x, y);
+            sctx.rotate(dir);
+            sctx.beginPath();
+            sctx.moveTo(-curLen / 2, 0);
+            sctx.lineTo(curLen / 2, 0);
+            sctx.strokeStyle = b.color;
+            sctx.lineWidth = b.thick;
+            sctx.lineCap = 'round';
+            sctx.globalAlpha = Math.min(1, p * 2.2);
+            sctx.stroke();
+            sctx.restore();
+          } else {
+            // Soft ember dissolve right off the landed card perimeter
+            const fp = (age - b.dur) / b.fadeDur;
+            const x = b.tx + b.driftX * fp;
+            const y = b.ty + dyScroll + b.driftY * fp;
+            const r = b.thick * (1 - fp * 0.6);
+
+            sctx.save();
+            sctx.fillStyle = b.color;
+            sctx.globalAlpha = (1 - fp) * 0.85;
+            sctx.beginPath();
+            sctx.arc(x, y, Math.max(0.8, r), 0, Math.PI * 2);
+            sctx.fill();
+            sctx.restore();
+          }
+          alive.push(b);
+        }
+
+        scrollBursts = alive;
+        if (scrollBursts.length > 0) {
+          scrollRaf = requestAnimationFrame(tickScrollEmbers);
+        } else {
+          scrollRaf = null;
+          sctx.clearRect(0, 0, w, h);
+        }
+      }
+
+      // Smooth GPU side-slide, text reveals & fiery brushstroke assembly on scroll
+      const revealEls = Array.from(document.querySelectorAll('[data-reveal], [data-reveal-text]'));
       if ('IntersectionObserver' in window) {
         const io = new IntersectionObserver(function (entries) {
           entries.forEach(function (entry) {
             if (entry.isIntersecting) {
-              entry.target.classList.add('is-visible');
-              io.unobserve(entry.target);
+              const el = entry.target;
+              if (el.hasAttribute('data-reveal')) {
+                const idx = revealEls.indexOf(el);
+                spawnCardEmbers(el, idx % 2 === 0 ? 'left' : 'right');
+              }
+              el.classList.add('is-visible');
+              io.unobserve(el);
             }
           });
-        }, { threshold: 0.18, rootMargin: '0px 0px -36px 0px' });
+        }, { threshold: 0.16, rootMargin: '0px 0px -30px 0px' });
         revealEls.forEach(function (el) { io.observe(el); });
       } else {
         revealEls.forEach(function (el) { el.classList.add('is-visible'); });
