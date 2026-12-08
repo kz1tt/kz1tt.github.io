@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Forum&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=5" />
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -471,6 +471,18 @@
         });
       });
 
+      // Lock hero height in exact pixels once on mobile so browser address bar hide/show NEVER jumps or zooms the photo
+      function lockMobileHeroHeight() {
+        if (window.innerWidth <= 960) {
+          const hPx = Math.max(580, window.innerHeight) + 'px';
+          const hero = document.getElementById('top');
+          const right = hero.querySelector('.hero-right');
+          hero.style.height = hPx;
+          if (right) right.style.height = hPx;
+        }
+      }
+      lockMobileHeroHeight();
+
       // Smooth GPU side-slide & text scroll reveals
       const revealEls = document.querySelectorAll('[data-reveal], [data-reveal-text]');
       if ('IntersectionObserver' in window) {
@@ -481,7 +493,7 @@
               io.unobserve(entry.target);
             }
           });
-        }, { threshold: 0.12, rootMargin: '0px 0px -20px 0px' });
+        }, { threshold: 0.18, rootMargin: '0px 0px -36px 0px' });
         revealEls.forEach(function (el) { io.observe(el); });
       } else {
         revealEls.forEach(function (el) { el.classList.add('is-visible'); });

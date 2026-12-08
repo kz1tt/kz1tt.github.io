@@ -22,6 +22,7 @@
   --accent-hover: #963b18;
   --accent-ink: #fbf8f4;
   --brass: #c49c54;
+  --ember-glint: rgba(230, 193, 115, 0.72);
   --photo-tint: rgba(20, 14, 10, 0.2);
   --photo-grad-top: rgba(20, 14, 10, 0.54);
   --photo-grad-bot: rgba(20, 14, 10, 0.84);
@@ -509,7 +510,7 @@ input {
   margin: 0;
   overflow-wrap: break-word;
   min-width: 0;
-  transition: opacity 700ms var(--ease), transform 760ms var(--ease);
+  transition: opacity 820ms var(--ease), transform 900ms var(--ease);
 }
 
 .section-desc {
@@ -517,12 +518,12 @@ input {
   color: var(--text-muted);
   margin: 0;
   max-width: 48ch;
-  transition: opacity 700ms var(--ease) 100ms, transform 760ms var(--ease) 100ms;
+  transition: opacity 820ms var(--ease) 140ms, transform 900ms var(--ease) 140ms;
 }
 
 .js [data-reveal-text] {
   opacity: 0;
-  transform: translate3d(0, 26px, 0);
+  transform: translate3d(0, 56px, 0);
 }
 
 .js [data-reveal-text].is-visible {
@@ -537,6 +538,8 @@ input {
 }
 
 .service-card {
+  position: relative;
+  overflow: hidden;
   background-color: var(--surface-raised);
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
@@ -545,27 +548,55 @@ input {
   flex-direction: column;
   justify-content: space-between;
   gap: 20px;
-  transition: border-color 180ms var(--ease), opacity 620ms var(--ease), transform 680ms var(--ease);
+  transition: border-color 180ms var(--ease), opacity 780ms var(--ease), transform 880ms var(--ease);
+}
+
+.service-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 45%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--ember-glint), transparent);
+  transform: translate3d(-120%, 0, 0);
+  opacity: 0;
+  pointer-events: none;
 }
 
 .service-card:hover {
   border-color: var(--accent);
 }
 
-/* Smooth alternating side-slide GPU reveal */
+/* Dramatic, unmistakable side-fly-in reveal on scroll + golden ember glint across top edge */
 .js .service-card:nth-child(odd) {
   opacity: 0;
-  transform: translate3d(-28px, 0, 0);
+  transform: translate3d(-88px, 32px, 0) scale(0.95);
 }
 
 .js .service-card:nth-child(even) {
   opacity: 0;
-  transform: translate3d(28px, 0, 0);
+  transform: translate3d(88px, 32px, 0) scale(0.95);
 }
+
+.js .service-card:nth-child(2) { transition-delay: 80ms; }
+.js .service-card:nth-child(3) { transition-delay: 160ms; }
+.js .service-card:nth-child(5) { transition-delay: 80ms; }
+.js .service-card:nth-child(6) { transition-delay: 160ms; }
 
 .js .service-card.is-visible {
   opacity: 1;
-  transform: translate3d(0, 0, 0);
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.js .service-card.is-visible::after {
+  animation: emberSweep 900ms var(--ease) 220ms 1 forwards;
+}
+
+@keyframes emberSweep {
+  0% { transform: translate3d(-120%, 0, 0); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: translate3d(260%, 0, 0); opacity: 0; }
 }
 
 .card-num {
@@ -699,7 +730,7 @@ input {
 
 .js .info-panel {
   opacity: 0;
-  transform: translate3d(0, 24px, 0);
+  transform: translate3d(64px, 24px, 0);
 }
 
 .js .info-panel.is-visible {
@@ -993,6 +1024,13 @@ input {
   .contacts-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 20px;
+  }
+
+  .js .service-card:nth-child(2),
+  .js .service-card:nth-child(3),
+  .js .service-card:nth-child(5),
+  .js .service-card:nth-child(6) {
+    transition-delay: 0ms;
   }
 
   .info-panel {
