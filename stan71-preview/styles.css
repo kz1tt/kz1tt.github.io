@@ -1531,20 +1531,10 @@ textarea {
 .artist-photo-main {
   position: relative;
   aspect-ratio: 4 / 4.4;
+  overflow: hidden;
   border: 1px solid var(--line-light);
   padding: 10px;
   background-color: var(--bg-paper);
-}
-
-/* Sculpted stone-pebble perimeter frame overlay */
-.stone-frame-canvas {
-  position: absolute;
-  inset: -14px;
-  width: calc(100% + 28px);
-  height: calc(100% + 28px);
-  pointer-events: none;
-  z-index: 4;
-  display: block;
 }
 
 .artist-photo-main img {
