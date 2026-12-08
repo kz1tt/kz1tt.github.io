@@ -162,13 +162,16 @@ input {
   color: var(--curtain-ink);
 }
 
-.preloader-texts span {
+.js .preloader-texts span {
   opacity: 0;
   transform: translateY(8px);
+}
+
+.preloader-texts span {
   transition: opacity 600ms var(--ease), transform 600ms var(--ease);
 }
 
-.preloader-texts span.is-in {
+.js .preloader-texts span.is-in {
   opacity: 0.85;
   transform: translateY(0);
 }
@@ -289,9 +292,9 @@ input {
   justify-content: center;
   width: 40px;
   height: 40px;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-control);
   border: 1px solid var(--ink-border);
-  background-color: var(--photo-tint);
+  background-color: transparent;
   color: var(--paper);
   cursor: pointer;
   transition: background-color 180ms var(--ease), border-color 180ms var(--ease);
@@ -392,6 +395,7 @@ input {
 .hero-right {
   position: relative;
   background-color: var(--ink-band);
+  color: var(--paper);
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -489,6 +493,7 @@ body.is-revealed .hero-photo-wrap img {
   line-height: 0.88;
   letter-spacing: -0.025em;
   text-align: center;
+  text-wrap: balance;
   overflow-wrap: break-word;
   min-width: 0;
 }
@@ -501,18 +506,21 @@ body.is-revealed .hero-photo-wrap img {
 
 .headline-line > span {
   display: inline-block;
-  opacity: 0;
-  transform: translateY(44px);
   transition: opacity 850ms var(--ease), transform 950ms var(--ease);
 }
 
-body.is-revealed .headline-line:nth-child(1) > span {
+.js .headline-line > span {
+  opacity: 0;
+  transform: translateY(44px);
+}
+
+.js body.is-revealed .headline-line:nth-child(1) > span {
   opacity: 1;
   transform: translateY(0);
   transition-delay: 120ms;
 }
 
-body.is-revealed .headline-line:nth-child(2) > span {
+.js body.is-revealed .headline-line:nth-child(2) > span {
   opacity: 1;
   transform: translateY(0);
   transition-delay: 260ms;
@@ -551,6 +559,7 @@ body.is-revealed .headline-line:nth-child(2) > span {
   font-weight: 500;
   line-height: 1.06;
   letter-spacing: -0.015em;
+  text-wrap: balance;
   margin: 0;
   overflow-wrap: break-word;
   min-width: 0;
@@ -897,7 +906,7 @@ body.is-revealed .headline-line:nth-child(2) > span {
   }
 
   .hero-header {
-    grid-template-columns: auto 1fr;
+    grid-template-columns: auto minmax(0, 1fr);
     padding: 12px 16px;
     min-height: 68px;
   }
