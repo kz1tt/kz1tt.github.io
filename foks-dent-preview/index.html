@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Фокс Дент, эстетическая стоматология в Санкт-Петербурге</title>
-  <meta name="description" content="Эстетическая стоматология Фокс Дент на Московском проспекте, 72 к2 в Санкт-Петербурге." />
+  <meta name="description" content="Эстетическая стоматология Фокс Дент на Московском проспекте, 72 к2 в Санкт-Петербурге. Онлайн-запись в расписание клиники." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -12,22 +12,24 @@
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-  <!-- Full-viewport opening preloader: golden shards sweep the ENTIRE screen (even vertical phones) then converge seamlessly into the real Foks Dent logo -->
+  <!-- Full-viewport golden particle convergence into the real Foks Dent logo -->
   <div id="preloader" aria-hidden="true">
     <canvas id="fxCanvas"></canvas>
   </div>
 
-  <!-- 50/50 split hero (left/right on desktop, top/bottom on mobile) -->
+  <!-- Hero: 50/50 split on desktop, full-bleed terracotta reception on mobile -->
   <section class="hero-split" id="top">
     <header class="hero-header">
       <div class="hero-header-left">
         <a class="brand" href="#top">
-          <img class="brand-flame" src="flame-dark.png" alt="" width="20" height="34" />
+          <img class="brand-flame brand-flame-dark" src="flame-dark.png" alt="" width="20" height="34" />
+          <img class="brand-flame brand-flame-light" src="flame-gold.png" alt="" width="20" height="34" />
           <span class="brand-name">Фокс Дент</span>
         </a>
         <nav class="hero-nav" aria-label="Основная навигация">
-          <a class="nav-link" href="#directions">Направления</a>
-          <a class="nav-link" href="#booking">Запись</a>
+          <a class="nav-link" href="#directions">Услуги</a>
+          <a class="nav-link" href="#prices">Прайс</a>
+          <a class="nav-link" href="#doctors">Врачи</a>
           <a class="nav-link" href="#contacts">Контакты</a>
         </nav>
       </div>
@@ -44,125 +46,282 @@
       </div>
     </header>
 
+    <!-- Desktop left warm porcelain panel -->
     <div class="hero-left">
       <div class="hero-left-bottom">
         <div class="hero-meta-block">
           <span class="meta-caption">Санкт-Петербург</span>
           <span class="meta-strong">Московский проспект, 72 к2</span>
         </div>
-        <button type="button" class="replay-link" id="replayIntroBtn">Повторить интро</button>
+        <button type="button" class="replay-link" data-replay-intro>Повторить интро</button>
       </div>
     </div>
 
+    <!-- Full-bleed real reception photo (right panel on desktop, full screen on mobile) -->
     <div class="hero-right">
       <div class="hero-photo-wrap">
-        <img src="reception.jpg" alt="Интерьер стоматологии Фокс Дент" width="900" height="1200" />
+        <img src="reception.jpg" alt="Интерьер и ресепшен стоматологии Фокс Дент" width="900" height="1200" />
         <div class="hero-photo-overlay"></div>
       </div>
+
+      <!-- Desktop right bottom caption -->
       <div class="hero-right-bottom">
         <p class="hero-tagline">Эстетическая стоматология</p>
         <p class="hero-subnote">Пн-Пт 10:00-21:00, Сб 10:00-18:00</p>
       </div>
+
+      <!-- Dedicated clean mobile hero stack -->
+      <div class="hero-mobile-content">
+        <h1 class="mobile-hero-title">Фокс Дент</h1>
+        <p class="mobile-hero-sub">Эстетическая стоматология на Московском проспекте, 72 к2. Удобная запись на приём напрямую в расписание клиники.</p>
+        <div class="mobile-hero-actions">
+          <a class="btn-primary" href="#booking">Записаться онлайн</a>
+          <button type="button" class="mobile-replay-btn" data-replay-intro>Интро</button>
+        </div>
+        <div class="mobile-hero-meta">
+          <span>Санкт-Петербург</span>
+          <span>Пн-Пт 10:00-21:00, Сб 10:00-18:00</span>
+        </div>
+      </div>
     </div>
 
-    <!-- Dual-color straddling title across the 50/50 seam -->
+    <!-- Desktop straddling dual-color headline -->
     <div class="hero-headline-layer hero-headline-dark" aria-hidden="true">
       <p class="hero-display">
         <span class="headline-line"><span>Фокс</span></span>
         <span class="headline-line"><span class="headline-second">Дент</span></span>
       </p>
     </div>
-    <div class="hero-headline-layer hero-headline-light">
-      <h1 class="hero-display">
+    <div class="hero-headline-layer hero-headline-light" aria-hidden="true">
+      <p class="hero-display">
         <span class="headline-line"><span>Фокс</span></span>
         <span class="headline-line"><span class="headline-second">Дент</span></span>
-      </h1>
+      </p>
     </div>
   </section>
 
   <main>
+    <!-- 1. Tactile Direction Cards -->
     <section class="section" id="directions">
       <div class="container">
         <div class="section-head">
           <h2 class="section-title">Направления клиники</h2>
-          <p class="section-desc">Под каждое направление делаем отдельную страницу с ценами и записью, чтобы клиника выходила в поиске Яндекса.</p>
+          <p class="section-desc">Под каждое направление в многостраничной версии делаем отдельную страницу с подробным описанием и прайсом для Яндекса.</p>
         </div>
 
-        <div class="directions-list">
-          <article class="direction-row">
-            <span class="direction-num">01</span>
-            <div class="direction-body">
+        <div class="cards-grid">
+          <article class="service-card">
+            <div>
+              <div class="card-top">
+                <span class="card-num">01</span>
+                <span class="card-price">пример: от 25 000 ₽</span>
+              </div>
               <h3>Эстетика и виниры</h3>
-              <p>Керамические виниры, художественная реставрация и отбеливание.</p>
+              <ul class="card-list">
+                <li>Керамические виниры E-max</li>
+                <li>Художественная реставрация</li>
+                <li>Деликатное отбеливание</li>
+              </ul>
             </div>
-            <button type="button" class="direction-btn" data-select-service="Эстетика и виниры">Выбрать</button>
+            <div class="card-foot">
+              <button type="button" class="card-action" data-select-service="Эстетика и виниры">Записаться</button>
+              <button type="button" class="card-link-subtle" data-filter-price="Эстетика">Смотреть прайс</button>
+            </div>
           </article>
 
-          <article class="direction-row">
-            <span class="direction-num">02</span>
-            <div class="direction-body">
+          <article class="service-card">
+            <div>
+              <div class="card-top">
+                <span class="card-num">02</span>
+                <span class="card-price">пример: от 5 500 ₽</span>
+              </div>
               <h3>Лечение зубов</h3>
-              <p>Лечение кариеса, пульпита и перелечивание каналов.</p>
+              <ul class="card-list">
+                <li>Лечение кариеса и пульпита</li>
+                <li>Перелечивание каналов</li>
+                <li>Диагностика и план лечения</li>
+              </ul>
             </div>
-            <button type="button" class="direction-btn" data-select-service="Лечение зубов">Выбрать</button>
+            <div class="card-foot">
+              <button type="button" class="card-action" data-select-service="Лечение зубов">Записаться</button>
+              <button type="button" class="card-link-subtle" data-filter-price="Терапия">Смотреть прайс</button>
+            </div>
           </article>
 
-          <article class="direction-row">
-            <span class="direction-num">03</span>
-            <div class="direction-body">
+          <article class="service-card">
+            <div>
+              <div class="card-top">
+                <span class="card-num">03</span>
+                <span class="card-price">пример: от 35 000 ₽</span>
+              </div>
               <h3>Имплантация</h3>
-              <p>Восстановление зубов по заранее согласованному плану.</p>
+              <ul class="card-list">
+                <li>Установка имплантов под ключ</li>
+                <li>Одномоментная имплантация</li>
+                <li>Костная пластика и синус-лифтинг</li>
+              </ul>
             </div>
-            <button type="button" class="direction-btn" data-select-service="Имплантация">Выбрать</button>
+            <div class="card-foot">
+              <button type="button" class="card-action" data-select-service="Имплантация">Записаться</button>
+              <button type="button" class="card-link-subtle" data-filter-price="Имплантация">Смотреть прайс</button>
+            </div>
           </article>
 
-          <article class="direction-row">
-            <span class="direction-num">04</span>
-            <div class="direction-body">
+          <article class="service-card">
+            <div>
+              <div class="card-top">
+                <span class="card-num">04</span>
+                <span class="card-price">пример: от 22 000 ₽</span>
+              </div>
               <h3>Протезирование</h3>
-              <p>Коронки из циркония и керамики в тон натуральной эмали.</p>
+              <ul class="card-list">
+                <li>Коронки из диоксида циркония</li>
+                <li>Безметалловая керамика</li>
+                <li>Протезирование на имплантах</li>
+              </ul>
             </div>
-            <button type="button" class="direction-btn" data-select-service="Протезирование">Выбрать</button>
+            <div class="card-foot">
+              <button type="button" class="card-action" data-select-service="Протезирование">Записаться</button>
+              <button type="button" class="card-link-subtle" data-filter-price="Протезирование">Смотреть прайс</button>
+            </div>
           </article>
 
-          <article class="direction-row">
-            <span class="direction-num">05</span>
-            <div class="direction-body">
+          <article class="service-card">
+            <div>
+              <div class="card-top">
+                <span class="card-num">05</span>
+                <span class="card-price">пример: от 4 900 ₽</span>
+              </div>
               <h3>Профгигиена</h3>
-              <p>Комплексная чистка, снятие налёта и подбор домашнего ухода.</p>
+              <ul class="card-list">
+                <li>Ультразвуковая чистка</li>
+                <li>Удаление налёта Air Flow</li>
+                <li>Полировка и реминерализация</li>
+              </ul>
             </div>
-            <button type="button" class="direction-btn" data-select-service="Профгигиена">Выбрать</button>
+            <div class="card-foot">
+              <button type="button" class="card-action" data-select-service="Профгигиена">Записаться</button>
+              <button type="button" class="card-link-subtle" data-filter-price="Гигиена">Смотреть прайс</button>
+            </div>
           </article>
 
-          <article class="direction-row">
-            <span class="direction-num">06</span>
-            <div class="direction-body">
+          <article class="service-card">
+            <div>
+              <div class="card-top">
+                <span class="card-num">06</span>
+                <span class="card-price">пример: от 45 000 ₽</span>
+              </div>
               <h3>Ортодонтия</h3>
-              <p>Исправление прикуса на элайнерах и брекет-системах.</p>
+              <ul class="card-list">
+                <li>Исправление прикуса элайнерами</li>
+                <li>Керамические и металлические брекеты</li>
+                <li>Ретенционные капы</li>
+              </ul>
             </div>
-            <button type="button" class="direction-btn" data-select-service="Ортодонтия">Выбрать</button>
+            <div class="card-foot">
+              <button type="button" class="card-action" data-select-service="Ортодонтия">Записаться</button>
+              <button type="button" class="card-link-subtle" data-filter-price="Ортодонтия">Смотреть прайс</button>
+            </div>
           </article>
         </div>
       </div>
     </section>
 
+    <!-- 2. Interactive Filterable Price List (Demonstrates real usability) -->
+    <section class="section section-alt" id="prices">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Интерактивный прайс-лист</h2>
+          <p class="section-desc">Пример того, как будет работать ваш полный прайс с поиском по услугам и быстрой записью на конкретную позицию.</p>
+        </div>
+
+        <div class="price-toolbar">
+          <div class="price-tabs" id="priceTabs">
+            <button type="button" class="tab-btn is-active" data-cat="Все">Все услуги</button>
+            <button type="button" class="tab-btn" data-cat="Терапия">Терапия</button>
+            <button type="button" class="tab-btn" data-cat="Эстетика">Эстетика</button>
+            <button type="button" class="tab-btn" data-cat="Имплантация">Имплантация</button>
+            <button type="button" class="tab-btn" data-cat="Протезирование">Протезирование</button>
+            <button type="button" class="tab-btn" data-cat="Гигиена">Гигиена</button>
+            <button type="button" class="tab-btn" data-cat="Ортодонтия">Ортодонтия</button>
+          </div>
+          <input type="search" class="price-search" id="priceSearch" placeholder="Поиск по услуге" aria-label="Поиск по услуге" />
+        </div>
+
+        <div class="price-table" id="priceTable"></div>
+        <p class="price-footnote">Цены и позиции показаны для примера структуры и будут полностью заменены на актуальный прайс клиники Фокс Дент.</p>
+      </div>
+    </section>
+
+    <!-- 3. Specialists Block -->
+    <section class="section" id="doctors">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Специалисты клиники</h2>
+          <p class="section-desc">Сюда вставим портреты ваших врачей, образование, стаж и кнопку записи напрямую к выбранному специалисту.</p>
+        </div>
+
+        <div class="doctors-grid">
+          <article class="doctor-card">
+            <div class="doctor-visual">
+              <img src="flame-gold.png" alt="" width="28" height="44" />
+              <span>Место под портрет врача</span>
+            </div>
+            <div class="doctor-body">
+              <span class="doctor-role">Главный врач, стоматолог-ортопед</span>
+              <h3>Специалист по эстетике и винирам</h3>
+              <p>Подробная карточка: стаж, дипломы, сертификаты и примеры работ до и после.</p>
+              <button type="button" class="card-action" data-select-service="Эстетика и виниры">Записаться к врачу</button>
+            </div>
+          </article>
+
+          <article class="doctor-card">
+            <div class="doctor-visual">
+              <img src="flame-gold.png" alt="" width="28" height="44" />
+              <span>Место под портрет врача</span>
+            </div>
+            <div class="doctor-body">
+              <span class="doctor-role">Стоматолог-терапевт</span>
+              <h3>Специалист по лечению и гигиене</h3>
+              <p>Терапевтическое лечение, реставрации, профилактика и составление плана лечения.</p>
+              <button type="button" class="card-action" data-select-service="Лечение зубов">Записаться к врачу</button>
+            </div>
+          </article>
+
+          <article class="doctor-card">
+            <div class="doctor-visual">
+              <img src="flame-gold.png" alt="" width="28" height="44" />
+              <span>Место под портрет врача</span>
+            </div>
+            <div class="doctor-body">
+              <span class="doctor-role">Хирург-имплантолог</span>
+              <h3>Специалист по имплантации</h3>
+              <p>Удаление любой сложности, установка имплантатов и совместная работа с ортопедом.</p>
+              <button type="button" class="card-action" data-select-service="Имплантация">Записаться к врачу</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Interactive SQNS Booking Band -->
     <section class="booking-band" id="booking">
       <div class="container booking-grid">
         <div>
           <h2 class="section-title">Онлайн-запись на приём</h2>
-          <p class="booking-lead">Подключим прямую передачу заявок в Sqns и мгновенное уведомление администратору в Telegram, чтобы ни одно обращение не терялось.</p>
+          <p class="booking-lead">Подключим передачу заявок напрямую в Sqns и мгновенный дубль администратору в Telegram, чтобы обращения обрабатывались за пару минут.</p>
           <ul class="booking-points">
             <li>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
-              <span>Выбор направления и удобного времени без звонка</span>
+              <span>Выбор направления и удобного времени приёма прямо на сайте</span>
             </li>
             <li>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
-              <span>Заявка сразу уходит в Sqns и в рабочий Telegram клиники</span>
+              <span>Автоматическая отправка в Sqns и уведомление в Telegram</span>
             </li>
             <li>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
-              <span>Согласие на обработку данных и раздел лицензии</span>
+              <span>Согласие на обработку данных и раздел лицензии клиники</span>
             </li>
           </ul>
         </div>
@@ -200,6 +359,7 @@
       </div>
     </section>
 
+    <!-- 5. Contacts + Live Map on Moskovsky Prospekt 72k2 -->
     <section class="section" id="contacts">
       <div class="container contacts-grid">
         <div>
@@ -219,11 +379,16 @@
               <span class="contact-value">Пн-Пт с 10:00 до 21:00, Сб с 10:00 до 18:00</span>
             </div>
           </div>
+          <img class="contact-logo" src="logo-dark.png" alt="Фокс Дент стоматология" width="339" height="184" />
         </div>
 
-        <div class="info-panel">
-          <img class="info-panel-logo" src="logo-dark.png" alt="Фокс Дент стоматология" width="339" height="184" />
-          <p>В полный сайт перенесём фото кабинетов и врачей, интерактивный прайс-лист с поиском, карту проезда и раздел с лицензией клиники.</p>
+        <div class="map-frame">
+          <iframe
+            title="Карта проезда в клинику Фокс Дент"
+            src="https://yandex.ru/map-widget/v1/?text=%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%2C%20%D0%9C%D0%BE%D1%81%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%2C%2072%20%D0%BA2&z=16"
+            loading="lazy"
+            allowfullscreen
+          ></iframe>
         </div>
       </div>
     </section>
@@ -232,7 +397,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <span>Фокс Дент, Санкт-Петербург</span>
-      <span>Предварительный концепт сайта</span>
+      <span>Предварительный дизайн-концепт сайта</span>
     </div>
   </footer>
 
@@ -272,9 +437,6 @@
 
         const step = viewW < 600 ? 3 : 4;
         const shards = [];
-
-        // Independent full-viewport X and Y orbital radii so BOTH phones (390x844) and desktops (1440x900)
-        // fill 100% of the screen from top to bottom and left to right (no trapped box in center!)
         const minRx = viewW * 0.14;
         const maxRx = viewW * 0.49;
         const minRy = viewH * 0.14;
@@ -444,18 +606,116 @@
       };
       img.src = 'logo-gold.png';
 
-      document.getElementById('replayIntroBtn').addEventListener('click', function () {
-        if (logoImg) playIntro();
+      document.querySelectorAll('[data-replay-intro]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (logoImg) playIntro();
+        });
       });
 
+      // Visually-impaired mode
       const a11yBtn = document.getElementById('a11yToggle');
       a11yBtn.addEventListener('click', function () {
         const active = document.documentElement.classList.toggle('a11y-mode');
         a11yBtn.setAttribute('aria-pressed', String(active));
       });
 
+      // Interactive Price List
+      const SAMPLE_PRICES = [
+        { cat: 'Терапия', name: 'Первичная консультация и составление плана лечения', price: '1 500 ₽', service: 'Консультация' },
+        { cat: 'Терапия', name: 'Лечение поверхностного и среднего кариеса', price: 'от 5 500 ₽', service: 'Лечение зубов' },
+        { cat: 'Терапия', name: 'Эндодонтическое лечение корневых каналов (1 канал)', price: 'от 7 200 ₽', service: 'Лечение зубов' },
+        { cat: 'Эстетика', name: 'Керамический винир E-max (1 единица)', price: 'от 25 000 ₽', service: 'Эстетика и виниры' },
+        { cat: 'Эстетика', name: 'Художественная реставрация фронтального зуба', price: 'от 9 500 ₽', service: 'Эстетика и виниры' },
+        { cat: 'Эстетика', name: 'Клиническое отбеливание зубов', price: 'от 18 000 ₽', service: 'Эстетика и виниры' },
+        { cat: 'Имплантация', name: 'Установка имплантата (хирургический этап)', price: 'от 35 000 ₽', service: 'Имплантация' },
+        { cat: 'Имплантация', name: 'Установка формирователя десны', price: '5 500 ₽', service: 'Имплантация' },
+        { cat: 'Протезирование', name: 'Коронка из диоксида циркония', price: 'от 22 000 ₽', service: 'Протезирование' },
+        { cat: 'Протезирование', name: 'Коронка на имплантате с винтовой фиксацией', price: 'от 28 000 ₽', service: 'Протезирование' },
+        { cat: 'Гигиена', name: 'Комплексная профессиональная гигиена (ультразвук + Air Flow)', price: 'от 4 900 ₽', service: 'Профгигиена' },
+        { cat: 'Ортодонтия', name: 'Консультация ортодонта и цифровой скан прикуса', price: '2 500 ₽', service: 'Ортодонтия' },
+        { cat: 'Ортодонтия', name: 'Установка брекет-системы (1 челюсть)', price: 'от 45 000 ₽', service: 'Ортодонтия' }
+      ];
+
+      let activePriceCat = 'Все';
+      let priceQuery = '';
+      const priceTable = document.getElementById('priceTable');
+
+      function renderPrices() {
+        const q = priceQuery.trim().toLowerCase();
+        const rows = SAMPLE_PRICES.filter(function (item) {
+          const catOk = activePriceCat === 'Все' || item.cat === activePriceCat;
+          const qOk = !q || item.name.toLowerCase().indexOf(q) !== -1 || item.cat.toLowerCase().indexOf(q) !== -1;
+          return catOk && qOk;
+        });
+        if (!rows.length) {
+          priceTable.innerHTML = '<div class="price-empty">По вашему запросу ничего не найдено. Попробуйте другое слово.</div>';
+          return;
+        }
+        priceTable.innerHTML = rows.map(function (r) {
+          return (
+            '<div class="price-row">' +
+              '<div><span class="price-name">' + r.name + '</span><span class="price-cat">' + r.cat + '</span></div>' +
+              '<div class="price-val">' + r.price + '</div>' +
+              '<button type="button" class="card-action" data-select-service="' + r.service + '">Записаться</button>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      document.getElementById('priceTabs').addEventListener('click', function (e) {
+        const btn = e.target.closest('button.tab-btn');
+        if (!btn) return;
+        activePriceCat = btn.getAttribute('data-cat');
+        document.querySelectorAll('#priceTabs button.tab-btn').forEach(function (b) {
+          b.classList.toggle('is-active', b === btn);
+        });
+        renderPrices();
+      });
+
+      document.getElementById('priceSearch').addEventListener('input', function (e) {
+        priceQuery = e.target.value;
+        renderPrices();
+      });
+
+      document.querySelectorAll('[data-filter-price]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const cat = btn.getAttribute('data-filter-price');
+          activePriceCat = cat;
+          document.querySelectorAll('#priceTabs button.tab-btn').forEach(function (b) {
+            b.classList.toggle('is-active', b.getAttribute('data-cat') === cat);
+          });
+          renderPrices();
+          document.getElementById('prices').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      renderPrices();
+
+      // Interactive SQNS Booking Panel
       let selectedService = 'Эстетика и виниры';
       let selectedTime = 'Завтра, 11:30';
+
+      function selectBookingService(val) {
+        selectedService = val;
+        const chips = document.querySelectorAll('#serviceChips button.chip');
+        let matched = false;
+        chips.forEach(function (c) {
+          const isMatch = c.getAttribute('data-service') === val;
+          c.classList.toggle('is-selected', isMatch);
+          c.setAttribute('aria-pressed', String(isMatch));
+          if (isMatch) matched = true;
+        });
+        if (!matched && chips.length) {
+          chips[chips.length - 1].classList.add('is-selected');
+          chips[chips.length - 1].setAttribute('aria-pressed', 'true');
+        }
+        document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+      }
+
+      document.addEventListener('click', function (e) {
+        const btn = e.target.closest('[data-select-service]');
+        if (btn) selectBookingService(btn.getAttribute('data-select-service'));
+      });
 
       function bindChips(containerId, attr, onSelect) {
         const wrap = document.getElementById(containerId);
@@ -474,26 +734,6 @@
 
       bindChips('serviceChips', 'data-service', function (v) { selectedService = v; });
       bindChips('timeChips', 'data-time', function (v) { selectedTime = v; });
-
-      document.querySelectorAll('[data-select-service]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          const val = btn.getAttribute('data-select-service');
-          selectedService = val;
-          const chips = document.querySelectorAll('#serviceChips button.chip');
-          let matched = false;
-          chips.forEach(function (c) {
-            const isMatch = c.getAttribute('data-service') === val;
-            c.classList.toggle('is-selected', isMatch);
-            c.setAttribute('aria-pressed', String(isMatch));
-            if (isMatch) matched = true;
-          });
-          if (!matched && chips.length) {
-            chips[chips.length - 1].classList.add('is-selected');
-            chips[chips.length - 1].setAttribute('aria-pressed', 'true');
-          }
-          document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
-        });
-      });
 
       document.getElementById('sqnsForm').addEventListener('submit', function (e) {
         e.preventDefault();
