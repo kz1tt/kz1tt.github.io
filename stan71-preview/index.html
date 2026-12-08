@@ -19,19 +19,6 @@
     <button type="button" class="preloader-skip" id="skipPreloader">Пропустить</button>
 
     <div class="preloader-logo-lock" id="logoLock">
-      <svg class="preloader-svg" viewBox="0 0 480 156" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="STAN 71">
-        <defs>
-          <linearGradient id="stoneGold" x1="0%" y1="0%" x2="100%" y2="25%">
-            <stop offset="0%" stop-color="#c6a35f" />
-            <stop offset="48%" stop-color="#f6ebd2" />
-            <stop offset="100%" stop-color="#b8924d" />
-          </linearGradient>
-        </defs>
-        <line x1="126" y1="22" x2="354" y2="22" stroke="url(#stoneGold)" stroke-width="1" opacity="0.55" />
-        <polygon points="240,16 246,22 240,28 234,22" fill="url(#stoneGold)" />
-        <text x="240" y="102" text-anchor="middle" fill="url(#stoneGold)" font-family="'Cormorant Garamond', Georgia, serif" font-weight="500" font-size="82" letter-spacing="8">STAN 71</text>
-        <line x1="94" y1="130" x2="386" y2="130" stroke="url(#stoneGold)" stroke-width="1" opacity="0.5" />
-      </svg>
       <div class="preloader-sub">мастерская фактур Михаила Громыко</div>
     </div>
 
@@ -135,7 +122,7 @@
         </div>
 
         <div class="hero-visual">
-          <div class="hero-frame-main">
+          <div class="hero-frame-main" data-stone-frame="dark" data-stone-trigger="after-intro">
             <img src="./img/mikhail_rock_face.jpg" alt="Объёмный каменный барельеф ручной работы STAN 71" />
             <div class="hero-frame-caption">
               <strong>Рельефная скала и барельеф</strong>
@@ -194,8 +181,10 @@
         </div>
 
         <div class="directions-grid">
-          <article class="direction-card reveal" data-open-finish="0" tabindex="0" role="button">
-            <img src="./img/mikhail_rock_cliff.jpg" alt="Фактура дикой скалы и камня в интерьере" loading="lazy" />
+          <article class="direction-card reveal" data-stone-frame="dark" data-open-finish="0" tabindex="0" role="button">
+            <div class="direction-bg" aria-hidden="true">
+              <img src="./img/mikhail_rock_cliff.jpg" alt="Фактура дикой скалы и камня в интерьере" loading="lazy" />
+            </div>
             <div class="direction-content">
               <span class="direction-num">01</span>
               <h3>Скала и декоративная штукатурка</h3>
@@ -204,12 +193,14 @@
             </div>
           </article>
 
-          <article class="direction-card reveal" data-open-finish="2" tabindex="0" role="button">
-            <img
-              src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Pinacoteca_de_S%C3%A3o_Paulo_6.jpg/1280px-Pinacoteca_de_S%C3%A3o_Paulo_6.jpg"
-              alt="Имитация кирпича в интерьере с тёплым светом"
-              loading="lazy"
-            />
+          <article class="direction-card reveal" data-stone-frame="dark" data-open-finish="2" tabindex="0" role="button">
+            <div class="direction-bg" aria-hidden="true">
+              <img
+                src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Pinacoteca_de_S%C3%A3o_Paulo_6.jpg/1280px-Pinacoteca_de_S%C3%A3o_Paulo_6.jpg"
+                alt="Имитация кирпича в интерьере с тёплым светом"
+                loading="lazy"
+              />
+            </div>
             <div class="direction-content">
               <span class="direction-num">02</span>
               <h3>Имитация кирпича и дерева</h3>
@@ -218,8 +209,10 @@
             </div>
           </article>
 
-          <article class="direction-card reveal" data-open-finish="3" tabindex="0" role="button">
-            <img src="./img/mikhail_hands_relief.jpg" alt="Объёмный гипсовый барельеф на стене" loading="lazy" />
+          <article class="direction-card reveal" data-stone-frame="dark" data-open-finish="3" tabindex="0" role="button">
+            <div class="direction-bg" aria-hidden="true">
+              <img src="./img/mikhail_hands_relief.jpg" alt="Объёмный гипсовый барельеф на стене" loading="lazy" />
+            </div>
             <div class="direction-content">
               <span class="direction-num">03</span>
               <h3>Барельефы, скульптура и картины</h3>
@@ -387,7 +380,7 @@
             Выберите технику, примерную площадь стены и район. Я посмотрю задачу, подскажу по материалам и назову точную стоимость без скрытых доплат.
           </p>
 
-          <div class="sample-box">
+          <div class="sample-box" data-stone-frame="dark">
             <h3>Пробный выкрас перед началом работ</h3>
             <p>
               Декоративная штукатурка и рельеф ведут себя по-разному при дневном свете и тёплой вечерней подсветке. Перед стартом я делаю образец фактуры и оттенка, чтобы вы заранее увидели итоговый тон прямо в своей квартире.
@@ -395,7 +388,7 @@
           </div>
         </div>
 
-        <form class="calc-panel reveal" id="calcForm">
+        <form class="calc-panel reveal" id="calcForm" data-stone-frame="dark">
           <div class="calc-group">
             <div class="calc-label">
               <span>1. Выберите технику</span>
@@ -456,7 +449,7 @@
       <div class="container">
         <div class="artist-grid">
           <div class="artist-collage reveal">
-            <div class="artist-photo-main">
+            <div class="artist-photo-main" data-stone-frame="light">
               <img
                 src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Chris_OMoore_painting_at_easel_2023.jpg/1280px-Chris_OMoore_painting_at_easel_2023.jpg"
                 alt="Художественная мастерская и живопись"

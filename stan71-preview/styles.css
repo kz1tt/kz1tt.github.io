@@ -195,7 +195,10 @@ textarea {
 }
 
 .preloader-logo-lock {
-  position: relative;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(50% + 76px);
   z-index: 2;
   display: flex;
   flex-direction: column;
@@ -204,35 +207,22 @@ textarea {
   text-align: center;
   pointer-events: none;
   opacity: 0;
-  transform: scale(0.97);
-  transition: opacity 0.5s var(--ease-luxury), transform 0.6s var(--ease-luxury);
+  transform: translateY(10px);
+  transition: opacity 0.55s var(--ease-luxury), transform 0.6s var(--ease-luxury);
   padding-inline: 24px;
 }
 
 .preloader-logo-lock.is-locked {
   opacity: 1;
-  transform: scale(1);
-}
-
-.preloader-svg {
-  width: min(460px, 84vw);
-  height: auto;
-  filter: drop-shadow(0 12px 34px rgba(0, 0, 0, 0.55));
+  transform: translateY(0);
 }
 
 .preloader-sub {
-  margin-top: 14px;
+  margin-top: 0;
   font-size: 14px;
   font-weight: 400;
   color: var(--ink-light-soft);
-  opacity: 0;
-  transform: translateY(8px);
-  transition: opacity 0.55s ease 0.16s, transform 0.55s ease 0.16s;
-}
-
-.preloader-logo-lock.is-locked .preloader-sub {
-  opacity: 0.84;
-  transform: translateY(0);
+  letter-spacing: 0.04em;
 }
 
 .preloader-labels {
@@ -864,31 +854,35 @@ textarea {
   padding: 28px;
   background-color: var(--bg-obsidian);
   color: var(--ink-light);
-  overflow: hidden;
   border: 1px solid var(--line-dark);
   cursor: pointer;
 }
 
-.direction-card img {
+.direction-bg {
   position: absolute;
   inset: 0;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.direction-bg img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0.68;
+  opacity: 0.72;
   transition: transform 0.7s var(--ease-luxury), opacity 0.4s ease;
 }
 
-.direction-card::after {
+.direction-bg::after {
   content: '';
   position: absolute;
   inset: 0;
   background: linear-gradient(180deg, rgba(12, 10, 7, 0.12) 0%, rgba(12, 10, 7, 0.55) 55%, rgba(12, 10, 7, 0.94) 100%);
 }
 
-.direction-card:hover img {
+.direction-card:hover .direction-bg img {
   transform: scale(1.05);
-  opacity: 0.82;
+  opacity: 0.84;
 }
 
 .direction-content {
@@ -1356,6 +1350,7 @@ textarea {
 }
 
 .sample-box {
+  position: relative;
   padding: 28px;
   border: 1px solid var(--line-dark);
   background-color: var(--surface-dark-card);
@@ -1377,6 +1372,7 @@ textarea {
 }
 
 .calc-panel {
+  position: relative;
   padding: clamp(24px, 3.5vw, 40px);
   border: 1px solid var(--line-dark);
   background-color: rgba(12, 10, 7, 0.72);
@@ -1532,11 +1528,22 @@ textarea {
 }
 
 .artist-photo-main {
+  position: relative;
   aspect-ratio: 4 / 4.4;
-  overflow: hidden;
   border: 1px solid var(--line-light);
   padding: 10px;
   background-color: var(--bg-paper);
+}
+
+/* Sculpted stone-pebble perimeter frame overlay */
+.stone-frame-canvas {
+  position: absolute;
+  inset: -14px;
+  width: calc(100% + 28px);
+  height: calc(100% + 28px);
+  pointer-events: none;
+  z-index: 4;
+  display: block;
 }
 
 .artist-photo-main img {

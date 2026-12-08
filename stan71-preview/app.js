@@ -29,76 +29,90 @@
     return 1 - Math.pow(1 - t, 5);
   }
 
-  // Generate an irregular 4-to-6-vertex rock chip polygon
+  // Generate an irregular 5-to-7-vertex natural pebble/rock polygon
   function makeRockPolygon(radius) {
-    const sides = 4 + Math.floor(Math.random() * 3);
+    const sides = 5 + Math.floor(Math.random() * 3);
     const verts = [];
     for (let i = 0; i < sides; i++) {
-      const a = (i / sides) * Math.PI * 2 + (Math.random() - 0.5) * 0.45;
-      const r = radius * (0.58 + Math.random() * 0.52);
+      const a = (i / sides) * Math.PI * 2 + (Math.random() - 0.5) * 0.38;
+      const r = radius * (0.64 + Math.random() * 0.44);
       verts.push({ x: Math.cos(a) * r, y: Math.sin(a) * r });
     }
     return verts;
   }
 
-  // Sample exact pixel silhouette of "STAN 71" onto offscreen canvas
+  // Sample dense pixel silhouette of "STAN 71" so the final letters stay 100% sculpted from pebbles
   function buildRockShards(viewW, viewH) {
     const off = document.createElement('canvas');
-    const sampleW = Math.min(540, Math.floor(viewW * 0.88));
-    const sampleH = Math.min(200, Math.floor(viewH * 0.3));
+    const isMobile = viewW < 640;
+    const sampleW = Math.min(680, Math.floor(viewW * 0.92));
+    const sampleH = isMobile ? 160 : 210;
     off.width = sampleW;
     off.height = sampleH;
     const octx = off.getContext('2d');
     octx.clearRect(0, 0, sampleW, sampleH);
 
-    // Draw monumental "STAN 71" + architectural framing lines
-    const fontSize = Math.min(96, Math.floor(sampleW * 0.21));
+    // Draw bold monumental "STAN 71" with slightly thickened stroke so stones pack cleanly into solid letters
+    const fontSize = isMobile ? Math.floor(sampleW * 0.23) : Math.min(126, Math.floor(sampleW * 0.21));
     octx.fillStyle = '#ffffff';
+    octx.strokeStyle = '#ffffff';
+    octx.lineWidth = isMobile ? 2.4 : 3.2;
+    octx.lineJoin = 'round';
     octx.font = `600 ${fontSize}px "Cormorant Garamond", Georgia, serif`;
     octx.textAlign = 'center';
     octx.textBaseline = 'middle';
-    octx.fillText('STAN 71', sampleW / 2, sampleH * 0.52);
 
-    // Thin top/bottom chisel rules
-    octx.fillRect(sampleW * 0.22, sampleH * 0.14, sampleW * 0.56, 3);
-    octx.fillRect(sampleW * 0.18, sampleH * 0.85, sampleW * 0.64, 3);
+    // Draw spaced characters for unmistakable legibility as a stone mosaic
+    const label = 'STAN 71';
+    const cxMask = sampleW / 2;
+    const cyMask = sampleH * 0.52;
+    octx.strokeText(label, cxMask, cyMask);
+    octx.fillText(label, cxMask, cyMask);
+
+    // Subtle stone underline bar below STAN 71
+    const ruleW = sampleW * (isMobile ? 0.68 : 0.58);
+    octx.fillRect(cxMask - ruleW / 2, sampleH * 0.86, ruleW, isMobile ? 4 : 5);
 
     const data = octx.getImageData(0, 0, sampleW, sampleH).data;
     const pts = [];
-    const step = viewW < 640 ? 4 : 5;
+    const step = isMobile ? 4 : 5;
     const offsetX = (viewW - sampleW) / 2;
     const offsetY = (viewH - sampleH) / 2 - 14;
 
     for (let y = 0; y < sampleH; y += step) {
       for (let x = 0; x < sampleW; x += step) {
         const idx = (y * sampleW + x) * 4;
-        if (data[idx + 3] > 95) {
-          pts.push({ tx: offsetX + x, ty: offsetY + y });
+        if (data[idx + 3] > 85) {
+          // Small organic jitter so locked stones look hand-laid rather than a rigid pixel grid
+          const jx = (Math.random() - 0.5) * (step * 0.45);
+          const jy = (Math.random() - 0.5) * (step * 0.45);
+          pts.push({ tx: offsetX + x + jx, ty: offsetY + y + jy });
         }
       }
     }
 
-    // Palette of natural stone chips: basalt, slate, sandstone, travertine, antique gold vein
+    // Natural mineral stone tones: basalt, warm slate, sandstone, travertine, antique gold vein
     const rockPalette = [
-      { fill: '#47413a', hi: '#786e62' },
-      { fill: '#5f564b', hi: '#9c8f7e' },
-      { fill: '#8b7b66', hi: '#c9b89f' },
-      { fill: '#a99880', hi: '#e3d5be' },
-      { fill: '#c6a35f', hi: '#f4e4bd' } // mineral gold glint
+      { fill: '#574f46', hi: '#8d8173' },
+      { fill: '#75695b', hi: '#b4a591' },
+      { fill: '#9c8c76', hi: '#dacbb5' },
+      { fill: '#bca98e', hi: '#efe4d0' },
+      { fill: '#c6a35f', hi: '#f6e8c2' }
     ];
 
-    const maxShards = viewW < 640 ? 270 : 360;
+    const maxShards = isMobile ? 760 : 1150;
     const stride = Math.max(1, Math.floor(pts.length / maxShards));
     const list = [];
 
     for (let i = 0; i < pts.length; i += stride) {
       const p = pts[i];
-      const pal = rockPalette[Math.random() < 0.22 ? 4 : Math.floor(Math.random() * 4)];
-      const baseSize = 3.2 + Math.random() * 5.8;
+      const isGoldVein = Math.random() < 0.26;
+      const pal = rockPalette[isGoldVein ? 4 : Math.floor(Math.random() * 4)];
+      const baseSize = isMobile ? (2.5 + Math.random() * 2.2) : (3.1 + Math.random() * 2.9);
 
-      // Independent full-viewport X and Y orbital spread so mobile 390x844 uses 100% height!
-      const rx = (0.14 + Math.random() * 0.44) * viewW;
-      const ry = (0.14 + Math.random() * 0.44) * viewH;
+      // Independent full-viewport X and Y orbital spread so mobile 390x844 uses 100% height
+      const rx = (0.14 + Math.random() * 0.45) * viewW;
+      const ry = (0.14 + Math.random() * 0.45) * viewH;
 
       list.push({
         tx: p.tx,
@@ -111,24 +125,24 @@
         freqY: 0.75 + Math.random() * 1.15,
         phase: Math.random() * Math.PI * 2,
         rot: Math.random() * Math.PI * 2,
-        spin: (Math.random() - 0.5) * 3.2,
+        spin: (Math.random() - 0.5) * 3.0,
         verts: makeRockPolygon(baseSize),
         fill: pal.fill,
         hi: pal.hi,
-        delay: Math.random() * 0.26
+        delay: Math.random() * 0.24
       });
     }
 
     // Floating background mineral dust specks
     const dustList = [];
-    for (let j = 0; j < 65; j++) {
+    for (let j = 0; j < 70; j++) {
       dustList.push({
         x: Math.random() * viewW,
         y: Math.random() * viewH,
         vx: (Math.random() - 0.5) * 18,
         vy: -6 - Math.random() * 14,
         r: 0.8 + Math.random() * 1.6,
-        alpha: 0.14 + Math.random() * 0.28
+        alpha: 0.14 + Math.random() * 0.26
       });
     }
     dust = dustList;
@@ -155,6 +169,7 @@
     clearIntroTimers();
     if (!preloader) return;
     preloader.classList.add('is-sliding');
+    triggerAfterIntroFrames();
     introTimers.push(
       setTimeout(() => {
         preloader.classList.add('is-hidden');
@@ -182,7 +197,7 @@
     introTimers.push(setTimeout(() => preLabels[2] && preLabels[2].classList.add('is-in'), 1160));
 
     const tStart = performance.now();
-    let locked = false;
+    let subShown = false;
 
     function renderFrame(now) {
       const elapsed = now - tStart;
@@ -190,13 +205,13 @@
       const cx = w / 2;
       const cy = h / 2 - 12;
 
-      // Obsidian background with subtle warm radial center glow
+      // Obsidian background with warm ambient radial stone light
       ctx.globalAlpha = 1;
       ctx.fillStyle = '#0c0a07';
       ctx.fillRect(0, 0, w, h);
 
-      const glowGrad = ctx.createRadialGradient(cx, cy, 20, cx, cy, Math.max(w, h) * 0.52);
-      glowGrad.addColorStop(0, 'rgba(198, 163, 95, 0.09)');
+      const glowGrad = ctx.createRadialGradient(cx, cy, 20, cx, cy, Math.max(w, h) * 0.54);
+      glowGrad.addColorStop(0, 'rgba(198, 163, 95, 0.11)');
       glowGrad.addColorStop(1, 'rgba(12, 10, 7, 0)');
       ctx.fillStyle = glowGrad;
       ctx.fillRect(0, 0, w, h);
@@ -209,87 +224,85 @@
         ctx.beginPath();
         ctx.arc(dx, dy, d.r, 0, Math.PI * 2);
         ctx.fillStyle = '#dec177';
-        ctx.globalAlpha = d.alpha * (elapsed < 2500 ? 1 : Math.max(0.2, 1 - (elapsed - 2500) / 700));
+        ctx.globalAlpha = d.alpha;
         ctx.fill();
       }
 
-      // Draw polygonal stone shards assembling into "STAN 71"
-      const masterAlpha = elapsed < 2480 ? 1 : Math.max(0, 1 - (elapsed - 2480) / 520);
-      if (masterAlpha > 0.01) {
-        const entryAlpha = Math.min(1, elapsed / 420);
-
-        for (let i = 0; i < shards.length; i++) {
-          const s = shards[i];
-
-          // Weightless orbital stone drift across full viewport
-          const swirl = s.angle + tSec * s.orbitSpeed;
-          const breathe = 0.78 + 0.24 * Math.sin(tSec * 1.6 + s.phase);
-          const ox = cx + Math.cos(swirl * s.freqX) * s.rx * breathe;
-          const oy = cy + Math.sin(swirl * s.freqY + s.phase * 0.6) * s.ry * breathe;
-
-          // Convergence timeline: 1220ms -> 2320ms
-          const convStart = 1180 + s.delay * 780;
-          const convDur = 1040;
-          const rawC = Math.max(0, Math.min(1, (elapsed - convStart) / convDur));
-          const c = easeInOutExpo(rawC);
-
-          const x = ox + (s.tx - ox) * c;
-          const y = oy + (s.ty - oy) * c;
-          const scale = 1.15 - c * 0.62; // chips tighten into fine sculptural grain
-          const rot = s.rot + tSec * s.spin * (1 - c * 0.9);
-
-          ctx.save();
-          ctx.translate(x, y);
-          ctx.rotate(rot);
-          ctx.scale(scale, scale);
-          ctx.globalAlpha = entryAlpha * masterAlpha * (0.72 + 0.28 * c);
-
-          // Main faceted stone body
-          ctx.beginPath();
-          ctx.moveTo(s.verts[0].x, s.verts[0].y);
-          for (let v = 1; v < s.verts.length; v++) {
-            ctx.lineTo(s.verts[v].x, s.verts[v].y);
-          }
-          ctx.closePath();
-          ctx.fillStyle = s.fill;
-          ctx.fill();
-
-          // Chisel highlight edge (gives 3D rock volume)
-          ctx.beginPath();
-          ctx.moveTo(s.verts[0].x, s.verts[0].y);
-          ctx.lineTo(s.verts[1].x, s.verts[1].y);
-          if (s.verts[2]) ctx.lineTo(s.verts[2].x, s.verts[2].y);
-          ctx.strokeStyle = s.hi;
-          ctx.lineWidth = 0.9;
-          ctx.stroke();
-
-          ctx.restore();
-        }
+      // Compute sweeping architectural light wave across locked pebbles (2300ms..3200ms)
+      let beamX = -9999;
+      const beamActive = elapsed >= 2300 && elapsed <= 3250;
+      if (beamActive) {
+        const sp = easeOutQuint((elapsed - 2300) / 950);
+        beamX = cx - Math.min(360, w * 0.48) + sp * Math.min(720, w * 0.96);
       }
 
-      // Crossfade crisp gold-stone monogram lock
-      if (elapsed >= 2280 && !locked) {
-        locked = true;
+      // Render every stone — stays 100% pure stone mosaic all the way until curtain slides away!
+      const entryAlpha = Math.min(1, elapsed / 420);
+      for (let i = 0; i < shards.length; i++) {
+        const s = shards[i];
+
+        const swirl = s.angle + tSec * s.orbitSpeed;
+        const breathe = 0.78 + 0.24 * Math.sin(tSec * 1.6 + s.phase);
+        const ox = cx + Math.cos(swirl * s.freqX) * s.rx * breathe;
+        const oy = cy + Math.sin(swirl * s.freqY + s.phase * 0.6) * s.ry * breathe;
+
+        const convStart = 1120 + s.delay * 720;
+        const convDur = 1020;
+        const rawC = Math.max(0, Math.min(1, (elapsed - convStart) / convDur));
+        const c = easeInOutExpo(rawC);
+
+        const x = ox + (s.tx - ox) * c;
+        const y = oy + (s.ty - oy) * c;
+        // Larger tumbling rocks during flight, crisp tight pebbles when locked in the letters
+        const scale = 1.48 - c * 0.46;
+        const rot = s.rot + tSec * s.spin * (1 - c);
+
+        // Dynamic light-beam glint on each stone as the architectural light sweeps over STAN 71
+        let glint = 0;
+        if (beamActive && c > 0.92) {
+          const dist = Math.abs(x - beamX);
+          if (dist < 78) {
+            glint = 1 - dist / 78;
+          }
+        }
+
+        const cosR = Math.cos(rot) * scale;
+        const sinR = Math.sin(rot) * scale;
+        const verts = s.verts;
+
+        ctx.globalAlpha = entryAlpha * (0.76 + 0.24 * c);
+        ctx.beginPath();
+        ctx.moveTo(x + verts[0].x * cosR - verts[0].y * sinR, y + verts[0].x * sinR + verts[0].y * cosR);
+        for (let v = 1; v < verts.length; v++) {
+          ctx.lineTo(x + verts[v].x * cosR - verts[v].y * sinR, y + verts[v].x * sinR + verts[v].y * cosR);
+        }
+        ctx.closePath();
+        ctx.fillStyle = glint > 0.42 ? '#e6c983' : s.fill;
+        ctx.fill();
+
+        // Chisel facet highlight catches the sweeping spotlight
+        ctx.beginPath();
+        ctx.moveTo(x + verts[0].x * cosR - verts[0].y * sinR, y + verts[0].x * sinR + verts[0].y * cosR);
+        ctx.lineTo(x + verts[1].x * cosR - verts[1].y * sinR, y + verts[1].x * sinR + verts[1].y * cosR);
+        if (verts[2]) {
+          ctx.lineTo(x + verts[2].x * cosR - verts[2].y * sinR, y + verts[2].x * sinR + verts[2].y * cosR);
+        }
+        ctx.strokeStyle = glint > 0.25 ? '#fff3d6' : s.hi;
+        ctx.lineWidth = glint > 0.25 ? 1.35 : 0.85;
+        ctx.stroke();
+      }
+
+      // Reveal subtle artist subtitle right below the pebble lettering once stones lock
+      if (elapsed >= 2250 && !subShown) {
+        subShown = true;
         logoLock.classList.add('is-locked');
       }
 
-      // Diagonal grazing architectural light beam across the assembled stone logo
-      if (elapsed >= 2380 && elapsed <= 3050) {
-        const sp = easeOutQuint((elapsed - 2380) / 670);
-        const beamX = cx - 260 + sp * 520;
-        const grad = ctx.createLinearGradient(beamX - 70, cy - 90, beamX + 70, cy + 90);
-        grad.addColorStop(0, 'rgba(246, 235, 210, 0)');
-        grad.addColorStop(0.5, 'rgba(246, 235, 210, 0.22)');
-        grad.addColorStop(1, 'rgba(246, 235, 210, 0)');
-        ctx.globalAlpha = 1;
-        ctx.fillStyle = grad;
-        ctx.fillRect(cx - 280, cy - 110, 560, 220);
-      }
-
-      if (elapsed < 3220) {
+      if (elapsed < 3450) {
         rafId = requestAnimationFrame(renderFrame);
       } else {
         preloader.classList.add('is-sliding');
+        triggerAfterIntroFrames();
         introTimers.push(
           setTimeout(() => {
             preloader.classList.add('is-hidden');
@@ -686,4 +699,230 @@
   } else {
     revealEls.forEach((el) => el.classList.add('is-visible'));
   }
+  /* ========================================================================
+     7. STONE-PEBBLE ASSEMBLING FRAMES FOR KEY BLOCKS
+     ======================================================================== */
+  const stoneFrameControllers = [];
+
+  function initStoneFrame(el) {
+    const mode = el.getAttribute('data-stone-frame') || 'dark';
+    const triggerMode = el.getAttribute('data-stone-trigger') || 'scroll';
+    const pad = 14; // matches CSS inset: -14px
+    const fCanvas = document.createElement('canvas');
+    fCanvas.className = 'stone-frame-canvas';
+    fCanvas.setAttribute('aria-hidden', 'true');
+    el.appendChild(fCanvas);
+    const fCtx = fCanvas.getContext('2d');
+
+    const palettes = {
+      dark: [
+        { fill: '#4e473f', hi: '#8b8072' },
+        { fill: '#6d6255', hi: '#b1a18c' },
+        { fill: '#94836c', hi: '#d6c6ae' },
+        { fill: '#c6a35f', hi: '#f7e9c4' }
+      ],
+      light: [
+        { fill: '#6c6257', hi: '#a39685' },
+        { fill: '#8e806f', hi: '#c7b8a3' },
+        { fill: '#b3a189', hi: '#e3d7c3' },
+        { fill: '#b9934d', hi: '#f2deab' }
+      ]
+    };
+
+    const palList = palettes[mode] || palettes.dark;
+    let pebbles = [];
+    let w = 0;
+    let h = 0;
+    let animated = false;
+    let settled = false;
+    let frameRaf = null;
+
+    function buildPerimeterPebbles() {
+      const rect = el.getBoundingClientRect();
+      w = Math.max(40, Math.round(rect.width));
+      h = Math.max(40, Math.round(rect.height));
+      const cw = w + pad * 2;
+      const ch = h + pad * 2;
+
+      fCanvas.width = Math.floor(cw * dpr);
+      fCanvas.height = Math.floor(ch * dpr);
+      fCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const step = 11;
+      const list = [];
+      const totalPerim = (w + h) * 2;
+      let dist = 0;
+
+      function pushPebble(tx, ty, nx, ny, cornerBoost) {
+        const isGold = Math.random() < (cornerBoost ? 0.42 : 0.24);
+        const pal = palList[isGold ? 3 : Math.floor(Math.random() * 3)];
+        const radius = cornerBoost ? (3.4 + Math.random() * 2.2) : (2.3 + Math.random() * 1.9);
+        const scatter = 34 + Math.random() * 54;
+        const tangentJitter = (Math.random() - 0.5) * 32;
+
+        list.push({
+          tx: tx + pad + (Math.random() - 0.5) * 2.4,
+          ty: ty + pad + (Math.random() - 0.5) * 2.4,
+          sx: tx + pad + nx * scatter + (-ny) * tangentJitter,
+          sy: ty + pad + ny * scatter + nx * tangentJitter,
+          rot: Math.random() * Math.PI * 2,
+          spin: (Math.random() - 0.5) * 4.5,
+          verts: makeRockPolygon(radius),
+          fill: pal.fill,
+          hi: pal.hi,
+          order: dist / totalPerim
+        });
+      }
+
+      // Top edge
+      for (let x = 0; x <= w; x += step) {
+        pushPebble(x, 0, 0, -1, x < 24 || x > w - 24);
+        dist += step;
+      }
+      // Right edge
+      for (let y = step; y <= h; y += step) {
+        pushPebble(w, y, 1, 0, y < 24 || y > h - 24);
+        dist += step;
+      }
+      // Bottom edge
+      for (let x = w - step; x >= 0; x -= step) {
+        pushPebble(x, h, 0, 1, x < 24 || x > w - 24);
+        dist += step;
+      }
+      // Left edge
+      for (let y = h - step; y > 0; y -= step) {
+        pushPebble(0, y, -1, 0, y < 24 || y > h - 24);
+        dist += step;
+      }
+
+      pebbles = list;
+    }
+
+    function drawFrameAt(progressElapsed, instant) {
+      const cw = w + pad * 2;
+      const ch = h + pad * 2;
+      fCtx.clearRect(0, 0, cw, ch);
+
+      for (let i = 0; i < pebbles.length; i++) {
+        const p = pebbles[i];
+        let c = 1;
+        let glint = 0;
+
+        if (!instant) {
+          const delay = p.order * 480;
+          const dur = 760;
+          const raw = Math.max(0, Math.min(1, (progressElapsed - delay) / dur));
+          c = easeOutQuint(raw);
+          if (raw > 0.72 && raw < 1) {
+            glint = Math.sin(((raw - 0.72) / 0.28) * Math.PI);
+          }
+        }
+
+        if (c <= 0.01) continue;
+
+        const x = p.sx + (p.tx - p.sx) * c;
+        const y = p.sy + (p.ty - p.sy) * c;
+        const rot = p.rot + (1 - c) * p.spin;
+        const scale = 1.35 - c * 0.35;
+        const cosR = Math.cos(rot) * scale;
+        const sinR = Math.sin(rot) * scale;
+        const verts = p.verts;
+
+        fCtx.globalAlpha = Math.min(1, c * 1.25);
+        fCtx.beginPath();
+        fCtx.moveTo(x + verts[0].x * cosR - verts[0].y * sinR, y + verts[0].x * sinR + verts[0].y * cosR);
+        for (let v = 1; v < verts.length; v++) {
+          fCtx.lineTo(x + verts[v].x * cosR - verts[v].y * sinR, y + verts[v].x * sinR + verts[v].y * cosR);
+        }
+        fCtx.closePath();
+        fCtx.fillStyle = glint > 0.55 ? '#e4c780' : p.fill;
+        fCtx.fill();
+
+        fCtx.beginPath();
+        fCtx.moveTo(x + verts[0].x * cosR - verts[0].y * sinR, y + verts[0].x * sinR + verts[0].y * cosR);
+        fCtx.lineTo(x + verts[1].x * cosR - verts[1].y * sinR, y + verts[1].x * sinR + verts[1].y * cosR);
+        fCtx.strokeStyle = glint > 0.35 ? '#fff3d6' : p.hi;
+        fCtx.lineWidth = 0.85;
+        fCtx.stroke();
+      }
+      fCtx.globalAlpha = 1;
+    }
+
+    function playAssemble(force) {
+      if (animated && !force) return;
+      animated = true;
+      if (frameRaf) cancelAnimationFrame(frameRaf);
+      buildPerimeterPebbles();
+
+      if (reducedMotion) {
+        settled = true;
+        drawFrameAt(2000, true);
+        return;
+      }
+
+      const start = performance.now();
+      function stepAnim(now) {
+        const elap = now - start;
+        drawFrameAt(elap, false);
+        if (elap < 1320) {
+          frameRaf = requestAnimationFrame(stepAnim);
+        } else {
+          settled = true;
+          drawFrameAt(2000, true);
+        }
+      }
+      frameRaf = requestAnimationFrame(stepAnim);
+    }
+
+    function onResize() {
+      if (settled) {
+        buildPerimeterPebbles();
+        drawFrameAt(2000, true);
+      }
+    }
+
+    const ctrl = { el, triggerMode, playAssemble, onResize };
+    stoneFrameControllers.push(ctrl);
+
+    if (triggerMode === 'scroll') {
+      if ('IntersectionObserver' in window && !reducedMotion) {
+        const fio = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                playAssemble(false);
+                fio.unobserve(el);
+              }
+            });
+          },
+          { threshold: 0.16 }
+        );
+        fio.observe(el);
+      } else {
+        playAssemble(false);
+      }
+    }
+  }
+
+  function triggerAfterIntroFrames() {
+    stoneFrameControllers.forEach((c) => {
+      if (c.triggerMode === 'after-intro') {
+        setTimeout(() => c.playAssemble(true), 420);
+      }
+    });
+  }
+
+  document.querySelectorAll('[data-stone-frame]').forEach(initStoneFrame);
+
+  if (reducedMotion) {
+    triggerAfterIntroFrames();
+  }
+
+  let resizeTimer = null;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      stoneFrameControllers.forEach((c) => c.onResize());
+    }, 180);
+  });
 })();
