@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STAN 71, мастерская декоративной штукатурки, скалы и барельефов в Минске</title>
+  <meta name="description" content="Авторский декор стен в Минске от художника Михаила Громыко (STAN 71): имитация скалы, декоративная штукатурка, кирпич, барельефы, интерьерные картины и печатный бетон." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Stone-Shard Preloader Curtain -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <canvas class="preloader-canvas" id="rockCanvas"></canvas>
+    <button type="button" class="preloader-skip" id="skipPreloader">Пропустить</button>
+
+    <div class="preloader-logo-lock" id="logoLock">
+      <svg class="preloader-svg" viewBox="0 0 480 156" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="STAN 71">
+        <defs>
+          <linearGradient id="stoneGold" x1="0%" y1="0%" x2="100%" y2="25%">
+            <stop offset="0%" stop-color="#c6a35f" />
+            <stop offset="48%" stop-color="#f6ebd2" />
+            <stop offset="100%" stop-color="#b8924d" />
+          </linearGradient>
+        </defs>
+        <line x1="126" y1="22" x2="354" y2="22" stroke="url(#stoneGold)" stroke-width="1" opacity="0.55" />
+        <polygon points="240,16 246,22 240,28 234,22" fill="url(#stoneGold)" />
+        <text x="240" y="102" text-anchor="middle" fill="url(#stoneGold)" font-family="'Cormorant Garamond', Georgia, serif" font-weight="500" font-size="82" letter-spacing="8">STAN 71</text>
+        <line x1="94" y1="130" x2="386" y2="130" stroke="url(#stoneGold)" stroke-width="1" opacity="0.5" />
+      </svg>
+      <div class="preloader-sub">мастерская фактур Михаила Громыко</div>
+    </div>
+
+    <div class="preloader-labels" id="preloaderLabels">
+      <span>Декоративная штукатурка</span>
+      <span>Скала и барельефы</span>
+      <span>Минск</span>
+    </div>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#hero" class="brand-mark" aria-label="STAN 71, на главную">
+        <span class="brand-monogram">STAN 71</span>
+        <span class="brand-city">Минск</span>
+      </a>
+
+      <nav aria-label="Основная навигация">
+        <ul class="nav-links">
+          <li><a href="#directions">Направления</a></li>
+          <li><a href="#finishes">Техники</a></li>
+          <li><a href="#gallery">Работы</a></li>
+          <li><a href="#calculator">Расчёт</a></li>
+          <li><a href="#artist">О художнике</a></li>
+          <li><a href="#contacts">Контакты</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="tel:+375445710846" class="header-phone">+375 (44) 571-08-46</a>
+        <button type="button" class="btn-replay-mini" data-replay-intro>Повторить интро</button>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Открыть меню" aria-expanded="false">
+          <svg width="20" height="14" viewBox="0 0 20 14" fill="none" aria-hidden="true">
+            <line x1="0" y1="1" x2="20" y2="1" stroke="currentColor" stroke-width="1.5" />
+            <line x1="0" y1="7" x2="20" y2="7" stroke="currentColor" stroke-width="1.5" />
+            <line x1="0" y1="13" x2="20" y2="13" stroke="currentColor" stroke-width="1.5" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Overlay -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <button type="button" class="mobile-menu-close" id="menuClose" aria-label="Закрыть меню">&times;</button>
+    <a href="#directions" class="mobile-nav-link">Направления</a>
+    <a href="#finishes" class="mobile-nav-link">Техники и фактуры</a>
+    <a href="#gallery" class="mobile-nav-link">Портфолио работ</a>
+    <a href="#calculator" class="mobile-nav-link">Расчёт стоимости</a>
+    <a href="#artist" class="mobile-nav-link">О художнике</a>
+    <a href="#contacts" class="mobile-nav-link">Контакты</a>
+    <div class="mobile-menu-meta">
+      <a href="tel:+375445710846" class="btn btn-gold">+375 (44) 571-08-46</a>
+      <button type="button" class="btn btn-outline-gold" data-replay-intro>Повторить интро из камня</button>
+    </div>
+  </div>
+
+  <main>
+    <!-- 1. Hero Section (Dark Textured Plaster + Sculpted Rock Stage) -->
+    <section class="hero" id="hero">
+      <div class="hero-backdrop" aria-hidden="true">
+        <img
+          class="hero-texture-img"
+          src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Red_marble_quarry_Cava_Buscada_-_Erto_e_Casso%2C_Pordenone%2C_Friuli-Venezia_Giulia%2C_Italy_-_2021-09-27.jpg/1920px-Red_marble_quarry_Cava_Buscada_-_Erto_e_Casso%2C_Pordenone%2C_Friuli-Venezia_Giulia%2C_Italy_-_2021-09-27.jpg"
+          alt=""
+          loading="eager"
+        />
+        <div class="hero-vignette"></div>
+      </div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1 class="hero-title">
+            Авторский декор стен,
+            <span class="hero-title-accent">скала и барельефы</span>
+          </h1>
+          <p class="hero-lead">
+            Мастерская Михаила Громыко в Минске. Рельефный камень, декоративная штукатурка, имитация кирпича и интерьерные картины ручной работы, напрямую от художника.
+          </p>
+          <div class="hero-actions">
+            <a href="#calculator" class="btn btn-gold">Рассчитать стоимость</a>
+            <a href="#gallery" class="btn btn-outline-gold">Смотреть работы</a>
+            <button type="button" class="btn btn-outline-gold" data-replay-intro>Повторить интро</button>
+          </div>
+
+          <div class="hero-facts">
+            <div>
+              <span class="hero-fact-title">220+ работ</span>
+              <span class="hero-fact-desc">в портфолио и ленте @71stan</span>
+            </div>
+            <div>
+              <span class="hero-fact-title">Образец до старта</span>
+              <span class="hero-fact-desc">выкрас фактуры под свет комнаты</span>
+            </div>
+            <div>
+              <span class="hero-fact-title">Минск и область</span>
+              <span class="hero-fact-desc">выезд на замер в ЖК «Минск Мир»</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-frame-main">
+            <img src="./img/mikhail_rock_face.jpg" alt="Объёмный каменный барельеф ручной работы STAN 71" />
+            <div class="hero-frame-caption">
+              <strong>Рельефная скала и барельеф</strong>
+              <span>Ручная лепка, послойная роспись и защитный лак</span>
+            </div>
+          </div>
+          <div class="hero-inset-card" aria-hidden="true">
+            <img src="./img/mikhail_hands_relief.jpg" alt="" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Limewash Crafts Marquee -->
+    <div class="marquee-band" aria-hidden="true">
+      <div class="marquee-track">
+        <span class="marquee-item">Рельеф «Скала» <span class="marquee-diamond">✦</span></span>
+        <span class="marquee-item">Декоративная штукатурка <span class="marquee-diamond">✦</span></span>
+        <span class="marquee-item">Имитация кирпича <span class="marquee-diamond">✦</span></span>
+        <span class="marquee-item">Имитация дерева и камня <span class="marquee-diamond">✦</span></span>
+        <span class="marquee-item">Мазанка <span class="marquee-diamond">✦</span></span>
+        <span class="marquee-item">Барельефы и скульптура <span class="marquee-diamond">✦</span></span>
+        <span class="marquee-item">Интерьерная картина <span class="marquee-diamond">✦</span></span>
+        <span class="marquee-item">Печатный бетон <span class="marquee-diamond">✦</span></span>
+        <span class="marquee-item">Реставрация <span class="marquee-diamond">✦</span></span>
+        <span class="marquee-item">Рельеф «Скала» <span class="marquee-diamond">✦</span></span>
+        <span class="marquee-item">Декоративная штукатурка <span class="marquee-diamond">✦</span></span>
+        <span class="marquee-item">Имитация кирпича <span class="marquee-diamond">✦</span></span>
+        <span class="marquee-item">Имитация дерева и камня <span class="marquee-diamond">✦</span></span>
+        <span class="marquee-item">Мазанка <span class="marquee-diamond">✦</span></span>
+        <span class="marquee-item">Барельефы и скульптура <span class="marquee-diamond">✦</span></span>
+        <span class="marquee-item">Интерьерная картина <span class="marquee-diamond">✦</span></span>
+        <span class="marquee-item">Печатный бетон <span class="marquee-diamond">✦</span></span>
+        <span class="marquee-item">Реставрация <span class="marquee-diamond">✦</span></span>
+      </div>
+    </div>
+
+    <!-- 2. Brand Statement & 3 Core Directions (Warm Ivory) -->
+    <section class="section-ivory" id="directions">
+      <div class="container">
+        <div class="statement-block reveal">
+          <p class="statement-quote">
+            Живые минеральные стены, которые меняются в свете дня и делают интерьер неповторимым.
+          </p>
+          <div class="statement-rule" aria-hidden="true"></div>
+        </div>
+
+        <div class="section-head reveal">
+          <div>
+            <div class="ornament-rule">Основные направления</div>
+            <h2 class="section-title">Три способа задать характер стенам</h2>
+          </div>
+          <p class="section-sub">
+            Каждое покрытие наносится вручную без шаблонных панелей. Нажмите на карточку, чтобы увидеть детали техники и расчёт.
+          </p>
+        </div>
+
+        <div class="directions-grid">
+          <article class="direction-card reveal" data-open-finish="0" tabindex="0" role="button">
+            <img src="./img/mikhail_rock_cliff.jpg" alt="Фактура дикой скалы и камня в интерьере" loading="lazy" />
+            <div class="direction-content">
+              <span class="direction-num">01</span>
+              <h3>Скала и декоративная штукатурка</h3>
+              <p>Глубокий объём горной породы, мазанка, травертин и минеральные покрытия для гостиных, спален и ТВ-зон.</p>
+              <span class="direction-action">Подробнее о технике</span>
+            </div>
+          </article>
+
+          <article class="direction-card reveal" data-open-finish="2" tabindex="0" role="button">
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Pinacoteca_de_S%C3%A3o_Paulo_6.jpg/1280px-Pinacoteca_de_S%C3%A3o_Paulo_6.jpg"
+              alt="Имитация кирпича в интерьере с тёплым светом"
+              loading="lazy"
+            />
+            <div class="direction-content">
+              <span class="direction-num">02</span>
+              <h3>Имитация кирпича и дерева</h3>
+              <p>Ручная формовка швов и художественная тонировка для прихожих, колонн, лофтов и каминных порталов.</p>
+              <span class="direction-action">Подробнее о технике</span>
+            </div>
+          </article>
+
+          <article class="direction-card reveal" data-open-finish="3" tabindex="0" role="button">
+            <img src="./img/mikhail_hands_relief.jpg" alt="Объёмный гипсовый барельеф на стене" loading="lazy" />
+            <div class="direction-content">
+              <span class="direction-num">03</span>
+              <h3>Барельефы, скульптура и картины</h3>
+              <p>Объёмная настенная лепка и авторская живопись, подобранные в точную палитру вашей комнаты.</p>
+              <span class="direction-action">Подробнее о технике</span>
+            </div>
+          </article>
+        </div>
+
+        <p class="extra-note reveal">
+          Дополнительные направления мастерской: печатный бетон для террас и садовых дорожек, художественная реставрация поверхностей и инженерная подготовка стен под сложный рельеф.
+        </p>
+      </div>
+    </section>
+
+    <!-- 3. Interactive Finishes Directory (Warm Limewash + Slide-Over Drawer) -->
+    <section class="section-limewash" id="finishes">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="ornament-rule">Каталог фактур</div>
+            <h2 class="section-title">Востребованные техники</h2>
+          </div>
+          <p class="section-sub">
+            Нажмите на любую строку, чтобы открыть карточку фактуры с рекомендациями по комнатам, палитрой и сроками.
+          </p>
+        </div>
+
+        <div class="finishes-list reveal" id="finishesList">
+          <button type="button" class="finish-row" data-open-finish="0">
+            <span class="finish-index">01</span>
+            <span class="finish-name">Рельеф «Скала» и дикий камень</span>
+            <span class="finish-meta">глубокий объём, архитектурная подсветка</span>
+            <span class="finish-plus" aria-hidden="true">+</span>
+          </button>
+          <button type="button" class="finish-row" data-open-finish="1">
+            <span class="finish-index">02</span>
+            <span class="finish-name">Декоративная штукатурка и мазанка</span>
+            <span class="finish-meta">тактильные стены без стыков и швов</span>
+            <span class="finish-plus" aria-hidden="true">+</span>
+          </button>
+          <button type="button" class="finish-row" data-open-finish="2">
+            <span class="finish-index">03</span>
+            <span class="finish-name">Имитация кирпича и старой доски</span>
+            <span class="finish-meta">ручная резьба, любая палитра тонировки</span>
+            <span class="finish-plus" aria-hidden="true">+</span>
+          </button>
+          <button type="button" class="finish-row" data-open-finish="3">
+            <span class="finish-index">04</span>
+            <span class="finish-name">Барельефы и настенная скульптура</span>
+            <span class="finish-meta">единственный экземпляр по вашему эскизу</span>
+            <span class="finish-plus" aria-hidden="true">+</span>
+          </button>
+          <button type="button" class="finish-row" data-open-finish="4">
+            <span class="finish-index">05</span>
+            <span class="finish-name">Интерьерные картины и живопись</span>
+            <span class="finish-meta">фактурный мастихин и классическое масло</span>
+            <span class="finish-plus" aria-hidden="true">+</span>
+          </button>
+          <button type="button" class="finish-row" data-open-finish="5">
+            <span class="finish-index">06</span>
+            <span class="finish-name">Печатный бетон и реставрация</span>
+            <span class="finish-meta">террасы, дорожки, восстановление декора</span>
+            <span class="finish-plus" aria-hidden="true">+</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Project Gallery (Deep Warm Umber Dark Band) -->
+    <section class="section-dark" id="gallery">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="ornament-rule">Портфолио фактур</div>
+            <h2 class="section-title">Примеры работ и поверхностей</h2>
+          </div>
+          <p class="section-sub">
+            Сюда подставляются лучшие кадры реализованных объектов из архива STAN 71 с фильтром по техникам и просмотром на весь экран.
+          </p>
+        </div>
+
+        <div class="gallery-filters reveal" role="tablist" aria-label="Фильтр работ">
+          <button type="button" class="filter-btn is-active" data-filter="all">Все работы</button>
+          <button type="button" class="filter-btn" data-filter="rock">Скала и камень</button>
+          <button type="button" class="filter-btn" data-filter="plaster">Штукатурка и кирпич</button>
+          <button type="button" class="filter-btn" data-filter="art">Барельефы и картины</button>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid">
+          <button type="button" class="gallery-card reveal" data-cat="art" data-index="0">
+            <div class="gallery-thumb">
+              <img src="./img/mikhail_rock_face.jpg" alt="Скульптурный каменный барельеф лица" loading="lazy" />
+            </div>
+            <div class="gallery-caption">
+              <span class="gallery-cat">Барельеф и камень</span>
+              <h3 class="gallery-title">Скульптурный рельеф в трещинах камня</h3>
+            </div>
+          </button>
+
+          <button type="button" class="gallery-card reveal" data-cat="rock" data-index="1">
+            <div class="gallery-thumb">
+              <img src="./img/mikhail_layered_stone.jpg" alt="Слоистая фактура светлой скалы" loading="lazy" />
+            </div>
+            <div class="gallery-caption">
+              <span class="gallery-cat">Скала</span>
+              <h3 class="gallery-title">Тёплая слоистая скала для гостиной</h3>
+            </div>
+          </button>
+
+          <button type="button" class="gallery-card reveal" data-cat="art" data-index="2">
+            <div class="gallery-thumb">
+              <img src="./img/mikhail_hands_relief.jpg" alt="Барельеф рук в гипсовой пластике" loading="lazy" />
+            </div>
+            <div class="gallery-caption">
+              <span class="gallery-cat">Барельеф</span>
+              <h3 class="gallery-title">Объёмная пластика рук на светлой стене</h3>
+            </div>
+          </button>
+
+          <button type="button" class="gallery-card reveal" data-cat="rock" data-index="3">
+            <div class="gallery-thumb">
+              <img src="./img/mikhail_rock_cliff.jpg" alt="Глубокий скол породы дикого камня" loading="lazy" />
+            </div>
+            <div class="gallery-caption">
+              <span class="gallery-cat">Дикий камень</span>
+              <h3 class="gallery-title">Колотый рельеф с контрастной тонировкой</h3>
+            </div>
+          </button>
+
+          <button type="button" class="gallery-card reveal" data-cat="plaster" data-index="4">
+            <div class="gallery-thumb">
+              <img src="./img/mikhail_plaster_warm.jpg" alt="Тёплая мраморная декоративная штукатурка" loading="lazy" />
+            </div>
+            <div class="gallery-caption">
+              <span class="gallery-cat">Декоративная штукатурка</span>
+              <h3 class="gallery-title">Мягкие переливы песчаника и известняка</h3>
+            </div>
+          </button>
+
+          <button type="button" class="gallery-card reveal" data-cat="plaster" data-index="5">
+            <div class="gallery-thumb">
+              <img
+                src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Old_brickwork._Red_brick.jpg/1280px-Old_brickwork._Red_brick.jpg"
+                alt="Фактурная кладка состаренного кирпича"
+                loading="lazy"
+              />
+            </div>
+            <div class="gallery-caption">
+              <span class="gallery-cat">Имитация кирпича</span>
+              <h3 class="gallery-title">Состаренный лофт-кирпич ручной формовки</h3>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Interactive Estimate Calculator & Sample Honesty Block (Obsidian Ink) -->
+    <section class="section-obsidian" id="calculator">
+      <div class="container calc-layout">
+        <div class="reveal">
+          <div class="ornament-rule">Ориентировочный расчёт</div>
+          <h2 class="section-title">Узнайте сроки и бюджет за минуту</h2>
+          <p class="section-sub" style="margin-top: 16px;">
+            Выберите технику, примерную площадь стены и район. Я посмотрю задачу, подскажу по материалам и назову точную стоимость без скрытых доплат.
+          </p>
+
+          <div class="sample-box">
+            <h3>Пробный выкрас перед началом работ</h3>
+            <p>
+              Декоративная штукатурка и рельеф ведут себя по-разному при дневном свете и тёплой вечерней подсветке. Перед стартом я делаю образец фактуры и оттенка, чтобы вы заранее увидели итоговый тон прямо в своей квартире.
+            </p>
+          </div>
+        </div>
+
+        <form class="calc-panel reveal" id="calcForm">
+          <div class="calc-group">
+            <div class="calc-label">
+              <span>1. Выберите технику</span>
+            </div>
+            <div class="calc-options" id="calcTechOptions">
+              <button type="button" class="calc-opt is-selected" data-tech="Рельеф Скала" data-min="110" data-max="190" data-days="от 3 до 5 дней">Рельеф Скала</button>
+              <button type="button" class="calc-opt" data-tech="Декоративная штукатурка" data-min="45" data-max="95" data-days="от 2 до 4 дней">Декоративная штукатурка</button>
+              <button type="button" class="calc-opt" data-tech="Имитация кирпича и дерева" data-min="60" data-max="115" data-days="от 2 до 4 дней">Кирпич и дерево</button>
+              <button type="button" class="calc-opt" data-tech="Барельеф и скульптура" data-min="160" data-max="320" data-days="от 4 до 8 дней">Барельеф</button>
+              <button type="button" class="calc-opt" data-tech="Интерьерная картина" data-min="280" data-max="650" data-days="от 5 до 10 дней" data-flat="1">Интерьерная картина</button>
+              <button type="button" class="calc-opt" data-tech="Печатный бетон" data-min="75" data-max="140" data-days="от 3 до 6 дней">Печатный бетон</button>
+            </div>
+          </div>
+
+          <div class="calc-group" id="areaGroup">
+            <div class="calc-label">
+              <span>2. Примерная площадь поверхности</span>
+              <strong id="areaOutput">12 м²</strong>
+            </div>
+            <input type="range" class="calc-slider" id="areaSlider" min="2" max="60" value="12" aria-label="Площадь поверхности в квадратных метрах" />
+          </div>
+
+          <div class="calc-group">
+            <div class="calc-label">
+              <span>3. Где находится объект</span>
+            </div>
+            <div class="calc-locs" id="calcLocations">
+              <button type="button" class="calc-loc is-selected" data-loc="ЖК Минск Мир">ЖК Минск Мир</button>
+              <button type="button" class="calc-loc" data-loc="Минск">Минск</button>
+              <button type="button" class="calc-loc" data-loc="Минская область">Минская область</button>
+            </div>
+          </div>
+
+          <div class="calc-result">
+            <div>
+              <span class="calc-res-label">Ориентировочный срок</span>
+              <span class="calc-res-val" id="resDays">от 3 до 5 дней</span>
+            </div>
+            <div>
+              <span class="calc-res-label">Формат оценки</span>
+              <span class="calc-res-val" id="resPrice">от 1 320 BYN</span>
+            </div>
+          </div>
+
+          <div class="calc-inputs">
+            <input type="text" class="calc-input" id="clientName" placeholder="Ваше имя" autocomplete="name" />
+            <input type="tel" class="calc-input" id="clientPhone" placeholder="+375 (__) ___-__-__" autocomplete="tel" />
+          </div>
+
+          <button type="submit" class="btn btn-gold" style="width: 100%;">Получить точный расчёт от мастера</button>
+          <div class="calc-feedback" id="calcFeedback" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 6. About Artist + 4 Stages + FAQ (Warm Ivory) -->
+    <section class="section-ivory" id="artist">
+      <div class="container">
+        <div class="artist-grid">
+          <div class="artist-collage reveal">
+            <div class="artist-photo-main">
+              <img
+                src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Chris_OMoore_painting_at_easel_2023.jpg/1280px-Chris_OMoore_painting_at_easel_2023.jpg"
+                alt="Художественная мастерская и живопись"
+                loading="lazy"
+              />
+            </div>
+            <div class="artist-photo-inset">
+              <img src="./img/mikhail_dark_rock.jpg" alt="Фрагмент объёмной скалы ручной работы" loading="lazy" />
+            </div>
+          </div>
+
+          <div class="reveal">
+            <div class="ornament-rule">О художнике</div>
+            <h2 class="section-title">Взгляд художника, а не шаблонный ремонт</h2>
+            <blockquote class="artist-quote">
+              «Стена-скала или барельеф работают только тогда, когда в них есть правильная тень, композиция и живой цвет. Я веду каждый объект лично: от пробного образца до финального защитного слоя.»
+            </blockquote>
+            <div class="artist-sig">Михаил Громыко, мастерская STAN 71 (Минск)</div>
+            <p class="section-sub">
+              Помимо интерьерного декора, Михаил занимается станковой живописью и скульптурой: в мае 2026 года в Минске прошла его персональная выставка картин «Вдохновение». Художественная база позволяет точно попадать в оттенок, свет и масштаб комнаты.
+            </p>
+          </div>
+        </div>
+
+        <div class="process-grid reveal">
+          <div class="process-step">
+            <span class="process-num">01</span>
+            <h3>Фото стены и задача</h3>
+            <p>Присылаете фото комнаты или дизайн-проект, обсуждаем фактуру и бюджет.</p>
+          </div>
+          <div class="process-step">
+            <span class="process-num">02</span>
+            <h3>Замер и выкрас</h3>
+            <p>Приезжаю на объект, согласуем глубину рельефа и образец оттенка под ваш свет.</p>
+          </div>
+          <div class="process-step">
+            <span class="process-num">03</span>
+            <h3>Ручная работа</h3>
+            <p>Аккуратно укрываю полы и мебель, формирую рельеф и расписываю послойно.</p>
+          </div>
+          <div class="process-step">
+            <span class="process-num">04</span>
+            <h3>Защита и сдача</h3>
+            <p>Покрываю лаком или воском от пыли и влаги, передаю готовую стену.</p>
+          </div>
+        </div>
+
+        <div class="section-head reveal" style="margin-bottom: 28px;">
+          <div>
+            <div class="ornament-rule">Перед заказом</div>
+            <h2 class="section-title">Частые вопросы</h2>
+          </div>
+          <p class="section-sub">Коротко и честно о подготовке стен, уходе и сроках.</p>
+        </div>
+
+        <div class="faq-wrap reveal" id="faqList">
+          <div class="faq-item is-open">
+            <button type="button" class="faq-trigger" aria-expanded="true">
+              <span>Нужно ли идеально выравнивать стену под «Скалу» или кирпич?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              Под глубокий рельеф «Скала» или фактурный кирпич финишная шпаклёвка «под покраску» не требуется. Достаточно прочного, загрунтованного основания без осыпающихся слоёв. Это часто экономит заметную часть бюджета на черновом ремонте.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Можно ли протирать декоративную штукатурку и скалу?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              Да. Финишная поверхность закрывается защитным матовым лаком или воском. Покрытие не пылит, спокойно переносит сухую и бережную влажную уборку и подходит даже для прихожих и кухонь.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Сколько времени занимает создание акцентной стены?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              Декоративная штукатурка или имитация кирпича на одну стену обычно занимает 2–4 дня с учётом просушки слоёв. Объёмная скала или барельеф требуют от 3 до 7 дней в зависимости от площади и детализации.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Выезжаете ли на объекты в ЖК «Минск Мир» и за МКАД?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              Да, работаю по всему Минску, регулярно бываю на объектах в «Минск Мире», а также выезжаю в частные дома по Минской области.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. Footer (Dark Textured #0e0e10) -->
+  <footer class="site-footer" id="contacts">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <div class="footer-brand-title">STAN 71</div>
+          <p class="footer-desc">
+            Мастерская декоративных покрытий, скульптурных барельефов и интерьерной живописи Михаила Громыко в Минске.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Разделы</h3>
+          <ul class="footer-list">
+            <li><a href="#directions">Направления</a></li>
+            <li><a href="#finishes">Каталог техник</a></li>
+            <li><a href="#gallery">Портфолио работ</a></li>
+            <li><a href="#calculator">Расчёт стоимости</a></li>
+            <li><a href="#artist">О художнике и FAQ</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Связаться напрямую</h3>
+          <a href="tel:+375445710846" class="footer-phone-big">+375 (44) 571-08-46</a>
+          <div style="font-size: 14px; color: var(--ink-light-muted);">Минск, ЖК «Минск Мир» и область</div>
+          <div class="footer-socials">
+            <a href="https://www.instagram.com/71stan/" target="_blank" rel="noopener noreferrer" class="btn btn-outline-gold" style="min-height: 42px; padding: 0 18px;">Instagram @71stan</a>
+            <a href="tel:+375445710846" class="btn btn-gold" style="min-height: 42px; padding: 0 18px;">Позвонить</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>STAN 71, Михаил Громыко, Минск</span>
+        <span class="footer-credits">
+          Фотографии в демо: архив мастера,
+          <a href="https://commons.wikimedia.org/wiki/File:Red_marble_quarry_Cava_Buscada_-_Erto_e_Casso,_Pordenone,_Friuli-Venezia_Giulia,_Italy_-_2021-09-27.jpg" target="_blank" rel="noopener noreferrer">Mænsard vokser</a>,
+          <a href="https://commons.wikimedia.org/wiki/File:Pinacoteca_de_S%C3%A3o_Paulo_6.jpg" target="_blank" rel="noopener noreferrer">Wilfredor</a>,
+          <a href="https://commons.wikimedia.org/wiki/File:Old_brickwork._Red_brick.jpg" target="_blank" rel="noopener noreferrer">Dmitry Makeev</a>,
+          <a href="https://commons.wikimedia.org/wiki/File:Chris_OMoore_painting_at_easel_2023.jpg" target="_blank" rel="noopener noreferrer">Comoore</a>
+        </span>
+        <button type="button" class="btn-replay-mini" data-replay-intro>Повторить интро</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Zavoré-style Slide-Over Finish Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
+  <aside class="finish-drawer" id="finishDrawer" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="drawer-header">
+      <span class="drawer-step" id="drawerStep">Техника 01 из 06</span>
+      <button type="button" class="drawer-close" id="drawerClose" aria-label="Закрыть карточку техники">&times;</button>
+    </div>
+    <div class="drawer-media">
+      <img id="drawerImg" src="./img/mikhail_rock_cliff.jpg" alt="" />
+    </div>
+    <div class="drawer-body">
+      <h3 id="drawerTitle">Рельеф «Скала» и дикий камень</h3>
+      <p id="drawerDesc"></p>
+
+      <div>
+        <div class="drawer-spec-label" style="margin-bottom: 8px;">Куда подходит лучше всего</div>
+        <div class="drawer-tags" id="drawerTags"></div>
+      </div>
+
+      <div>
+        <div class="drawer-spec-label" style="margin-bottom: 8px;">Популярные оттенки камня</div>
+        <div class="drawer-swatches" id="drawerSwatches"></div>
+      </div>
+
+      <div class="drawer-specs">
+        <div>
+          <span class="drawer-spec-label">Срок выполнения</span>
+          <span class="drawer-spec-value" id="drawerDays">3–5 дней</span>
+        </div>
+        <div>
+          <span class="drawer-spec-label">Ориентир стоимости</span>
+          <span class="drawer-spec-value" id="drawerPrice">от 110 BYN / м²</span>
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-dark" id="drawerCalcBtn" style="width: 100%;">Рассчитать эту технику</button>
+
+      <div class="drawer-footer-nav">
+        <button type="button" class="btn btn-ghost-dark" id="drawerPrev" style="min-height: 40px; padding: 0 16px;">Предыдущая</button>
+        <button type="button" class="btn btn-ghost-dark" id="drawerNext" style="min-height: 40px; padding: 0 16px;">Следующая</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Full-Screen Lightbox -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Просмотр работы">
+    <div class="lightbox-inner">
+      <div class="lightbox-media">
+        <img id="lightboxImg" src="./img/mikhail_rock_face.jpg" alt="Скульптурный каменный барельеф" />
+      </div>
+      <div class="lightbox-bar">
+        <div class="lightbox-caption">
+          <h4 id="lightboxTitle"></h4>
+          <p id="lightboxSub"></p>
+        </div>
+        <div class="lightbox-controls">
+          <button type="button" class="lightbox-btn" id="lbPrev" aria-label="Предыдущее фото">Назад</button>
+          <button type="button" class="lightbox-btn" id="lbNext" aria-label="Следующее фото">Далее</button>
+          <button type="button" class="lightbox-btn" id="lbClose" aria-label="Закрыть">&times;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
