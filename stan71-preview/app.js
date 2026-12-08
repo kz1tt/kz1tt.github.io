@@ -77,7 +77,7 @@
     const pts = [];
     const step = isMobile ? 4 : 5;
     const offsetX = (viewW - sampleW) / 2;
-    const offsetY = (viewH - sampleH) / 2 - 14;
+    const offsetY = (viewH - sampleH) / 2 - (isMobile ? 28 : 34);
 
     for (let y = 0; y < sampleH; y += step) {
       for (let x = 0; x < sampleW; x += step) {
@@ -228,12 +228,12 @@
         ctx.fill();
       }
 
-      // Compute sweeping architectural light wave across locked pebbles (2300ms..3200ms)
+      // Compute sweeping architectural light wave across locked pebbles (2350ms..3900ms)
       let beamX = -9999;
-      const beamActive = elapsed >= 2300 && elapsed <= 3250;
+      const beamActive = elapsed >= 2350 && elapsed <= 3900;
       if (beamActive) {
-        const sp = easeOutQuint((elapsed - 2300) / 950);
-        beamX = cx - Math.min(360, w * 0.48) + sp * Math.min(720, w * 0.96);
+        const sp = easeOutQuint((elapsed - 2350) / 1550);
+        beamX = cx - Math.min(380, w * 0.48) + sp * Math.min(760, w * 0.96);
       }
 
       // Render every stone — stays 100% pure stone mosaic all the way until curtain slides away!
@@ -292,13 +292,14 @@
         ctx.stroke();
       }
 
-      // Reveal subtle artist subtitle right below the pebble lettering once stones lock
-      if (elapsed >= 2250 && !subShown) {
+      // Reveal subtle artist subtitle well below the pebble lettering once stones lock
+      if (elapsed >= 2350 && !subShown) {
         subShown = true;
         logoLock.classList.add('is-locked');
       }
 
-      if (elapsed < 3450) {
+      // Hold the sculpted stone STAN 71 lettering clearly on screen for ~2.4s before curtain slides away
+      if (elapsed < 4700) {
         rafId = requestAnimationFrame(renderFrame);
       } else {
         preloader.classList.add('is-sliding');
