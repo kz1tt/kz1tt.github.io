@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Гранитная мастерская — изготовление памятников и мемориальных комплексов</title>
+  <meta name="description" content="Собственное производство гранитных памятников и мемориальных комплексов. Карельский габбро-диабаз, Дымовский и Мансуровский гранит, гарантия до 30 лет, официальный договор." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css?v=1" />
+</head>
+<body>
+  <!-- 1. STAN 71 Stone-Shard Preloader Curtain (dynamically assembles ANY workshop's name) -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <canvas class="preloader-canvas" id="rockCanvas"></canvas>
+    <button type="button" class="preloader-skip" id="skipPreloader">Пропустить</button>
+    <div class="preloader-meta" id="preloaderMeta">
+      <div class="preloader-sub" id="preloaderSub">Гранитная мастерская · Собственное производство</div>
+    </div>
+    <div class="preloader-labels">
+      <span>Натуральный гранит</span>
+      <span>Мемориальные комплексы</span>
+      <span data-brand-city>Россия</span>
+    </div>
+  </div>
+
+  <!-- 2. Sticky 2-Row Charcoal Header (granite-pamyatnik.ru exact structure) -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-topbar">
+      <div class="container header-topbar-inner">
+        <div class="topbar-left">
+          <span class="topbar-item">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+            </svg>
+            <span data-brand-city>Санкт-Петербург</span>
+          </span>
+          <span class="topbar-sep topbar-hide-sm"></span>
+          <span class="topbar-item topbar-hide-sm tabular" data-brand-hours>Ежедневно 09:00–19:00</span>
+        </div>
+
+        <div class="topbar-right">
+          <a href="#contacts" class="topbar-icon-link topbar-hide-sm" data-brand-tg-link target="_blank" rel="noopener" aria-label="Telegram">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/>
+            </svg>
+          </a>
+          <a href="#contacts" class="topbar-icon-link topbar-hide-sm" data-brand-wa-link target="_blank" rel="noopener" aria-label="WhatsApp">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+            </svg>
+          </a>
+          <span class="topbar-sep topbar-hide-sm"></span>
+          <a href="tel:+78126276306" class="topbar-phone tabular" data-brand-phone-link>
+            <span data-brand-phone>+7 (812) 627-63-06</span>
+          </a>
+          <span class="topbar-sep topbar-hide-sm" data-email-sep></span>
+          <a href="mailto:info@granit-studio.ru" class="topbar-email topbar-hide-sm" data-brand-email-link>
+            <span data-brand-email>info@granit-studio.ru</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="container header-main">
+      <a href="#hero" class="brand">
+        <span class="brand-monogram" data-brand-monogram>ГМ</span>
+        <span class="brand-text">
+          <span class="brand-name" data-brand-name>Гранитная мастерская</span>
+          <span class="brand-tag">Памятники и комплексы</span>
+        </span>
+      </a>
+
+      <nav class="header-nav" aria-label="Основная навигация">
+        <a href="#categories">Каталог</a>
+        <a href="#works">Наши работы</a>
+        <a href="#pricing">Цены</a>
+        <a href="#production">Производство</a>
+        <a href="#stone">Камень</a>
+        <a href="#about">Расчёт</a>
+        <a href="#faq">Вопросы</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-bronze-outline btn-sm header-cta-desktop" data-open-modal="Обсудить проект">
+          Обсудить проект
+        </button>
+        <a href="tel:+78126276306" class="mobile-icon-btn" data-brand-phone-link aria-label="Позвонить">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+        </a>
+        <a href="#contacts" class="mobile-icon-btn" data-brand-tg-link target="_blank" rel="noopener" aria-label="Telegram">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/>
+          </svg>
+        </a>
+        <button type="button" class="burger-btn" id="burgerBtn" aria-label="Открыть меню" aria-expanded="false">
+          <svg width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <line x1="0" y1="1" x2="18" y2="1"/><line x1="0" y1="7" x2="18" y2="7"/><line x1="0" y1="13" x2="18" y2="13"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="drawer-head">
+      <span class="brand-name" data-brand-name>Гранитная мастерская</span>
+      <button type="button" class="drawer-close" id="drawerClose" aria-label="Закрыть меню">&times;</button>
+    </div>
+    <nav class="drawer-links" aria-label="Мобильное меню">
+      <a href="#categories" class="drawer-link">Каталог памятников</a>
+      <a href="#works" class="drawer-link">Наши работы</a>
+      <a href="#pricing" class="drawer-link">Стоимость</a>
+      <a href="#production" class="drawer-link">Производство</a>
+      <a href="#stone" class="drawer-link">Виды гранита</a>
+      <a href="#about" class="drawer-link">Калькулятор расчёта</a>
+      <a href="#faq" class="drawer-link">Частые вопросы</a>
+      <a href="#contacts" class="drawer-link">Контакты</a>
+    </nav>
+    <div class="drawer-foot">
+      <a href="tel:+78126276306" class="btn btn-bronze-outline tabular" data-brand-phone-link>
+        <span data-brand-phone>+7 (812) 627-63-06</span>
+      </a>
+      <button type="button" class="btn btn-charcoal" data-open-modal="Получить консультацию">
+        Обсудить проект
+      </button>
+    </div>
+  </div>
+
+  <main>
+    <!-- 3. Full-Bleed Dark Monument Hero with Translucent Left Card -->
+    <section class="hero" id="hero">
+      <div class="hero-bg" aria-hidden="true">
+        <img src="./img/hero-complex.jpg" alt="" fetchpriority="high" />
+      </div>
+
+      <div class="container hero-inner">
+        <div class="hero-card">
+          <span class="eyebrow">
+            <span data-brand-name>Гранитная мастерская</span> · <span data-brand-city>Санкт-Петербург</span>
+          </span>
+          <h1 class="hero-title">Искусство сохранять память поколений</h1>
+          <p class="hero-lead">
+            Изготовление памятников и мемориальных комплексов из отборного карельского гранита с официальной гарантией и установкой под ключ.
+          </p>
+
+          <div class="hero-trust">
+            <div class="hero-trust-item">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                <path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/>
+              </svg>
+              <span>Собственное производство без посредников</span>
+            </div>
+            <div class="hero-trust-item">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/>
+              </svg>
+              <span>Гарантия на камень до 30 лет по договору</span>
+            </div>
+            <div class="hero-trust-item">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="16" rx="1"/><path d="M7 9h10M7 13h6"/>
+              </svg>
+              <span>3D-макет и смета до начала работы</span>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <button type="button" class="btn btn-bronze-outline" data-open-modal="Консультация по памятнику">
+              Получить консультацию
+            </button>
+            <a href="#works" class="btn btn-bronze-outline">Каталог памятников</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-badge-corner tabular" id="heroCornerBadge">
+        <strong data-hero-stat>Гарантия 30 лет</strong>
+        <span>·</span>
+        <span data-brand-address-short>Бесплатное хранение до установки</span>
+      </div>
+    </section>
+
+    <!-- 4. Categories Strip (#F5F3EE — 6 Rounded-Square Photo Tiles) -->
+    <section class="section-light" id="categories">
+      <div class="container">
+        <div class="section-head-row">
+          <div>
+            <span class="eyebrow">Каталог направлений</span>
+            <h2 class="section-h2">Памятники и мемориальные комплексы</h2>
+          </div>
+        </div>
+
+        <div class="cat-grid">
+          <button type="button" class="cat-tile" data-jump-filter="single">
+            <img src="./img/cat-classic.jpg" alt="Гранитные памятники" loading="lazy" />
+            <span class="cat-tile-title">Гранитные памятники</span>
+          </button>
+          <button type="button" class="cat-tile" data-jump-filter="double">
+            <img src="./img/cat-double.jpg" alt="Двойные памятники" loading="lazy" />
+            <span class="cat-tile-title">Двойные памятники</span>
+          </button>
+          <button type="button" class="cat-tile" data-jump-filter="complex">
+            <img src="./img/cat-complex.jpg" alt="Семейные комплексы" loading="lazy" />
+            <span class="cat-tile-title">Семейные комплексы</span>
+          </button>
+          <button type="button" class="cat-tile" data-jump-filter="cross">
+            <img src="./img/cat-cross.jpg" alt="Памятники с крестом" loading="lazy" />
+            <span class="cat-tile-title">Памятники с крестом</span>
+          </button>
+          <button type="button" class="cat-tile" data-jump-filter="complex">
+            <img src="./img/hero-complex.jpg" alt="Авторские проекты" loading="lazy" />
+            <span class="cat-tile-title">Авторские проекты</span>
+          </button>
+          <button type="button" class="cat-tile" data-jump-filter="all">
+            <img src="./img/cat-paving.jpg" alt="Благоустройство участка" loading="lazy" />
+            <span class="cat-tile-title">Благоустройство участка</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Portfolio / Completed Works (#F5F3EE — Crisp White Cards, Mobile Swipe Carousel) -->
+    <section class="section-light" id="works" style="padding-top: 0;">
+      <div class="container">
+        <div class="section-head-row">
+          <div>
+            <span class="eyebrow">Примеры моделей и реализации</span>
+            <h2 class="section-h2">Наши работы</h2>
+          </div>
+          <button type="button" class="btn btn-bronze-outline-light btn-sm" data-open-modal="Запрос полного каталога моделей">
+            Запросить весь каталог
+          </button>
+        </div>
+
+        <div class="works-filters" role="tablist" aria-label="Фильтр проектов">
+          <button type="button" class="filter-tab is-active" data-filter="all">Все модели</button>
+          <button type="button" class="filter-tab" data-filter="single">Одиночные</button>
+          <button type="button" class="filter-tab" data-filter="double">Двойные</button>
+          <button type="button" class="filter-tab" data-filter="complex">Комплексы</button>
+          <button type="button" class="filter-tab" data-filter="cross">С крестом</button>
+        </div>
+
+        <div class="works-grid" id="worksGrid">
+          <article class="work-card" data-cat="single">
+            <div class="work-photo" data-open-work="0">
+              <img src="./img/cat-classic.jpg" alt="Классическая стела из карельского габбро-диабаза" loading="lazy" />
+            </div>
+            <div class="work-body">
+              <div class="work-tags">
+                <span class="work-tag">Материал: Габбро-диабаз</span>
+                <span class="work-tag">100 × 50 × 8 см</span>
+              </div>
+              <h3 class="work-title">Классическая стела с волной</h3>
+              <p class="work-spec">Стела, тумба, цветник, 5-сторонняя зеркальная полировка</p>
+              <p class="work-price tabular">от 34 000 ₽</p>
+              <div class="work-actions">
+                <button type="button" class="btn btn-charcoal btn-sm" data-open-work="0">Подробнее</button>
+                <button type="button" class="btn btn-bronze-outline-light btn-sm" data-open-modal="Расчёт: Классическая стела с волной (от 34 000 ₽)">Рассчитать похожий</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="work-card" data-cat="double">
+            <div class="work-photo" data-open-work="1">
+              <img src="./img/cat-double.jpg" alt="Двойной комбинированный памятник" loading="lazy" />
+            </div>
+            <div class="work-body">
+              <div class="work-tags">
+                <span class="work-tag">Габбро + Дымовский</span>
+                <span class="work-tag">120 × 70 × 8 см</span>
+              </div>
+              <h3 class="work-title">Двойной семейный памятник</h3>
+              <p class="work-spec">Комбинация двух пород гранита, единая тумба и цветник</p>
+              <p class="work-price tabular">от 76 000 ₽</p>
+              <div class="work-actions">
+                <button type="button" class="btn btn-charcoal btn-sm" data-open-work="1">Подробнее</button>
+                <button type="button" class="btn btn-bronze-outline-light btn-sm" data-open-modal="Расчёт: Двойной семейный памятник (от 76 000 ₽)">Рассчитать похожий</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="work-card" data-cat="complex">
+            <div class="work-photo" data-open-work="2">
+              <img src="./img/cat-complex.jpg" alt="Мемориальный комплекс под ключ" loading="lazy" />
+            </div>
+            <div class="work-body">
+              <div class="work-tags">
+                <span class="work-tag">Комплекс под ключ</span>
+                <span class="work-tag">200 × 220 см</span>
+              </div>
+              <h3 class="work-title">Семейный мемориальный комплекс</h3>
+              <p class="work-spec">Облицовка гранитной плиткой, цоколь, столбики, ваза и стела</p>
+              <p class="work-price tabular">от 165 000 ₽</p>
+              <div class="work-actions">
+                <button type="button" class="btn btn-charcoal btn-sm" data-open-work="2">Подробнее</button>
+                <button type="button" class="btn btn-bronze-outline-light btn-sm" data-open-modal="Расчёт: Семейный мемориальный комплекс (от 165 000 ₽)">Рассчитать похожий</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="work-card" data-cat="cross">
+            <div class="work-photo" data-open-work="3">
+              <img src="./img/cat-cross.jpg" alt="Резной гранитный памятник с крестом" loading="lazy" />
+            </div>
+            <div class="work-body">
+              <div class="work-tags">
+                <span class="work-tag">Материал: Габбро-диабаз</span>
+                <span class="work-tag">120 × 60 × 8 см</span>
+              </div>
+              <h3 class="work-title">Монумент с резным крестом</h3>
+              <p class="work-spec">Ручная художественная резка, глубокая фаска и полировка</p>
+              <p class="work-price tabular">от 52 000 ₽</p>
+              <div class="work-actions">
+                <button type="button" class="btn btn-charcoal btn-sm" data-open-work="3">Подробнее</button>
+                <button type="button" class="btn btn-bronze-outline-light btn-sm" data-open-modal="Расчёт: Монумент с резным крестом (от 52 000 ₽)">Рассчитать похожий</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="work-card" data-cat="complex">
+            <div class="work-photo" data-open-work="4">
+              <img src="./img/hero-complex.jpg" alt="Архитектурный мемориальный ансамбль" loading="lazy" />
+            </div>
+            <div class="work-body">
+              <div class="work-tags">
+                <span class="work-tag">Индивидуальный 3D</span>
+                <span class="work-tag">240 × 240 см</span>
+              </div>
+              <h3 class="work-title">Архитектурный комплекс из гранита</h3>
+              <p class="work-spec">Армированный фундамент, мощение гранитом, авторская стела</p>
+              <p class="work-price tabular">от 240 000 ₽</p>
+              <div class="work-actions">
+                <button type="button" class="btn btn-charcoal btn-sm" data-open-work="4">Подробнее</button>
+                <button type="button" class="btn btn-bronze-outline-light btn-sm" data-open-modal="Расчёт: Архитектурный комплекс из гранита">Рассчитать похожий</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="work-card" data-cat="single">
+            <div class="work-photo" data-open-work="5">
+              <img src="./img/cat-classic.jpg" alt="Фигурная вертикальная стела" loading="lazy" />
+            </div>
+            <div class="work-body">
+              <div class="work-tags">
+                <span class="work-tag">Материал: Дымовский</span>
+                <span class="work-tag">110 × 55 × 8 см</span>
+              </div>
+              <h3 class="work-title">Фигурная стела «Арка»</h3>
+              <p class="work-spec">Тёплый коричневый гранит, вставка под портрет из габбро</p>
+              <p class="work-price tabular">от 48 000 ₽</p>
+              <div class="work-actions">
+                <button type="button" class="btn btn-charcoal btn-sm" data-open-work="5">Подробнее</button>
+                <button type="button" class="btn btn-bronze-outline-light btn-sm" data-open-modal="Расчёт: Фигурная стела «Арка» (от 48 000 ₽)">Рассчитать похожий</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Pricing Tiers (#F5F3EE) -->
+    <section class="section-light" id="pricing" style="border-top: 1px solid var(--line-light);">
+      <div class="container">
+        <span class="eyebrow">Прозрачная стоимость</span>
+        <h2 class="section-h2">Стоимость памятников</h2>
+        <p class="section-sub">
+          Итоговая цена фиксируется в договоре и зависит от размера стелы, породы камня и объёма благоустройства участка.
+        </p>
+
+        <div class="pricing-grid" style="margin-top: 32px;">
+          <article class="price-card">
+            <div>
+              <h3 class="price-card-title">Классические памятники</h3>
+              <p class="price-card-val tabular">от 29 000 ₽</p>
+              <p class="price-card-desc">
+                Прямоугольные и фигурные вертикальные стелы из цельного карельского габбро-диабаза.
+              </p>
+              <ul class="price-card-list">
+                <li>Стела, тумба и цветник в комплекте</li>
+                <li>Зеркальная полировка всех сторон</li>
+                <li>Бесплатное хранение на складе до монтажа</li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn-bronze-outline-light" data-open-modal="Расчёт классического памятника">
+              Узнать точную цену
+            </button>
+          </article>
+
+          <article class="price-card">
+            <div>
+              <h3 class="price-card-title">Двойные и резные</h3>
+              <p class="price-card-val tabular">от 65 000 ₽</p>
+              <p class="price-card-desc">
+                Горизонтальные семейные памятники, модели с ручной резьбой, крестом или комбинацией двух гранитов.
+              </p>
+              <ul class="price-card-list">
+                <li>Индивидуальный эскиз расположения портретов</li>
+                <li>Гравировка, фотокерамика или бронзовые буквы</li>
+                <li>Подбор единой ограды, вазы и лампады</li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn-bronze-outline-light" data-open-modal="Расчёт двойного или резного памятника">
+              Узнать точную цену
+            </button>
+          </article>
+
+          <article class="price-card">
+            <div>
+              <h3 class="price-card-title">Мемориальные комплексы</h3>
+              <p class="price-card-val tabular">от 145 000 ₽</p>
+              <p class="price-card-desc">
+                Полное благоустройство участка под ключ: бетонный фундамент, гранитный цоколь, плитка и монумент.
+              </p>
+              <ul class="price-card-list">
+                <li>Выезд на замер и 3D-визуализация проекта</li>
+                <li>Защита от проседания и прорастания травы</li>
+                <li>Фотоотчёт каждого этапа для иногородних заказчиков</li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn-bronze-outline-light" data-open-modal="Расчёт мемориального комплекса">
+              Обсудить комплекс
+            </button>
+          </article>
+        </div>
+
+        <div class="pricing-note">
+          <span>Не знаете, какой размер и камень подойдут для вашего участка? Подготовим расчёт в 2–3 вариантах бюджета.</span>
+          <button type="button" class="btn btn-charcoal btn-sm" data-open-modal="Индивидуальный расчёт проекта">
+            Получить расчёт своего проекта
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Own Production Showcase (Dark #171614, 50/50 Split) -->
+    <section class="section-dark" id="production">
+      <div class="container prod-grid">
+        <div>
+          <span class="eyebrow">Собственное производство</span>
+          <h2 class="section-h2">Технологии, проверенные временем</h2>
+          <p class="section-sub">
+            Работаем напрямую с гранитными блоками из карьеров Карелии и Урала — без перекупщиков и наценок. Каждый камень проходит проверку на отсутствие микротрещин до начала резки и гравировки.
+          </p>
+
+          <div class="prod-pillars">
+            <div class="prod-pillar">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                <polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>
+              </svg>
+              <p>Отборный гранит без скрытых сколов и пятен</p>
+            </div>
+            <div class="prod-pillar">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>
+              </svg>
+              <p>Чёткие сроки изготовления от 14 рабочих дней</p>
+            </div>
+            <div class="prod-pillar">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="15" x2="15" y2="15"/>
+              </svg>
+              <p>Официальный договор и акт приёмки установки</p>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-bronze-outline" data-open-modal="Запись на просмотр камня в мастерскую">
+            Записаться на просмотр камня
+          </button>
+        </div>
+
+        <div class="prod-photo">
+          <img src="./img/quarry-workshop.jpg" alt="Обработка гранитных блоков на производстве" loading="lazy" />
+          <span class="prod-photo-caption">Прямые поставки камня · Цех обработки</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Premium Stone Materials (Warm Sand #EFEAE0 — 4 White Sample Cards) -->
+    <section class="section-sand" id="stone">
+      <div class="container stone-layout">
+        <div>
+          <span class="eyebrow">Природная красота</span>
+          <h2 class="section-h2">Премиальный камень</h2>
+          <p class="section-sub">
+            В наличии и под заказ основные породы натурального гранита. Вы можете посмотреть живые образцы в офисе или получить фото плит в мессенджер.
+          </p>
+          <div style="margin-top: 24px;">
+            <button type="button" class="btn btn-bronze-outline-light" data-open-modal="Подбор породы гранита">
+              Подобрать камень
+            </button>
+          </div>
+        </div>
+
+        <div class="stone-grid">
+          <button type="button" class="stone-card" data-open-modal="Консультация по камню: Габбро-диабаз (Карелия)">
+            <div class="stone-swatch-wrap">
+              <img src="./img/stone-gabbro.jpg" alt="Образец гранита Габбро-диабаз" loading="lazy" />
+            </div>
+            <h3 class="stone-name">Габбро-диабаз</h3>
+            <p class="stone-origin">Карелия · глубокий чёрный</p>
+          </button>
+
+          <button type="button" class="stone-card" data-open-modal="Консультация по камню: Дымовский гранит">
+            <div class="stone-swatch-wrap">
+              <img src="./img/stone-dymovsky.jpg" alt="Образец Дымовского гранита" loading="lazy" />
+            </div>
+            <h3 class="stone-name">Дымовский гранит</h3>
+            <p class="stone-origin">Ленобласть · тёплый коричневый</p>
+          </button>
+
+          <button type="button" class="stone-card" data-open-modal="Консультация по камню: Мансуровский гранит">
+            <div class="stone-swatch-wrap">
+              <img src="./img/stone-mansurov.jpg" alt="Образец Мансуровского гранита" loading="lazy" />
+            </div>
+            <h3 class="stone-name">Мансуровский</h3>
+            <p class="stone-origin">Урал · светло-серый</p>
+          </button>
+
+          <button type="button" class="stone-card" data-open-modal="Консультация по камню: Лезниковский гранит">
+            <div class="stone-swatch-wrap">
+              <img src="./img/stone-leznikov.jpg" alt="Образец Лезниковского гранита" loading="lazy" />
+            </div>
+            <h3 class="stone-name">Лезниковский</h3>
+            <p class="stone-origin">Насыщенный бордовый</p>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Advantages Strip (Dark #171614 — Clean 5-Column Grid, Zero Overlap) -->
+    <section class="section-dark">
+      <div class="container adv-layout">
+        <div>
+          <span class="eyebrow">Почему выбирают нас</span>
+          <h2 class="section-h2">Качество в каждой детали</h2>
+        </div>
+
+        <div class="adv-grid">
+          <div class="adv-item">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/>
+            </svg>
+            <span>Бесплатный 3D-макет перед гравировкой</span>
+          </div>
+          <div class="adv-item">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+            <span>Гарантия на камень и монтаж до 30 лет</span>
+          </div>
+          <div class="adv-item">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
+            </svg>
+            <span>Установка на всех кладбищах региона</span>
+          </div>
+          <div class="adv-item">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+            </svg>
+            <span>Бесплатное хранение до весеннего сезона</span>
+          </div>
+          <div class="adv-item">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+            </svg>
+            <span>Поэтапная оплата и рассрочка 0%</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. About Workshop + Interactive Quick Calculator (#F5F3EE) -->
+    <section class="section-light" id="about">
+      <div class="container about-grid">
+        <div class="about-card">
+          <span class="eyebrow">О мастерской</span>
+          <h2 class="section-h2"><span data-brand-name>Гранитная мастерская</span> — уважение и точность</h2>
+          <p class="section-sub">
+            Помогаем семьям в <span data-brand-city>Санкт-Петербурге</span> достойно оформить место памяти без суеты и скрытых расходов. Берём на себя весь цикл: от подбора гранита и согласования портрета до доставки, заливки фундамента и сдачи участка по фотоотчёту.
+          </p>
+          <p class="section-sub">
+            Если вы находитесь в другом городе, весь процесс — выбор модели, макет гравировки, договор и фотоотчёт после установки — можно провести полностью дистанционно через Telegram или WhatsApp.
+          </p>
+
+          <div class="about-kpis tabular">
+            <div>
+              <div class="kpi-num" data-kpi-1>до 30</div>
+              <div class="kpi-label" data-kpi-1-label>лет официальной гарантии на гранит</div>
+            </div>
+            <div>
+              <div class="kpi-num" data-kpi-2>5.0 ★</div>
+              <div class="kpi-label" data-kpi-2-label>рейтинг по отзывам клиентов</div>
+            </div>
+            <div>
+              <div class="kpi-num" data-kpi-3>100%</div>
+              <div class="kpi-label" data-kpi-3-label>фиксированная смета в договоре</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="calc-card" id="calculator">
+          <span class="eyebrow">Ориентировочный расчёт</span>
+          <h2 class="section-h2">Рассчитайте стоимость памятника</h2>
+
+          <div class="calc-fields">
+            <div class="field-group">
+              <label class="field-label" for="calcType">Тип изделия</label>
+              <select class="field-control" id="calcType">
+                <option value="29000">Классическая стела (одиночный)</option>
+                <option value="48000">Фигурный / резной с крестом</option>
+                <option value="68000">Двойной семейный памятник</option>
+                <option value="145000">Мемориальный комплекс под ключ</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="calcStone">Порода камня</label>
+              <select class="field-control" id="calcStone">
+                <option value="1">Габбро-диабаз (Карелия)</option>
+                <option value="1.15">Дымовский гранит (+15%)</option>
+                <option value="1.1">Мансуровский гранит (+10%)</option>
+                <option value="1.28">Лезниковский / комбинированный (+28%)</option>
+              </select>
+            </div>
+
+            <div class="field-group full">
+              <label class="field-label" for="calcSize">Размер стелы</label>
+              <select class="field-control" id="calcSize">
+                <option value="1">Стандартный (100 × 50 × 8 см)</option>
+                <option value="1.22">Увеличенный (120 × 60 × 8 см)</option>
+                <option value="1.45">Крупный / двойной (130 × 70 × 10 см)</option>
+              </select>
+            </div>
+
+            <div class="calc-checks">
+              <label class="check-opt">
+                <input type="checkbox" id="optEngrave" checked />
+                <span>Портрет и гравировка (+9 000 ₽)</span>
+              </label>
+              <label class="check-opt">
+                <input type="checkbox" id="optInstall" checked />
+                <span>Доставка и установка (+14 000 ₽)</span>
+              </label>
+              <label class="check-opt">
+                <input type="checkbox" id="optTile" />
+                <span>Облицовка плиткой (+32 000 ₽)</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="calc-result">
+            <div>
+              <div class="calc-result-label">Ориентировочная стоимость</div>
+              <div class="calc-result-price tabular" id="calcTotal">от 52 000 ₽</div>
+            </div>
+            <button type="button" class="btn btn-bronze-outline" id="calcSubmitBtn">
+              Получить точную смету
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. FAQ Accordion (Dark #171614) -->
+    <section class="section-dark" id="faq">
+      <div class="container faq-wrap">
+        <span class="eyebrow">Часто задаваемые вопросы</span>
+        <h2 class="section-h2">Ответы перед заказом</h2>
+
+        <div class="faq-list">
+          <div class="faq-item is-open">
+            <button type="button" class="faq-q" aria-expanded="true">
+              <span>Можно ли заказать памятник зимой, а установить весной или летом?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a">
+              Да, это самый выгодный вариант. Зимой мы фиксируем текущую цену на гранит в договоре, без спешки изготавливаем и согласовываем гравировку, а готовый памятник бесплатно хранится на нашем охраняемом складе до начала установочного сезона.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>Сколько времени занимает изготовление памятника?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a">
+              Классические и фигурные модели из камня в наличии изготавливаем за 14–25 рабочих дней. Сложные семейные комплексы по индивидуальному 3D-проекту — от 30 до 45 дней.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>Я живу в другом городе — можно ли всё оформить удалённо?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a">
+              Конечно. Мы присылаем договор, согласовываем ретушь портрета и макет гравировки в Telegram или WhatsApp, показываем готовый камень по фото/видео до отгрузки, а после монтажа высылаем подробный фотоотчёт с участка.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>Как проходит оплата — нужно ли платить всю сумму сразу?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a">
+              Нет, оплата разбивается на этапы: предоплата при заключении договора для запуска камня в работу, остаток — по готовности памятника или после установки. Также доступна беспроцентная рассрочка.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>Даёте ли вы документы для компенсации военкоматом?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a">
+              Да, предоставляем полный пакет официальных документов (договор, кассовый чек, форма БО-13 и акт выполненных работ) для получения компенсации на памятник ветеранам и военнослужащим.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 12. Charcoal Footer (#262523) -->
+  <footer class="site-footer" id="contacts">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand" style="margin-bottom: 14px;">
+            <span class="brand-monogram" data-brand-monogram>ГМ</span>
+            <span class="brand-text">
+              <span class="brand-name" data-brand-name>Гранитная мастерская</span>
+              <span class="brand-tag" data-brand-city>Санкт-Петербург</span>
+            </span>
+          </div>
+          <p class="footer-contact-line" data-brand-address>Уточните ближайший офис по телефону</p>
+          <p class="footer-contact-line tabular" data-brand-hours>Ежедневно 09:00–19:00</p>
+          <p class="footer-contact-line tabular">
+            <a href="tel:+78126276306" data-brand-phone-link style="font-weight: 600;">
+              <span data-brand-phone>+7 (812) 627-63-06</span>
+            </a>
+          </p>
+          <div class="modal-direct-links" style="margin-top: 14px;">
+            <a href="#contacts" class="btn btn-bronze-outline btn-sm" data-brand-tg-link target="_blank" rel="noopener">Telegram</a>
+            <a href="#contacts" class="btn btn-bronze-outline btn-sm" data-brand-wa-link target="_blank" rel="noopener">WhatsApp</a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title">Разделы</h3>
+          <ul class="footer-links">
+            <li><a href="#categories">Каталог памятников</a></li>
+            <li><a href="#works">Примеры работ</a></li>
+            <li><a href="#pricing">Стоимость</a></li>
+            <li><a href="#production">Производство</a></li>
+            <li><a href="#about">Калькулятор</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title">Памятники</h3>
+          <ul class="footer-links">
+            <li><a href="#works" data-jump-filter="single">Одиночные памятники</a></li>
+            <li><a href="#works" data-jump-filter="double">Двойные семейные</a></li>
+            <li><a href="#works" data-jump-filter="complex">Мемориальные комплексы</a></li>
+            <li><a href="#works" data-jump-filter="cross">Памятники с крестом</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title">Натуральный камень</h3>
+          <ul class="footer-links">
+            <li><a href="#stone">Габбро-диабаз (Карелия)</a></li>
+            <li><a href="#stone">Дымовский гранит</a></li>
+            <li><a href="#stone">Мансуровский гранит</a></li>
+            <li><a href="#stone">Лезниковский гранит</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-payments">
+        <div class="payment-badges">
+          <span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/>
+            </svg>
+            Наличные
+          </span>
+          <span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/>
+            </svg>
+            Карта «Мир» / СБП
+          </span>
+          <span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>
+            </svg>
+            По договору и счёту
+          </span>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
+          <span>© 2026 <span data-brand-name>Гранитная мастерская</span></span>
+          <button type="button" id="replayIntroBtn" style="background: transparent; border: 0; color: var(--bronze); font-size: 12px; padding: 0;">
+            Повторить интро
+          </button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Bronze Consultation Button -->
+  <button type="button" class="fab-consult" data-open-modal="Быстрая консультация" aria-label="Получить консультацию">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+    </svg>
+  </button>
+
+  <!-- Consultation Modal Popup (#consultModal) -->
+  <div class="modal-overlay" id="consultModal" role="dialog" aria-modal="true" aria-labelledby="consultTitle">
+    <div class="modal-box">
+      <button type="button" class="modal-close" data-close-modal aria-label="Закрыть">&times;</button>
+      <span class="eyebrow">Обратная связь</span>
+      <h2 class="section-h2" id="consultTitle" style="font-size: 32px;">Получить консультацию</h2>
+      <p id="consultContext" style="margin: 8px 0 0; font-size: 13px; color: var(--ink-muted);">
+        Укажите контакты — подготовим варианты моделей и расчёт стоимости.
+      </p>
+
+      <form class="modal-form" id="consultForm">
+        <div class="field-group">
+          <label class="field-label" for="cName">Ваше имя</label>
+          <input class="field-control" id="cName" type="text" required placeholder="Александр" />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="cPhone">Телефон</label>
+          <input class="field-control tabular" id="cPhone" type="tel" required placeholder="+7 (___) ___-__-__" />
+        </div>
+        <div class="field-group full">
+          <label class="field-label" for="cComment">Пожелания или вопрос</label>
+          <textarea class="field-control" id="cComment" rows="3" placeholder="Например: одиночный памятник из габбро, установка весной"></textarea>
+        </div>
+        <div class="field-group full">
+          <button type="submit" class="btn btn-bronze-outline-light" style="width: 100%;">
+            Отправить заявку
+          </button>
+        </div>
+      </form>
+
+      <div class="modal-status" id="consultStatus" role="status"></div>
+    </div>
+  </div>
+
+  <!-- Work Photo Lightbox (#workLightbox) -->
+  <div class="modal-overlay" id="workLightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+    <div class="modal-box lightbox-box">
+      <button type="button" class="modal-close" data-close-modal aria-label="Закрыть" style="background: rgba(255,255,255,0.9);">&times;</button>
+      <div class="lightbox-img">
+        <img id="lbImg" src="./img/cat-classic.jpg" alt="" />
+      </div>
+      <div class="lightbox-info">
+        <div>
+          <span class="eyebrow" id="lbTag">Габбро-диабаз</span>
+          <h2 class="section-h2" id="lbTitle" style="font-size: 30px;">Классическая стела</h2>
+          <p id="lbDesc" style="margin: 14px 0 0; font-size: 14px; color: var(--ink-body);"></p>
+          <p id="lbPrice" class="work-price tabular" style="margin-top: 18px; font-size: 22px;"></p>
+        </div>
+        <div style="margin-top: 24px;">
+          <button type="button" class="btn btn-bronze-outline-light" id="lbCalcBtn" style="width: 100%;">
+            Рассчитать похожий проект
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./presets.js?v=1"></script>
+  <script src="./app.js?v=1"></script>
+</body>
+</html>
