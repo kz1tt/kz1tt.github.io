@@ -294,8 +294,14 @@
     if (rafId) cancelAnimationFrame(rafId);
     introTimers.forEach(clearTimeout);
     introTimers = [];
-    if (!preloader) return;
+    if (!preloader) {
+      document.body.classList.add('is-revealed');
+      return;
+    }
     preloader.classList.add('is-sliding');
+    introTimers.push(setTimeout(function () {
+      document.body.classList.add('is-revealed');
+    }, 240));
     introTimers.push(setTimeout(function () {
       preloader.classList.add('is-hidden');
     }, 820));
@@ -304,12 +310,14 @@
   function playIntro() {
     if (!preloader || !rctx || reducedMotion) {
       if (preloader) preloader.classList.add('is-hidden');
+      document.body.classList.add('is-revealed');
       return;
     }
     if (rafId) cancelAnimationFrame(rafId);
     introTimers.forEach(clearTimeout);
     introTimers = [];
 
+    document.body.classList.remove('is-revealed');
     preloader.classList.remove('is-hidden', 'is-sliding');
     if (preMeta) preMeta.classList.remove('is-visible');
 
@@ -463,6 +471,9 @@
     if (optInstall && optInstall.checked) sum += 14000;
     if (optTile && optTile.checked) sum += 32000;
     calcTotal.textContent = formatRubPretty(sum);
+    calcTotal.classList.remove('is-updated');
+    void calcTotal.offsetWidth;
+    calcTotal.classList.add('is-updated');
     return sum;
   }
 
@@ -624,4 +635,85 @@
       btn.setAttribute('aria-expanded', String(open));
     });
   });
+
+  /* ========================================================================
+     8. SCROLL PROGRESS BAR, MOBILE QUICK BAR & STAGGERED REVEAL ANIMATIONS
+     ======================================================================== */
+  const progressBar = document.getElementById('scrollProgress');
+  const mobileQuickBar = document.getElementById('mobileQuickBar');
+  if (progressBar || mobileQuickBar) {
+    let ticking = false;
+    window.addEventListener('scroll', function () {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () {
+        if (progressBar) {
+          const docH = document.documentElement.scrollHeight - window.innerHeight;
+          const pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
+          progressBar.style.width = pct.toFixed(1) + '%';
+        }
+        if (mobileQuickBar) {
+          mobileQuickBar.classList.toggle('is-visible', window.scrollY > 320);
+        }
+        ticking = false;
+      });
+    }, { passive: true });
+  }
+
+  function setupScrollAnimations() {
+    const isMobile = window.innerWidth <= 720;
+    const groups = [
+      { sel: '.section-light .eyebrow, .section-dark .eyebrow, .section-sand .eyebrow, .section-h2, .section-sub', cls: 'anim-up', stagger: 55 },
+      { sel: '.cat-tile', cls: 'anim-scale', stagger: 60 },
+      { sel: '.price-card', cls: 'anim-up', stagger: 85 },
+      { sel: '.prod-grid > div:first-child', cls: 'anim-left', stagger: 0 },
+      { sel: '.prod-photo', cls: 'anim-right', stagger: 90 },
+      { sel: '.stone-card', cls: 'anim-scale', stagger: 70 },
+      { sel: '.adv-item', cls: 'anim-up', stagger: 65 },
+      { sel: '.about-card', cls: 'anim-left', stagger: 0 },
+      { sel: '.calc-card', cls: 'anim-right', stagger: 80 },
+      { sel: '.faq-item', cls: 'anim-up', stagger: 50 },
+    ];
+
+    // On desktop animate each work card individually; on mobile animate the whole swipe strip together so off-screen cards are never invisible when swiping!
+    if (isMobile) {
+      groups.push({ sel: '.works-grid', cls: 'anim-up', stagger: 0 });
+    } else {
+      groups.push({ sel: '.work-card', cls: 'anim-up', stagger: 85 });
+    }
+
+    const targets = [];
+    groups.forEach(function (g) {
+      const els = Array.from(document.querySelectorAll(g.sel));
+      els.forEach(function (el, idx) {
+        if (el.closest('.modal-overlay') || el.closest('.hero')) return;
+        el.classList.add(g.cls);
+        if (g.stagger > 0) {
+          const delay = (idx % (isMobile ? 4 : 6)) * g.stagger;
+          el.style.transitionDelay = delay + 'ms';
+        }
+        targets.push(el);
+      });
+    });
+
+    if (reducedMotion || !('IntersectionObserver' in window)) {
+      targets.forEach(function (el) { el.classList.add('is-in'); });
+      return;
+    }
+
+    const io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          el.classList.add('is-in');
+          setTimeout(function () { el.style.transitionDelay = ''; }, 950);
+          io.unobserve(el);
+        }
+      });
+    }, { threshold: isMobile ? 0.05 : 0.1, rootMargin: isMobile ? '0px 0px -12px 0px' : '0px 0px -36px 0px' });
+
+    targets.forEach(function (el) { io.observe(el); });
+  }
+
+  setupScrollAnimations();
 })();

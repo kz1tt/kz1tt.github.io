@@ -1495,6 +1495,109 @@ textarea.field-control {
 }
 
 /* ==========================================================================
+   14B. SCROLL PROGRESS BAR & GPU-COMPOSITED REVEAL CHOREOGRAPHY
+   ========================================================================== */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 500;
+  height: 2px;
+  width: 0;
+  background: linear-gradient(90deg, var(--bronze-deep), var(--bronze-light));
+  pointer-events: none;
+  will-change: width;
+}
+
+/* Hero cinematic entrance triggered as soon as preloader lifts */
+.js .hero-bg img {
+  transform: scale(1.07);
+  transition: transform 1.45s var(--ease-out);
+  will-change: transform;
+}
+
+.js body.is-revealed .hero-bg img {
+  transform: scale(1);
+}
+
+.js .hero-card > * {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition: opacity 0.75s var(--ease-out), transform 0.75s var(--ease-out);
+}
+
+.js body.is-revealed .hero-card > * {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.js body.is-revealed .hero-card > *:nth-child(1) { transition-delay: 0.04s; }
+.js body.is-revealed .hero-card > *:nth-child(2) { transition-delay: 0.12s; }
+.js body.is-revealed .hero-card > *:nth-child(3) { transition-delay: 0.2s; }
+.js body.is-revealed .hero-card > *:nth-child(4) { transition-delay: 0.28s; }
+.js body.is-revealed .hero-card > *:nth-child(5) { transition-delay: 0.36s; }
+
+/* Scroll reveal primitives (GPU transform + opacity only, zero mobile jank) */
+.js .anim-up {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+  transition: opacity 0.75s var(--ease-out), transform 0.75s var(--ease-out);
+  will-change: opacity, transform;
+}
+
+.js .anim-left {
+  opacity: 0;
+  transform: translate3d(-24px, 0, 0);
+  transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out);
+  will-change: opacity, transform;
+}
+
+.js .anim-right {
+  opacity: 0;
+  transform: translate3d(24px, 0, 0);
+  transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out);
+  will-change: opacity, transform;
+}
+
+.js .anim-scale {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0) scale(0.97);
+  transition: opacity 0.75s var(--ease-out), transform 0.75s var(--ease-out);
+  will-change: opacity, transform;
+}
+
+.js .anim-up.is-in,
+.js .anim-left.is-in,
+.js .anim-right.is-in,
+.js .anim-scale.is-in {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Subtle calculator price update feedback */
+@keyframes calcPulse {
+  0% { color: var(--bg-white); transform: translateY(-2px); }
+  100% { color: var(--bronze-light); transform: translateY(0); }
+}
+
+.calc-result-price.is-updated {
+  animation: calcPulse 0.42s var(--ease-out);
+}
+
+.mobile-swipe-hint {
+  display: none;
+  margin: -14px 0 14px;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--bronze-deep);
+}
+
+.mobile-quick-bar {
+  display: none;
+}
+
+/* ==========================================================================
    15. RESPONSIVE (Tablet & Mobile 390px)
    ========================================================================== */
 @media (max-width: 1120px) {
@@ -1605,6 +1708,23 @@ textarea.field-control {
   .cat-tile-title {
     font-size: 16px;
   }
+  .works-filters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .works-filters::-webkit-scrollbar {
+    display: none;
+  }
+  .filter-tab {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+  .mobile-swipe-hint {
+    display: block;
+  }
   /* Horizontal swipe-peek carousel on mobile for Works (matches granite-pamyatnik.ru mobile!) */
   .works-grid {
     display: flex;
@@ -1613,6 +1733,7 @@ textarea.field-control {
     gap: 14px;
     padding-bottom: 6px;
     scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
   }
   .works-grid::-webkit-scrollbar {
     display: none;
@@ -1621,6 +1742,78 @@ textarea.field-control {
     flex: 0 0 84vw;
     max-width: 330px;
     scroll-snap-align: start;
+  }
+  .stone-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .stone-card {
+    padding: 12px;
+  }
+  .stone-name {
+    font-size: 13px;
+  }
+  .stone-origin {
+    font-size: 11px;
+  }
+  /* Mobile animations strictly vertical (no horizontal edge wobble on 390px) */
+  .js .anim-left,
+  .js .anim-right {
+    transform: translate3d(0, 22px, 0);
+  }
+  .fab-consult {
+    display: none;
+  }
+  .site-footer {
+    padding-bottom: 92px;
+  }
+  .footer-payments {
+    padding-right: 0;
+  }
+  .mobile-quick-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 380;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.15fr;
+    gap: 8px;
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+    background: rgba(23, 22, 20, 0.96);
+    border-top: 1px solid var(--bronze-line);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transform: translate3d(0, 100%, 0);
+    transition: transform 0.35s var(--ease-out);
+  }
+  .mobile-quick-bar.is-visible {
+    transform: translate3d(0, 0, 0);
+  }
+  .mqb-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 42px;
+    padding: 0 10px;
+    border: 1px solid var(--line-dark);
+    border-radius: var(--radius-btn);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--ink-light);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .mqb-btn svg {
+    color: var(--bronze-light);
+    flex-shrink: 0;
+  }
+  .mqb-primary {
+    background: var(--bronze);
+    border-color: var(--bronze);
+    color: var(--bg-obsidian);
   }
   .prod-pillars {
     grid-template-columns: 1fr;

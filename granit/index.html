@@ -8,9 +8,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=2" />
+  <link rel="stylesheet" href="./styles.css?v=4" />
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   <!-- 1. STAN 71 Stone-Shard Preloader Curtain (dynamically assembles ANY workshop's name) -->
   <div class="preloader" id="preloader" aria-hidden="true">
     <canvas class="preloader-canvas" id="rockCanvas"></canvas>
@@ -245,6 +247,7 @@
           <button type="button" class="filter-tab" data-filter="complex">Комплексы</button>
           <button type="button" class="filter-tab" data-filter="cross">С крестом</button>
         </div>
+        <p class="mobile-swipe-hint" aria-hidden="true">Листайте модели влево →</p>
 
         <div class="works-grid" id="worksGrid">
           <article class="work-card" data-cat="single">
@@ -818,12 +821,31 @@
     </div>
   </footer>
 
-  <!-- Floating Bronze Consultation Button -->
+  <!-- Floating Bronze Consultation Button (Desktop) -->
   <button type="button" class="fab-consult" data-open-modal="Быстрая консультация" aria-label="Получить консультацию">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
       <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
     </svg>
   </button>
+
+  <!-- Mobile Sticky Thumb-Zone Action Bar (<= 720px) -->
+  <div class="mobile-quick-bar" id="mobileQuickBar" aria-label="Быстрая связь">
+    <a href="tel:+78126276306" class="mqb-btn" data-brand-phone-link>
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+      </svg>
+      <span>Позвонить</span>
+    </a>
+    <a href="#contacts" class="mqb-btn" data-brand-tg-link target="_blank" rel="noopener">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/>
+      </svg>
+      <span>Написать</span>
+    </a>
+    <button type="button" class="mqb-btn mqb-primary" data-open-modal="Расчёт памятника с мобильного">
+      <span>Рассчитать</span>
+    </button>
+  </div>
 
   <!-- Consultation Modal Popup (#consultModal) -->
   <div class="modal-overlay" id="consultModal" role="dialog" aria-modal="true" aria-labelledby="consultTitle">
@@ -883,6 +905,6 @@
   </div>
 
   <script src="./presets.js?v=1"></script>
-  <script src="./app.js?v=1"></script>
+  <script src="./app.js?v=3"></script>
 </body>
 </html>
