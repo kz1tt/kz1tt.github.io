@@ -65,7 +65,8 @@
     el.textContent = brand.city;
   });
   document.querySelectorAll('[data-brand-hours]').forEach(function (el) {
-    el.textContent = brand.hours || DEFAULT_BRAND.hours;
+    const h = brand.hours || DEFAULT_BRAND.hours;
+    el.textContent = h.indexOf('00:00') !== -1 ? 'Круглосуточно, без выходных' : h;
   });
   document.querySelectorAll('[data-brand-phone]').forEach(function (el) {
     el.textContent = brand.phoneDisplay;

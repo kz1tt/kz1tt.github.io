@@ -249,8 +249,13 @@ button {
 }
 
 .btn-bronze-outline-light:hover {
-  background: var(--bronze);
-  color: var(--bg-white);
+  background: var(--bg-charcoal);
+  border-color: var(--bg-charcoal);
+  color: var(--ink-light);
+}
+
+.cta-short {
+  display: none;
 }
 
 .btn-charcoal {
@@ -670,7 +675,7 @@ button {
 
 .cat-grid {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 14px;
 }
 
@@ -752,7 +757,7 @@ button {
 
 .works-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 22px;
 }
 
@@ -985,7 +990,7 @@ button {
 
 .stone-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 16px;
 }
 
@@ -1339,7 +1344,7 @@ textarea.field-control {
 
 .footer-payments {
   margin-top: 32px;
-  padding-top: 22px;
+  padding: 22px 68px 10px 0;
   border-top: 1px solid var(--line-dark);
   display: flex;
   flex-wrap: wrap;
@@ -1534,25 +1539,43 @@ textarea.field-control {
     min-height: 58px;
     gap: 8px;
   }
+  .brand {
+    gap: 8px;
+  }
   .brand-monogram {
-    width: 34px;
-    height: 34px;
-    font-size: 16px;
+    width: 30px;
+    height: 30px;
+    font-size: 14px;
   }
   .brand-name {
-    font-size: 17px;
-    max-width: 132px;
+    font-size: 16px;
+    max-width: 148px;
   }
   .brand-tag {
     display: none;
   }
+  .cta-full {
+    display: none;
+  }
+  .cta-short {
+    display: inline;
+  }
   .header-cta-desktop {
-    padding: 7px 11px;
-    min-height: 36px;
+    padding: 7px 10px;
+    min-height: 34px;
     font-size: 10px;
+  }
+  .header-actions {
+    gap: 6px;
   }
   .mobile-icon-btn {
     display: inline-flex;
+    width: 34px;
+    height: 34px;
+  }
+  .burger-btn {
+    width: 34px;
+    height: 34px;
   }
   .hero {
     min-height: 0;
