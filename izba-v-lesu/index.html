@@ -80,6 +80,8 @@ ul {
   --muted: #625e54;
   --tint: color-mix(in srgb, var(--accent) 10%, #faf8f2);
   --ink: color-mix(in srgb, var(--accent) 62%, #252a22);
+  --action-fill: color-mix(in srgb, var(--accent) 42%, #202e28);
+  --action-outline: color-mix(in srgb, var(--action-fill) 67%, var(--paper));
   position: relative;
   width: min(100%, 440px);
   min-height: 100vh;
@@ -155,8 +157,7 @@ ul {
   stroke-width: 1.75;
 }
 .button:hover,
-.icon-button:hover,
-.quick-card:hover {
+.icon-button:hover {
   filter: brightness(0.95);
 }
 .button:disabled {
@@ -164,33 +165,32 @@ ul {
   cursor: default;
 }
 .button.primary {
-  background: var(--ink, #314b3d);
+  background: var(--action-fill, var(--ink, #314b3d));
   color: #fffdf7;
 }
 .button.outline {
-  border-color: var(--line, #e4ded2);
+  border-color: var(--action-outline, var(--line, #e4ded2));
   background: var(--card, #fffdf8);
   color: var(--ink, #314b3d);
+}
+.guide .button {
+  min-height: 46px;
+  border-radius: 6px;
+  font-size: 14px;
 }
 .button .trailing {
   margin-left: auto;
 }
-.host-button {
-  color: var(--ink);
-  padding-inline: 0;
+.guide .host-button {
+  min-height: 44px;
+  padding-inline: 12px;
   font-size: 12px;
-  font-weight: 750;
   white-space: nowrap;
 }
 .host-button svg {
   width: 14px;
   height: 14px;
 }
-.host-button:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
 .hero-image {
   position: relative;
   overflow: hidden;
@@ -345,6 +345,7 @@ ul {
 .quick-grid {
   margin-top: 11px;
   display: grid;
+  gap: 8px;
 }
 .wifi-card {
   display: grid;
@@ -356,7 +357,6 @@ ul {
   background: var(--tint);
   border-radius: 6px;
   padding: 13px;
-  margin-bottom: 7px;
   color: var(--ink);
 }
 .wifi-head {
@@ -412,10 +412,6 @@ ul {
 }
 .wifi-copy {
   grid-column: 1/-1;
-  background: var(--card);
-  border-color: var(--line);
-  border-radius: 5px;
-  min-height: 40px;
 }
 .quick-card {
   display: grid;
@@ -423,13 +419,16 @@ ul {
   align-items: center;
   gap: 9px;
   min-width: 0;
-  min-height: 49px;
-  border: 0;
-  border-bottom: 1px solid var(--line);
-  padding: 4px 0;
-  background: transparent;
+  min-height: 48px;
+  border: 1px solid var(--action-outline);
+  border-radius: 6px;
+  padding: 4px 12px;
+  background: var(--card);
   text-align: left;
   color: var(--ink);
+}
+.quick-card:hover {
+  background: var(--tint);
 }
 .quick-card .tile-icon {
   width: 25px;
@@ -437,7 +436,7 @@ ul {
 }
 .quick-card strong {
   font-size: 14px;
-  font-weight: 750;
+  font-weight: 800;
 }
 .tile-arrow {
   width: 15px;
@@ -447,13 +446,13 @@ ul {
 }
 
 .icon-button {
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   display: grid;
   place-items: center;
-  flex: 0 0 40px;
-  border: 1px solid var(--line, #e4ded2);
-  border-radius: 50%;
+  flex: 0 0 44px;
+  border: 1px solid var(--action-outline, var(--line, #e4ded2));
+  border-radius: 6px;
   background: var(--card, #fffdf8);
   color: var(--ink, #314b3d);
   padding: 0;
@@ -517,8 +516,8 @@ ul {
   width: 44px;
   height: 44px;
   border-radius: 6px;
-  border: 1px solid var(--line);
-  background: var(--card);
+  border: 1px solid var(--action-outline);
+  background: var(--tint);
   color: var(--ink);
   padding: 0;
 }
@@ -526,16 +525,16 @@ ul {
   filter: brightness(0.93);
 }
 .service-add svg {
-  width: 19px;
-  height: 19px;
-  stroke-width: 1.65;
+  width: 21px;
+  height: 21px;
+  stroke-width: 2;
 }
 .service-selected {
   border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
 }
 .service-selected .service-add {
-  background: var(--ink);
-  border-color: var(--ink);
+  background: var(--action-fill);
+  border-color: var(--action-fill);
   color: #fff;
 }
 .service-featured {
@@ -605,7 +604,7 @@ ul {
 }
 .nearby-card {
   display: grid;
-  grid-template-columns: 34px minmax(0, 1fr) 40px;
+  grid-template-columns: 34px minmax(0, 1fr) 44px;
   align-items: center;
   gap: 11px;
   padding: 11px 0;
@@ -641,15 +640,6 @@ ul {
   margin-top: 15px;
   display: grid;
   gap: 7px;
-}
-.review-button {
-  background: var(--ink);
-  color: #fffdf5;
-}
-.feedback-button {
-  border-color: var(--line);
-  background: var(--card);
-  color: var(--ink);
 }
 .guide-footer {
   padding: 27px 0 31px;
@@ -1006,7 +996,7 @@ Error generating stack: `+l.message+`
 `),f=hd(e.reduce((o,d)=>o+d.price,0),a.currency);return`\u0417\u0434\u0440\u0430\u0432\u0441\u0442\u0432\u0443\u0439\u0442\u0435! \u041E\u0442\u0434\u044B\u0445\u0430\u0435\u043C \u0432 \xAB${l}\xBB, \u0445\u043E\u0442\u0438\u043C \u0434\u043E\u0437\u0430\u043A\u0430\u0437\u0430\u0442\u044C:
 ${u}
 \u0418\u0442\u043E\u0433\u043E: ${f}
-\u0416\u0435\u043B\u0430\u0435\u043C\u043E\u0435 \u0432\u0440\u0435\u043C\u044F: ${t||"\u043F\u043E \u0441\u043E\u0433\u043B\u0430\u0441\u043E\u0432\u0430\u043D\u0438\u044E"}.`}var m=Ye(Tf(),1),vc={bath:ff,flame:sf,clock:nf,wood:rf,heart:Pe,shop:Sf,food:Tt,trail:yf,car:of,key:Jt,heat:Cf,home:At},kx=[{left:4,size:4,duration:27,delay:-12},{left:11,size:9,duration:31,delay:-23},{left:18,size:3,duration:22,delay:-19},{left:26,size:4,duration:28,delay:-5},{left:34,size:3,duration:23,delay:-15},{left:41,size:10,duration:33,delay:-7},{left:48,size:2,duration:26,delay:-18},{left:56,size:4,duration:30,delay:-9},{left:62,size:3,duration:24,delay:-22},{left:69,size:9,duration:31,delay:-19},{left:76,size:3,duration:27,delay:-4},{left:83,size:4,duration:30,delay:-26},{left:91,size:8,duration:29,delay:-15},{left:97,size:3,duration:25,delay:-7}];function _x(){return(0,m.jsx)("div",{className:"snowfall","aria-hidden":"true",children:kx.map(({left:a,size:e,duration:t,delay:l})=>(0,m.jsx)("span",{className:e<6?"snow-grain":void 0,style:{left:`${a}%`,width:e,height:e,animationDuration:`${t}s`,animationDelay:`${l}s`},children:e>=6&&(0,m.jsx)(xf,{size:e,strokeWidth:1.5})},a))})}function Ac({photo:a,className:e="",eager:t=!1}){return(0,m.jsx)("img",{className:e,src:a.src,alt:a.alt,loading:t?"eager":"lazy",decoding:"async"})}function bf({title:a,children:e,close:t}){let l=(0,Za.useRef)(null);return(0,Za.useEffect)(()=>{let u=l.current;u&&!u.open&&u.showModal()},[]),(0,m.jsx)("dialog",{ref:l,className:"sheet","aria-labelledby":"sheet-title",onClose:t,onClick:u=>{u.target===u.currentTarget&&l.current?.close()},children:(0,m.jsxs)("div",{className:"sheet-inner",children:[(0,m.jsxs)("header",{className:"sheet-header",children:[(0,m.jsx)("h2",{id:"sheet-title",children:a}),(0,m.jsx)("button",{className:"icon-button",type:"button",onClick:()=>l.current?.close(),"aria-label":"\u0417\u0430\u043A\u0440\u044B\u0442\u044C",children:(0,m.jsx)(vf,{})})]}),e]})})}async function eh(a){try{await navigator.clipboard.writeText(a)}catch{let e=document.activeElement instanceof HTMLElement?document.activeElement:null,t=document.createElement("textarea");t.value=a,t.readOnly=!0,t.style.cssText="position:fixed;left:-1000px;top:0",(document.querySelector("dialog[open]")??document.body).append(t),t.select();try{if(!document.execCommand("copy"))throw new Error("Clipboard unavailable")}finally{t.remove(),e?.focus()}}}function th({house:a,adminUrl:e}){let[t,l]=(0,Za.useState)(null),[u,f]=(0,Za.useState)([]),[o,d]=(0,Za.useState)(""),[n,c]=(0,Za.useState)(""),[h,x]=(0,Za.useState)(""),[s,L]=(0,Za.useState)(""),y=(0,Za.useRef)(void 0),v=Af(a.mapUrl),D=Af(a.reviewUrl),r=a.phone.replace(/[^+\d]/g,""),i=a.services.filter(C=>u.includes(C.id)),p=i.reduce((C,aa)=>C+aa.price,0),g=C=>hd(C,a.currency),I=/^#[a-f\d]{6}$/i.test(a.accent)?a.accent:"#314b3d",w=Array.from(new Map([a.hero,...a.arrival.map(C=>C.photo),...a.services.map(C=>C.photo)].flatMap(C=>C?.credit?[[C.credit.url,C.credit]]:[])).values());(0,Za.useEffect)(()=>()=>window.clearTimeout(y.current),[]);function A(C){window.clearTimeout(y.current),L(C),y.current=window.setTimeout(()=>L(""),2600)}function b(C){f(aa=>aa.includes(C)?aa.filter(Qa=>Qa!==C):[...aa,C])}function K(C,aa=!1){let Qa=KL(a,C);return Qa.length?(0,m.jsxs)("div",{className:"messenger-buttons",children:[aa&&Qa.some(De=>De.manual)&&(0,m.jsxs)(m.Fragment,{children:[(0,m.jsx)("p",{className:"muted",children:"\u0414\u043B\u044F Instagram \u0441\u043A\u043E\u043F\u0438\u0440\u0443\u0439\u0442\u0435 \u0441\u043E\u043E\u0431\u0449\u0435\u043D\u0438\u0435 \u0438 \u0432\u0441\u0442\u0430\u0432\u044C\u0442\u0435 \u0435\u0433\u043E \u0432 \u043F\u0435\u0440\u0435\u043F\u0438\u0441\u043A\u0443."}),(0,m.jsx)("button",{type:"button",className:"button outline",onClick:async()=>{try{await eh(C),x(C)}catch{document.querySelector("dialog[open] .draft-message")?.setAttribute("open","")}},children:h===C?"\u0421\u043E\u043E\u0431\u0449\u0435\u043D\u0438\u0435 \u0441\u043A\u043E\u043F\u0438\u0440\u043E\u0432\u0430\u043D\u043E":"\u0421\u043A\u043E\u043F\u0438\u0440\u043E\u0432\u0430\u0442\u044C \u0441\u043E\u043E\u0431\u0449\u0435\u043D\u0438\u0435"}),(0,m.jsxs)("details",{className:"draft-message",children:[(0,m.jsx)("summary",{children:"\u0422\u0435\u043A\u0441\u0442 \u0441\u043E\u043E\u0431\u0449\u0435\u043D\u0438\u044F"}),(0,m.jsx)("p",{children:C})]})]}),Qa.map(({label:De,url:xd,manual:fh},oh)=>(0,m.jsxs)("a",{href:xd,target:"_blank",rel:"noopener noreferrer",className:`button ${oh===0?"primary":"outline"}`,children:[(0,m.jsx)(mf,{}),fh?"\u041D\u0430\u043F\u0438\u0441\u0430\u0442\u044C \u0432 ":"\u041E\u0442\u043A\u0440\u044B\u0442\u044C ",De,(0,m.jsx)(Me,{className:"trailing"})]},De))]}):(0,m.jsx)("p",{className:"muted",children:"\u0425\u043E\u0437\u044F\u0435\u0432\u0430 \u043F\u043E\u043A\u0430 \u043D\u0435 \u0443\u043A\u0430\u0437\u0430\u043B\u0438 \u043A\u043E\u043D\u0442\u0430\u043A\u0442\u044B \u0434\u043B\u044F \u0441\u0432\u044F\u0437\u0438."})}return(0,m.jsxs)("main",{className:`guide${a.winter?" guide-winter":""}`,style:{"--accent":I},children:[a.winter&&(0,m.jsx)(_x,{}),(0,m.jsxs)("header",{className:"topbar",children:[(0,m.jsxs)("div",{className:"wordmark",children:[(0,m.jsx)(eu,{size:17,"aria-hidden":"true"}),(0,m.jsx)("span",{children:"\u0413\u0438\u0434 \u0433\u043E\u0441\u0442\u044F"})]}),(0,m.jsxs)("button",{className:"button host-button",type:"button",onClick:()=>l("contact"),children:["\u041D\u0430\u043F\u0438\u0441\u0430\u0442\u044C \u0445\u043E\u0437\u044F\u0435\u0432\u0430\u043C ",(0,m.jsx)(Me,{"aria-hidden":"true"})]})]}),(0,m.jsxs)("section",{className:"hero","aria-labelledby":"house-title",children:[(0,m.jsx)("div",{className:"hero-image",children:(0,m.jsx)(Ac,{photo:a.hero,className:"hero-photo",eager:!0})}),(0,m.jsxs)("div",{className:"hero-copy",children:[(0,m.jsx)("h1",{id:"house-title",children:a.name}),a.unit&&(0,m.jsx)("span",{className:"unit-label",children:a.unit}),(0,m.jsxs)("p",{children:[(0,m.jsx)(Wt,{size:14,"aria-hidden":"true"}),a.location]})]})]}),(0,m.jsxs)("section",{className:"welcome inner","aria-label":"\u041F\u0440\u0438\u0432\u0435\u0442\u0441\u0442\u0432\u0438\u0435 \u043E\u0442 \u0445\u043E\u0437\u044F\u0438\u043D\u0430",children:[(0,m.jsx)("p",{children:a.greeting}),a.host&&(0,m.jsx)("p",{className:"signature",children:a.host})]}),(0,m.jsxs)("section",{className:"guide-section inner essentials","aria-labelledby":"essentials-heading",children:[(0,m.jsx)("h2",{id:"essentials-heading",children:"\u0412\u0441\u0451 \u0434\u043B\u044F \u0437\u0430\u0435\u0437\u0434\u0430"}),(0,m.jsxs)("div",{className:"quick-grid",children:[(0,m.jsxs)("div",{className:"wifi-card",children:[(0,m.jsxs)("div",{className:"wifi-head",children:[(0,m.jsx)("span",{className:"tile-icon",children:(0,m.jsx)(If,{})}),(0,m.jsxs)("div",{children:[(0,m.jsx)("h3",{children:"Wi\u2011Fi"}),(0,m.jsx)("span",{children:a.wifi.network||"\u0421\u0435\u0442\u044C \u043D\u0435 \u0443\u043A\u0430\u0437\u0430\u043D\u0430"})]})]}),(0,m.jsxs)("div",{className:"wifi-password",children:[(0,m.jsx)("span",{children:a.demo?"\u0414\u0435\u043C\u043E-\u043F\u0430\u0440\u043E\u043B\u044C":"\u041F\u0430\u0440\u043E\u043B\u044C"}),(0,m.jsx)("strong",{children:a.wifi.password||"\u2014"})]}),(0,m.jsxs)("button",{type:"button",className:"button wifi-copy",disabled:!a.wifi.password,onClick:async()=>{try{await eh(a.wifi.password),A("\u0421\u043A\u043E\u043F\u0438\u0440\u043E\u0432\u0430\u043D\u043E!")}catch{A("\u0412\u044B\u0434\u0435\u043B\u0438\u0442\u0435 \u043F\u0430\u0440\u043E\u043B\u044C \u0438 \u0441\u043A\u043E\u043F\u0438\u0440\u0443\u0439\u0442\u0435 \u0432\u0440\u0443\u0447\u043D\u0443\u044E")}},children:[(0,m.jsx)(cf,{})," \u0421\u043A\u043E\u043F\u0438\u0440\u043E\u0432\u0430\u0442\u044C \u043F\u0430\u0440\u043E\u043B\u044C"]})]}),(0,m.jsxs)("button",{type:"button",className:"quick-card",onClick:()=>l("arrival"),children:[(0,m.jsx)("span",{className:"tile-icon",children:(0,m.jsx)(Jt,{})}),(0,m.jsx)("strong",{children:"\u0417\u0430\u0441\u0435\u043B\u0435\u043D\u0438\u0435"}),(0,m.jsx)(Wl,{className:"tile-arrow","aria-hidden":"true"})]}),v&&(0,m.jsxs)("a",{className:"quick-card",href:v,target:"_blank",rel:"noopener noreferrer",children:[(0,m.jsx)("span",{className:"tile-icon",children:(0,m.jsx)(Wt,{})}),(0,m.jsx)("strong",{children:"\u041A\u0430\u043A \u0434\u043E\u0431\u0440\u0430\u0442\u044C\u0441\u044F"}),(0,m.jsx)(Me,{className:"tile-arrow","aria-hidden":"true"})]})]})]}),a.services.length>0&&(0,m.jsxs)("section",{className:"guide-section inner","aria-labelledby":"services-heading",children:[(0,m.jsx)("h2",{id:"services-heading",children:"\u0411\u0430\u043D\u044F, \u0447\u0430\u043D \u0438 \u0434\u0440\u0443\u0433\u0438\u0435 \u0443\u0441\u043B\u0443\u0433\u0438"}),(0,m.jsx)("div",{className:"services-grid",children:a.services.map((C,aa)=>{let Qa=vc[C.icon]??Pe,De=u.includes(C.id),xd=aa===0&&!!C.photo;return(0,m.jsxs)("article",{className:`service-card${xd?" service-featured":""}${De?" service-selected":""}`,children:[C.photo?(0,m.jsx)(Ac,{photo:C.photo,className:"service-photo"}):(0,m.jsx)("span",{className:"tile-icon service-icon",children:(0,m.jsx)(Qa,{})}),(0,m.jsxs)("div",{className:"service-info",children:[(0,m.jsx)("h3",{children:C.name}),(0,m.jsx)("p",{children:C.description}),(0,m.jsxs)("strong",{children:[g(C.price),C.example&&(0,m.jsx)("small",{className:"example-label",children:"\u041F\u0440\u0438\u043C\u0435\u0440 \u0443\u0441\u043B\u0443\u0433\u0438"})]})]}),(0,m.jsx)("button",{type:"button",className:"service-add","aria-label":`${De?"\u0423\u0431\u0440\u0430\u0442\u044C":"\u0414\u043E\u0431\u0430\u0432\u0438\u0442\u044C"}: ${C.name}`,"aria-pressed":De,onClick:()=>b(C.id),children:De?(0,m.jsx)($l,{}):(0,m.jsx)(hf,{})})]},C.id)})})]}),(0,m.jsxs)("section",{className:"guide-section inner",id:"house-notes","aria-labelledby":"notes-heading",children:[(0,m.jsx)("h2",{id:"notes-heading",children:"\u041F\u0430\u043C\u044F\u0442\u043A\u0438 \u043F\u043E \u0434\u043E\u043C\u0443"}),(0,m.jsx)("div",{className:"notes-list",children:a.notes.map(C=>{let aa=vc[C.icon];return(0,m.jsxs)("details",{children:[(0,m.jsxs)("summary",{children:[(0,m.jsx)("span",{className:"tile-icon",children:(0,m.jsx)(aa,{})}),(0,m.jsx)("strong",{children:C.title}),(0,m.jsx)(df,{className:"chevron"})]}),(0,m.jsx)("p",{children:C.text})]},C.title)})})]}),(0,m.jsxs)("section",{className:"guide-section inner","aria-labelledby":"nearby-heading",children:[(0,m.jsx)("div",{className:"section-title",children:(0,m.jsxs)("div",{children:[(0,m.jsx)("h2",{id:"nearby-heading",children:"\u0427\u0442\u043E \u0440\u044F\u0434\u043E\u043C"}),a.nearbyCaption&&(0,m.jsx)("p",{children:a.nearbyCaption})]})}),(0,m.jsx)("div",{className:"nearby-list",children:a.nearby.map(C=>{let aa=vc[C.icon],Qa=Af(C.url);return(0,m.jsxs)("article",{className:"nearby-card",children:[(0,m.jsx)("span",{className:"tile-icon",children:(0,m.jsx)(aa,{})}),(0,m.jsxs)("div",{children:[(0,m.jsx)("h3",{children:C.name}),(0,m.jsx)("p",{children:C.description}),(0,m.jsx)("small",{children:C.distance})]}),Qa&&(0,m.jsx)("a",{className:"icon-button",href:Qa,target:"_blank",rel:"noopener noreferrer","aria-label":`\u041D\u0430 \u043A\u0430\u0440\u0442\u0435: ${C.name}`,children:(0,m.jsx)(Me,{})})]},C.name)})})]}),(0,m.jsxs)("section",{className:"feedback inner","aria-labelledby":"feedback-heading",children:[(0,m.jsx)("h2",{id:"feedback-heading",children:"\u041A\u0430\u043A \u043F\u0440\u043E\u0445\u043E\u0434\u0438\u0442 \u0432\u0430\u0448 \u043E\u0442\u0434\u044B\u0445?"}),(0,m.jsx)("p",{children:"\u0415\u0441\u043B\u0438 \u0447\u0442\u043E-\u0442\u043E \u043F\u043E\u043D\u0430\u0434\u043E\u0431\u0438\u0442\u0441\u044F, \u043D\u0430\u043F\u0438\u0448\u0438\u0442\u0435. \u041F\u043E\u0441\u0442\u0430\u0440\u0430\u0435\u043C\u0441\u044F \u043F\u043E\u043C\u043E\u0447\u044C \u0441\u0440\u0430\u0437\u0443."}),(0,m.jsxs)("div",{className:"feedback-actions",children:[(0,m.jsxs)("button",{className:"button review-button",type:"button",onClick:()=>l("review"),children:[(0,m.jsx)(au,{})," \u0412\u0441\u0451 \u0441\u0443\u043F\u0435\u0440!"]}),(0,m.jsxs)("button",{className:"button feedback-button",type:"button",onClick:()=>l("feedback"),children:["\u0415\u0441\u0442\u044C \u0432\u043E\u043F\u0440\u043E\u0441 \u0438\u043B\u0438 \u0437\u0430\u043C\u0435\u0447\u0430\u043D\u0438\u0435 ",(0,m.jsx)(Wl,{})]})]})]}),(0,m.jsxs)("footer",{className:"guide-footer inner",children:[(0,m.jsx)(eu,{size:22}),(0,m.jsx)("strong",{children:a.name}),w.length>0&&(0,m.jsxs)("details",{className:"credits",children:[(0,m.jsx)("summary",{children:"\u0410\u0432\u0442\u043E\u0440\u044B \u0444\u043E\u0442\u043E\u0433\u0440\u0430\u0444\u0438\u0439"}),w.map(C=>(0,m.jsx)("a",{href:Af(C.url),target:"_blank",rel:"noopener noreferrer",children:C.name},C.url))]}),e&&(0,m.jsx)("a",{className:"setup-link",href:e,children:"\u041D\u0430\u0441\u0442\u0440\u043E\u0438\u0442\u044C \u0434\u0435\u043C\u043E"})]}),i.length>0&&(0,m.jsx)("div",{className:"cart-bar",children:(0,m.jsxs)("div",{className:"cart-content",children:[(0,m.jsxs)("div",{className:"cart-total",children:[(0,m.jsx)(gf,{}),(0,m.jsxs)("div",{children:[(0,m.jsx)("span",{children:"\u041A \u0437\u0430\u043A\u0430\u0437\u0443"}),(0,m.jsx)("strong",{children:g(p)})]})]}),(0,m.jsxs)("button",{className:"button primary",type:"button",onClick:()=>l("order"),children:["\u0417\u0430\u043A\u0430\u0437\u0430\u0442\u044C \u0445\u043E\u0437\u044F\u0438\u043D\u0443 ",(0,m.jsx)("span",{children:i.length})]})]})}),(0,m.jsx)("div",{className:`toast${s?" toast-visible":""}`,role:"status",children:s&&(0,m.jsxs)(m.Fragment,{children:[(0,m.jsx)($l,{size:18}),s]})}),t==="arrival"&&(0,m.jsxs)(bf,{title:"\u0417\u0430\u0441\u0435\u043B\u0435\u043D\u0438\u0435",close:()=>l(null),children:[(0,m.jsxs)("div",{className:"stay-times",children:[(0,m.jsxs)("span",{children:["\u0417\u0430\u0435\u0437\u0434 ",(0,m.jsx)("strong",{children:a.checkIn||"\u043F\u043E \u0441\u043E\u0433\u043B\u0430\u0441\u043E\u0432\u0430\u043D\u0438\u044E"})]}),(0,m.jsxs)("span",{children:["\u0412\u044B\u0435\u0437\u0434 ",(0,m.jsx)("strong",{children:a.checkOut||"\u043F\u043E \u0441\u043E\u0433\u043B\u0430\u0441\u043E\u0432\u0430\u043D\u0438\u044E"})]})]}),(0,m.jsx)("ol",{className:"arrival-list",children:a.arrival.map(C=>(0,m.jsx)("li",{children:(0,m.jsxs)("div",{children:[(0,m.jsx)("h3",{children:C.title}),(0,m.jsx)("p",{children:C.text}),C.photo&&(0,m.jsx)(Ac,{photo:C.photo})]})},C.id))}),a.lockCode&&(0,m.jsxs)("div",{className:"lock-code",children:[(0,m.jsx)(Jt,{}),(0,m.jsx)("span",{children:"\u041A\u043E\u0434 \u043A\u0435\u0439\u0431\u043E\u043A\u0441\u0430"}),(0,m.jsx)("strong",{children:a.lockCode})]}),v&&(0,m.jsxs)("a",{className:"button outline",href:v,target:"_blank",rel:"noopener noreferrer",children:[(0,m.jsx)(Wt,{})," \u041E\u0442\u043A\u0440\u044B\u0442\u044C \u043A\u0430\u0440\u0442\u0443 ",(0,m.jsx)(Me,{className:"trailing"})]})]}),t==="contact"&&(0,m.jsxs)(bf,{title:"\u0421\u0432\u044F\u0437\u044C \u0441 \u0445\u043E\u0437\u044F\u0438\u043D\u043E\u043C",close:()=>l(null),children:[(0,m.jsx)("p",{className:"sheet-intro",children:a.host?`${a.host} \u043D\u0430 \u0441\u0432\u044F\u0437\u0438.`:"\u041D\u0430\u043F\u0438\u0448\u0438\u0442\u0435 \u0445\u043E\u0437\u044F\u0435\u0432\u0430\u043C \u0434\u043E\u043C\u0438\u043A\u0430."}),K(`\u0417\u0434\u0440\u0430\u0432\u0441\u0442\u0432\u0443\u0439\u0442\u0435! \u041C\u044B \u043E\u0442\u0434\u044B\u0445\u0430\u0435\u043C \u0432 \xAB${a.name}\xBB.`),r&&(0,m.jsxs)("a",{className:"button outline contact-phone",href:`tel:${r}`,children:[(0,m.jsx)(Lf,{})," \u041F\u043E\u0437\u0432\u043E\u043D\u0438\u0442\u044C \xB7 ",a.phone]})]}),t==="feedback"&&(0,m.jsxs)(bf,{title:"\u041D\u0430\u043F\u0438\u0441\u0430\u0442\u044C \u0445\u043E\u0437\u044F\u0438\u043D\u0443",close:()=>l(null),children:[(0,m.jsxs)("label",{className:"guest-field",children:["\u0412\u0430\u0448 \u0432\u043E\u043F\u0440\u043E\u0441 \u0438\u043B\u0438 \u0437\u0430\u043C\u0435\u0447\u0430\u043D\u0438\u0435",(0,m.jsx)("textarea",{rows:4,maxLength:1e3,value:n,onChange:C=>c(C.target.value),placeholder:"\u0420\u0430\u0441\u0441\u043A\u0430\u0436\u0438\u0442\u0435, \u0447\u0435\u043C \u043C\u044B \u043C\u043E\u0436\u0435\u043C \u043F\u043E\u043C\u043E\u0447\u044C"})]}),K(`\u0417\u0434\u0440\u0430\u0432\u0441\u0442\u0432\u0443\u0439\u0442\u0435! \u041C\u044B \u043E\u0442\u0434\u044B\u0445\u0430\u0435\u043C \u0432 \xAB${a.name}\xBB.${n.trim()?`
+\u0416\u0435\u043B\u0430\u0435\u043C\u043E\u0435 \u0432\u0440\u0435\u043C\u044F: ${t||"\u043F\u043E \u0441\u043E\u0433\u043B\u0430\u0441\u043E\u0432\u0430\u043D\u0438\u044E"}.`}var m=Ye(Tf(),1),vc={bath:ff,flame:sf,clock:nf,wood:rf,heart:Pe,shop:Sf,food:Tt,trail:yf,car:of,key:Jt,heat:Cf,home:At},kx=[{left:4,size:4,duration:27,delay:-12},{left:11,size:9,duration:31,delay:-23},{left:18,size:3,duration:22,delay:-19},{left:26,size:4,duration:28,delay:-5},{left:34,size:3,duration:23,delay:-15},{left:41,size:10,duration:33,delay:-7},{left:48,size:2,duration:26,delay:-18},{left:56,size:4,duration:30,delay:-9},{left:62,size:3,duration:24,delay:-22},{left:69,size:9,duration:31,delay:-19},{left:76,size:3,duration:27,delay:-4},{left:83,size:4,duration:30,delay:-26},{left:91,size:8,duration:29,delay:-15},{left:97,size:3,duration:25,delay:-7}];function _x(){return(0,m.jsx)("div",{className:"snowfall","aria-hidden":"true",children:kx.map(({left:a,size:e,duration:t,delay:l})=>(0,m.jsx)("span",{className:e<6?"snow-grain":void 0,style:{left:`${a}%`,width:e,height:e,animationDuration:`${t}s`,animationDelay:`${l}s`},children:e>=6&&(0,m.jsx)(xf,{size:e,strokeWidth:1.5})},a))})}function Ac({photo:a,className:e="",eager:t=!1}){return(0,m.jsx)("img",{className:e,src:a.src,alt:a.alt,loading:t?"eager":"lazy",decoding:"async"})}function bf({title:a,children:e,close:t}){let l=(0,Za.useRef)(null);return(0,Za.useEffect)(()=>{let u=l.current;u&&!u.open&&u.showModal()},[]),(0,m.jsx)("dialog",{ref:l,className:"sheet","aria-labelledby":"sheet-title",onClose:t,onClick:u=>{u.target===u.currentTarget&&l.current?.close()},children:(0,m.jsxs)("div",{className:"sheet-inner",children:[(0,m.jsxs)("header",{className:"sheet-header",children:[(0,m.jsx)("h2",{id:"sheet-title",children:a}),(0,m.jsx)("button",{className:"icon-button",type:"button",onClick:()=>l.current?.close(),"aria-label":"\u0417\u0430\u043A\u0440\u044B\u0442\u044C",children:(0,m.jsx)(vf,{})})]}),e]})})}async function eh(a){try{await navigator.clipboard.writeText(a)}catch{let e=document.activeElement instanceof HTMLElement?document.activeElement:null,t=document.createElement("textarea");t.value=a,t.readOnly=!0,t.style.cssText="position:fixed;left:-1000px;top:0",(document.querySelector("dialog[open]")??document.body).append(t),t.select();try{if(!document.execCommand("copy"))throw new Error("Clipboard unavailable")}finally{t.remove(),e?.focus()}}}function th({house:a,adminUrl:e}){let[t,l]=(0,Za.useState)(null),[u,f]=(0,Za.useState)([]),[o,d]=(0,Za.useState)(""),[n,c]=(0,Za.useState)(""),[h,x]=(0,Za.useState)(""),[s,L]=(0,Za.useState)(""),y=(0,Za.useRef)(void 0),v=Af(a.mapUrl),D=Af(a.reviewUrl),r=a.phone.replace(/[^+\d]/g,""),i=a.services.filter(C=>u.includes(C.id)),p=i.reduce((C,aa)=>C+aa.price,0),g=C=>hd(C,a.currency),I=/^#[a-f\d]{6}$/i.test(a.accent)?a.accent:"#314b3d",w=Array.from(new Map([a.hero,...a.arrival.map(C=>C.photo),...a.services.map(C=>C.photo)].flatMap(C=>C?.credit?[[C.credit.url,C.credit]]:[])).values());(0,Za.useEffect)(()=>()=>window.clearTimeout(y.current),[]);function A(C){window.clearTimeout(y.current),L(C),y.current=window.setTimeout(()=>L(""),2600)}function b(C){f(aa=>aa.includes(C)?aa.filter(Qa=>Qa!==C):[...aa,C])}function K(C,aa=!1){let Qa=KL(a,C);return Qa.length?(0,m.jsxs)("div",{className:"messenger-buttons",children:[aa&&Qa.some(De=>De.manual)&&(0,m.jsxs)(m.Fragment,{children:[(0,m.jsx)("p",{className:"muted",children:"\u0414\u043B\u044F Instagram \u0441\u043A\u043E\u043F\u0438\u0440\u0443\u0439\u0442\u0435 \u0441\u043E\u043E\u0431\u0449\u0435\u043D\u0438\u0435 \u0438 \u0432\u0441\u0442\u0430\u0432\u044C\u0442\u0435 \u0435\u0433\u043E \u0432 \u043F\u0435\u0440\u0435\u043F\u0438\u0441\u043A\u0443."}),(0,m.jsx)("button",{type:"button",className:"button outline",onClick:async()=>{try{await eh(C),x(C)}catch{document.querySelector("dialog[open] .draft-message")?.setAttribute("open","")}},children:h===C?"\u0421\u043E\u043E\u0431\u0449\u0435\u043D\u0438\u0435 \u0441\u043A\u043E\u043F\u0438\u0440\u043E\u0432\u0430\u043D\u043E":"\u0421\u043A\u043E\u043F\u0438\u0440\u043E\u0432\u0430\u0442\u044C \u0441\u043E\u043E\u0431\u0449\u0435\u043D\u0438\u0435"}),(0,m.jsxs)("details",{className:"draft-message",children:[(0,m.jsx)("summary",{children:"\u0422\u0435\u043A\u0441\u0442 \u0441\u043E\u043E\u0431\u0449\u0435\u043D\u0438\u044F"}),(0,m.jsx)("p",{children:C})]})]}),Qa.map(({label:De,url:xd,manual:fh},oh)=>(0,m.jsxs)("a",{href:xd,target:"_blank",rel:"noopener noreferrer",className:`button ${oh===0?"primary":"outline"}`,children:[(0,m.jsx)(mf,{}),fh?"\u041D\u0430\u043F\u0438\u0441\u0430\u0442\u044C \u0432 ":"\u041E\u0442\u043A\u0440\u044B\u0442\u044C ",De,(0,m.jsx)(Me,{className:"trailing"})]},De))]}):(0,m.jsx)("p",{className:"muted",children:"\u0425\u043E\u0437\u044F\u0435\u0432\u0430 \u043F\u043E\u043A\u0430 \u043D\u0435 \u0443\u043A\u0430\u0437\u0430\u043B\u0438 \u043A\u043E\u043D\u0442\u0430\u043A\u0442\u044B \u0434\u043B\u044F \u0441\u0432\u044F\u0437\u0438."})}return(0,m.jsxs)("main",{className:`guide${a.winter?" guide-winter":""}`,style:{"--accent":I},children:[a.winter&&(0,m.jsx)(_x,{}),(0,m.jsxs)("header",{className:"topbar",children:[(0,m.jsxs)("div",{className:"wordmark",children:[(0,m.jsx)(eu,{size:17,"aria-hidden":"true"}),(0,m.jsx)("span",{children:"\u0413\u0438\u0434 \u0433\u043E\u0441\u0442\u044F"})]}),(0,m.jsxs)("button",{className:"button primary host-button",type:"button",onClick:()=>l("contact"),children:["\u041D\u0430\u043F\u0438\u0441\u0430\u0442\u044C \u0445\u043E\u0437\u044F\u0435\u0432\u0430\u043C ",(0,m.jsx)(Me,{"aria-hidden":"true"})]})]}),(0,m.jsxs)("section",{className:"hero","aria-labelledby":"house-title",children:[(0,m.jsx)("div",{className:"hero-image",children:(0,m.jsx)(Ac,{photo:a.hero,className:"hero-photo",eager:!0})}),(0,m.jsxs)("div",{className:"hero-copy",children:[(0,m.jsx)("h1",{id:"house-title",children:a.name}),a.unit&&(0,m.jsx)("span",{className:"unit-label",children:a.unit}),(0,m.jsxs)("p",{children:[(0,m.jsx)(Wt,{size:14,"aria-hidden":"true"}),a.location]})]})]}),(0,m.jsxs)("section",{className:"welcome inner","aria-label":"\u041F\u0440\u0438\u0432\u0435\u0442\u0441\u0442\u0432\u0438\u0435 \u043E\u0442 \u0445\u043E\u0437\u044F\u0438\u043D\u0430",children:[(0,m.jsx)("p",{children:a.greeting}),a.host&&(0,m.jsx)("p",{className:"signature",children:a.host})]}),(0,m.jsxs)("section",{className:"guide-section inner essentials","aria-labelledby":"essentials-heading",children:[(0,m.jsx)("h2",{id:"essentials-heading",children:"\u0412\u0441\u0451 \u0434\u043B\u044F \u0437\u0430\u0435\u0437\u0434\u0430"}),(0,m.jsxs)("div",{className:"quick-grid",children:[(0,m.jsxs)("div",{className:"wifi-card",children:[(0,m.jsxs)("div",{className:"wifi-head",children:[(0,m.jsx)("span",{className:"tile-icon",children:(0,m.jsx)(If,{})}),(0,m.jsxs)("div",{children:[(0,m.jsx)("h3",{children:"Wi\u2011Fi"}),(0,m.jsx)("span",{children:a.wifi.network||"\u0421\u0435\u0442\u044C \u043D\u0435 \u0443\u043A\u0430\u0437\u0430\u043D\u0430"})]})]}),(0,m.jsxs)("div",{className:"wifi-password",children:[(0,m.jsx)("span",{children:a.demo?"\u0414\u0435\u043C\u043E-\u043F\u0430\u0440\u043E\u043B\u044C":"\u041F\u0430\u0440\u043E\u043B\u044C"}),(0,m.jsx)("strong",{children:a.wifi.password||"\u2014"})]}),(0,m.jsxs)("button",{type:"button",className:"button primary wifi-copy",disabled:!a.wifi.password,onClick:async()=>{try{await eh(a.wifi.password),A("\u0421\u043A\u043E\u043F\u0438\u0440\u043E\u0432\u0430\u043D\u043E!")}catch{A("\u0412\u044B\u0434\u0435\u043B\u0438\u0442\u0435 \u043F\u0430\u0440\u043E\u043B\u044C \u0438 \u0441\u043A\u043E\u043F\u0438\u0440\u0443\u0439\u0442\u0435 \u0432\u0440\u0443\u0447\u043D\u0443\u044E")}},children:[(0,m.jsx)(cf,{})," \u0421\u043A\u043E\u043F\u0438\u0440\u043E\u0432\u0430\u0442\u044C \u043F\u0430\u0440\u043E\u043B\u044C"]})]}),(0,m.jsxs)("button",{type:"button",className:"quick-card",onClick:()=>l("arrival"),children:[(0,m.jsx)("span",{className:"tile-icon",children:(0,m.jsx)(Jt,{})}),(0,m.jsx)("strong",{children:"\u0417\u0430\u0441\u0435\u043B\u0435\u043D\u0438\u0435"}),(0,m.jsx)(Wl,{className:"tile-arrow","aria-hidden":"true"})]}),v&&(0,m.jsxs)("a",{className:"quick-card",href:v,target:"_blank",rel:"noopener noreferrer",children:[(0,m.jsx)("span",{className:"tile-icon",children:(0,m.jsx)(Wt,{})}),(0,m.jsx)("strong",{children:"\u041A\u0430\u043A \u0434\u043E\u0431\u0440\u0430\u0442\u044C\u0441\u044F"}),(0,m.jsx)(Me,{className:"tile-arrow","aria-hidden":"true"})]})]})]}),a.services.length>0&&(0,m.jsxs)("section",{className:"guide-section inner","aria-labelledby":"services-heading",children:[(0,m.jsx)("h2",{id:"services-heading",children:"\u0411\u0430\u043D\u044F, \u0447\u0430\u043D \u0438 \u0434\u0440\u0443\u0433\u0438\u0435 \u0443\u0441\u043B\u0443\u0433\u0438"}),(0,m.jsx)("div",{className:"services-grid",children:a.services.map((C,aa)=>{let Qa=vc[C.icon]??Pe,De=u.includes(C.id),xd=aa===0&&!!C.photo;return(0,m.jsxs)("article",{className:`service-card${xd?" service-featured":""}${De?" service-selected":""}`,children:[C.photo?(0,m.jsx)(Ac,{photo:C.photo,className:"service-photo"}):(0,m.jsx)("span",{className:"tile-icon service-icon",children:(0,m.jsx)(Qa,{})}),(0,m.jsxs)("div",{className:"service-info",children:[(0,m.jsx)("h3",{children:C.name}),(0,m.jsx)("p",{children:C.description}),(0,m.jsxs)("strong",{children:[g(C.price),C.example&&(0,m.jsx)("small",{className:"example-label",children:"\u041F\u0440\u0438\u043C\u0435\u0440 \u0443\u0441\u043B\u0443\u0433\u0438"})]})]}),(0,m.jsx)("button",{type:"button",className:"service-add","aria-label":`${De?"\u0423\u0431\u0440\u0430\u0442\u044C":"\u0414\u043E\u0431\u0430\u0432\u0438\u0442\u044C"}: ${C.name}`,"aria-pressed":De,onClick:()=>b(C.id),children:De?(0,m.jsx)($l,{}):(0,m.jsx)(hf,{})})]},C.id)})})]}),(0,m.jsxs)("section",{className:"guide-section inner",id:"house-notes","aria-labelledby":"notes-heading",children:[(0,m.jsx)("h2",{id:"notes-heading",children:"\u041F\u0430\u043C\u044F\u0442\u043A\u0438 \u043F\u043E \u0434\u043E\u043C\u0443"}),(0,m.jsx)("div",{className:"notes-list",children:a.notes.map(C=>{let aa=vc[C.icon];return(0,m.jsxs)("details",{children:[(0,m.jsxs)("summary",{children:[(0,m.jsx)("span",{className:"tile-icon",children:(0,m.jsx)(aa,{})}),(0,m.jsx)("strong",{children:C.title}),(0,m.jsx)(df,{className:"chevron"})]}),(0,m.jsx)("p",{children:C.text})]},C.title)})})]}),(0,m.jsxs)("section",{className:"guide-section inner","aria-labelledby":"nearby-heading",children:[(0,m.jsx)("div",{className:"section-title",children:(0,m.jsxs)("div",{children:[(0,m.jsx)("h2",{id:"nearby-heading",children:"\u0427\u0442\u043E \u0440\u044F\u0434\u043E\u043C"}),a.nearbyCaption&&(0,m.jsx)("p",{children:a.nearbyCaption})]})}),(0,m.jsx)("div",{className:"nearby-list",children:a.nearby.map(C=>{let aa=vc[C.icon],Qa=Af(C.url);return(0,m.jsxs)("article",{className:"nearby-card",children:[(0,m.jsx)("span",{className:"tile-icon",children:(0,m.jsx)(aa,{})}),(0,m.jsxs)("div",{children:[(0,m.jsx)("h3",{children:C.name}),(0,m.jsx)("p",{children:C.description}),(0,m.jsx)("small",{children:C.distance})]}),Qa&&(0,m.jsx)("a",{className:"icon-button",href:Qa,target:"_blank",rel:"noopener noreferrer","aria-label":`\u041D\u0430 \u043A\u0430\u0440\u0442\u0435: ${C.name}`,children:(0,m.jsx)(Me,{})})]},C.name)})})]}),(0,m.jsxs)("section",{className:"feedback inner","aria-labelledby":"feedback-heading",children:[(0,m.jsx)("h2",{id:"feedback-heading",children:"\u041A\u0430\u043A \u043F\u0440\u043E\u0445\u043E\u0434\u0438\u0442 \u0432\u0430\u0448 \u043E\u0442\u0434\u044B\u0445?"}),(0,m.jsx)("p",{children:"\u0415\u0441\u043B\u0438 \u0447\u0442\u043E-\u0442\u043E \u043F\u043E\u043D\u0430\u0434\u043E\u0431\u0438\u0442\u0441\u044F, \u043D\u0430\u043F\u0438\u0448\u0438\u0442\u0435. \u041F\u043E\u0441\u0442\u0430\u0440\u0430\u0435\u043C\u0441\u044F \u043F\u043E\u043C\u043E\u0447\u044C \u0441\u0440\u0430\u0437\u0443."}),(0,m.jsxs)("div",{className:"feedback-actions",children:[(0,m.jsxs)("button",{className:"button primary",type:"button",onClick:()=>l("review"),children:[(0,m.jsx)(au,{})," \u0412\u0441\u0451 \u0441\u0443\u043F\u0435\u0440!"]}),(0,m.jsxs)("button",{className:"button outline",type:"button",onClick:()=>l("feedback"),children:["\u0415\u0441\u0442\u044C \u0432\u043E\u043F\u0440\u043E\u0441 \u0438\u043B\u0438 \u0437\u0430\u043C\u0435\u0447\u0430\u043D\u0438\u0435 ",(0,m.jsx)(Wl,{})]})]})]}),(0,m.jsxs)("footer",{className:"guide-footer inner",children:[(0,m.jsx)(eu,{size:22}),(0,m.jsx)("strong",{children:a.name}),w.length>0&&(0,m.jsxs)("details",{className:"credits",children:[(0,m.jsx)("summary",{children:"\u0410\u0432\u0442\u043E\u0440\u044B \u0444\u043E\u0442\u043E\u0433\u0440\u0430\u0444\u0438\u0439"}),w.map(C=>(0,m.jsx)("a",{href:Af(C.url),target:"_blank",rel:"noopener noreferrer",children:C.name},C.url))]}),e&&(0,m.jsx)("a",{className:"setup-link",href:e,children:"\u041D\u0430\u0441\u0442\u0440\u043E\u0438\u0442\u044C \u0434\u0435\u043C\u043E"})]}),i.length>0&&(0,m.jsx)("div",{className:"cart-bar",children:(0,m.jsxs)("div",{className:"cart-content",children:[(0,m.jsxs)("div",{className:"cart-total",children:[(0,m.jsx)(gf,{}),(0,m.jsxs)("div",{children:[(0,m.jsx)("span",{children:"\u041A \u0437\u0430\u043A\u0430\u0437\u0443"}),(0,m.jsx)("strong",{children:g(p)})]})]}),(0,m.jsxs)("button",{className:"button primary",type:"button",onClick:()=>l("order"),children:["\u0417\u0430\u043A\u0430\u0437\u0430\u0442\u044C \u0445\u043E\u0437\u044F\u0438\u043D\u0443 ",(0,m.jsx)("span",{children:i.length})]})]})}),(0,m.jsx)("div",{className:`toast${s?" toast-visible":""}`,role:"status",children:s&&(0,m.jsxs)(m.Fragment,{children:[(0,m.jsx)($l,{size:18}),s]})}),t==="arrival"&&(0,m.jsxs)(bf,{title:"\u0417\u0430\u0441\u0435\u043B\u0435\u043D\u0438\u0435",close:()=>l(null),children:[(0,m.jsxs)("div",{className:"stay-times",children:[(0,m.jsxs)("span",{children:["\u0417\u0430\u0435\u0437\u0434 ",(0,m.jsx)("strong",{children:a.checkIn||"\u043F\u043E \u0441\u043E\u0433\u043B\u0430\u0441\u043E\u0432\u0430\u043D\u0438\u044E"})]}),(0,m.jsxs)("span",{children:["\u0412\u044B\u0435\u0437\u0434 ",(0,m.jsx)("strong",{children:a.checkOut||"\u043F\u043E \u0441\u043E\u0433\u043B\u0430\u0441\u043E\u0432\u0430\u043D\u0438\u044E"})]})]}),(0,m.jsx)("ol",{className:"arrival-list",children:a.arrival.map(C=>(0,m.jsx)("li",{children:(0,m.jsxs)("div",{children:[(0,m.jsx)("h3",{children:C.title}),(0,m.jsx)("p",{children:C.text}),C.photo&&(0,m.jsx)(Ac,{photo:C.photo})]})},C.id))}),a.lockCode&&(0,m.jsxs)("div",{className:"lock-code",children:[(0,m.jsx)(Jt,{}),(0,m.jsx)("span",{children:"\u041A\u043E\u0434 \u043A\u0435\u0439\u0431\u043E\u043A\u0441\u0430"}),(0,m.jsx)("strong",{children:a.lockCode})]}),v&&(0,m.jsxs)("a",{className:"button outline",href:v,target:"_blank",rel:"noopener noreferrer",children:[(0,m.jsx)(Wt,{})," \u041E\u0442\u043A\u0440\u044B\u0442\u044C \u043A\u0430\u0440\u0442\u0443 ",(0,m.jsx)(Me,{className:"trailing"})]})]}),t==="contact"&&(0,m.jsxs)(bf,{title:"\u0421\u0432\u044F\u0437\u044C \u0441 \u0445\u043E\u0437\u044F\u0438\u043D\u043E\u043C",close:()=>l(null),children:[(0,m.jsx)("p",{className:"sheet-intro",children:a.host?`${a.host} \u043D\u0430 \u0441\u0432\u044F\u0437\u0438.`:"\u041D\u0430\u043F\u0438\u0448\u0438\u0442\u0435 \u0445\u043E\u0437\u044F\u0435\u0432\u0430\u043C \u0434\u043E\u043C\u0438\u043A\u0430."}),K(`\u0417\u0434\u0440\u0430\u0432\u0441\u0442\u0432\u0443\u0439\u0442\u0435! \u041C\u044B \u043E\u0442\u0434\u044B\u0445\u0430\u0435\u043C \u0432 \xAB${a.name}\xBB.`),r&&(0,m.jsxs)("a",{className:"button outline contact-phone",href:`tel:${r}`,children:[(0,m.jsx)(Lf,{})," \u041F\u043E\u0437\u0432\u043E\u043D\u0438\u0442\u044C \xB7 ",a.phone]})]}),t==="feedback"&&(0,m.jsxs)(bf,{title:"\u041D\u0430\u043F\u0438\u0441\u0430\u0442\u044C \u0445\u043E\u0437\u044F\u0438\u043D\u0443",close:()=>l(null),children:[(0,m.jsxs)("label",{className:"guest-field",children:["\u0412\u0430\u0448 \u0432\u043E\u043F\u0440\u043E\u0441 \u0438\u043B\u0438 \u0437\u0430\u043C\u0435\u0447\u0430\u043D\u0438\u0435",(0,m.jsx)("textarea",{rows:4,maxLength:1e3,value:n,onChange:C=>c(C.target.value),placeholder:"\u0420\u0430\u0441\u0441\u043A\u0430\u0436\u0438\u0442\u0435, \u0447\u0435\u043C \u043C\u044B \u043C\u043E\u0436\u0435\u043C \u043F\u043E\u043C\u043E\u0447\u044C"})]}),K(`\u0417\u0434\u0440\u0430\u0432\u0441\u0442\u0432\u0443\u0439\u0442\u0435! \u041C\u044B \u043E\u0442\u0434\u044B\u0445\u0430\u0435\u043C \u0432 \xAB${a.name}\xBB.${n.trim()?`
 ${n.trim()}`:""}`,!0)]}),t==="review"&&(0,m.jsxs)(bf,{title:"\u0421\u043F\u0430\u0441\u0438\u0431\u043E, \u0447\u0442\u043E \u043F\u0440\u0438\u0435\u0445\u0430\u043B\u0438",close:()=>l(null),children:[(0,m.jsx)("p",{className:"sheet-intro",children:"\u0415\u0441\u043B\u0438 \u043E\u0442\u0434\u044B\u0445 \u0432\u0430\u043C \u043F\u043E\u043D\u0440\u0430\u0432\u0438\u043B\u0441\u044F, \u0431\u0443\u0434\u0435\u043C \u0440\u0430\u0434\u044B \u043E\u0442\u0437\u044B\u0432\u0443 \u0438 \u043F\u044F\u0442\u0438 \u0437\u0432\u0451\u0437\u0434\u0430\u043C."}),D?(0,m.jsxs)("a",{className:"button primary",href:D,target:"_blank",rel:"noopener noreferrer",children:[(0,m.jsx)(au,{})," \u041E\u0441\u0442\u0430\u0432\u0438\u0442\u044C \u043E\u0442\u0437\u044B\u0432",(0,m.jsx)(Me,{className:"trailing"})]}):(0,m.jsx)("p",{className:"muted",children:"\u0421\u0441\u044B\u043B\u043A\u0430 \u0434\u043B\u044F \u043E\u0442\u0437\u044B\u0432\u0430 \u043F\u043E\u043A\u0430 \u043D\u0435 \u0443\u043A\u0430\u0437\u0430\u043D\u0430."})]}),t==="order"&&(0,m.jsxs)(bf,{title:"\u0412\u0430\u0448 \u0437\u0430\u043A\u0430\u0437",close:()=>l(null),children:[(0,m.jsx)("ul",{className:"order-items",children:i.map(C=>(0,m.jsxs)("li",{children:[(0,m.jsx)("span",{children:C.name}),(0,m.jsx)("strong",{children:g(C.price)}),(0,m.jsx)("button",{className:"icon-button",type:"button","aria-label":`\u0423\u0431\u0440\u0430\u0442\u044C: ${C.name}`,onClick:()=>{b(C.id),i.length===1&&l(null)},children:(0,m.jsx)(pf,{})})]},C.id))}),(0,m.jsxs)("div",{className:"order-total",children:[(0,m.jsx)("span",{children:"\u0418\u0442\u043E\u0433\u043E"}),(0,m.jsx)("strong",{children:g(p)})]}),(0,m.jsxs)("label",{className:"guest-field",children:["\u041A \u043A\u0430\u043A\u043E\u043C\u0443 \u0432\u0440\u0435\u043C\u0435\u043D\u0438 \u043F\u043E\u0434\u0433\u043E\u0442\u043E\u0432\u0438\u0442\u044C?",(0,m.jsx)("input",{type:"time",value:o,onChange:C=>d(C.target.value)})]}),(0,m.jsx)("p",{className:"sheet-intro",children:"\u0412\u0440\u0435\u043C\u044F \u0438 \u043D\u0430\u043B\u0438\u0447\u0438\u0435 \u0443\u0441\u043B\u0443\u0433\u0438 \u043F\u043E\u0434\u0442\u0432\u0435\u0440\u0434\u044F\u0442 \u0445\u043E\u0437\u044F\u0435\u0432\u0430."}),K(JL(a,i,o),!0)]})]})}var uh=Ye(Tf(),1),Gx=JSON.parse(document.getElementById("house-data").textContent);(0,lh.createRoot)(document.getElementById("root")).render((0,uh.jsx)(th,{house:Gx}));})();
 /*! Bundled license information:
 
